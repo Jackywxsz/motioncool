@@ -3280,24 +3280,30 @@
     ctx.restore();
   }
 
-  /** 12 帧手绘交互动作 → character-slot 中性角色兜底姿势映射（确保免费包 0 芽仔泄漏平滑降级） */
+  /** 6 帧严格无背包手绘交互动作 → character-slot 中性角色兜底姿势映射（确保免费包 0 芽仔泄漏平滑降级） */
   const CEL_ACTION_TO_SLOT_POSE = Object.freeze({
-    push_wall: 'point',
-    crumple_ball: 'think',
-    windup_throw: 'wave',
-    throw_release: 'point',
     write_pen: 'point',
+    push_brace: 'point',
+    crumple_ball: 'think',
     sweep_highlighter: 'wave',
     leap_slash: 'idea',
-    pen_finish: 'approve',
-    walk_a: 'wave',
-    walk_b: 'wave',
-    hop_cheer: 'idea',
-    thumbs_up: 'approve',
+    thumbs_up_pen: 'approve',
+  });
+
+  /** 旧版动作名兼容别名映射（指向 v2.2 严格无背包 6 姿） */
+  const CEL_ACTION_ALIASES = Object.freeze({
+    push_wall: 'push_brace',
+    thumbs_up: 'thumbs_up_pen',
+    pen_finish: 'thumbs_up_pen',
+    hop_cheer: 'thumbs_up_pen',
+    walk_a: 'write_pen',
+    walk_b: 'write_pen',
+    windup_throw: 'crumple_ball',
+    throw_release: 'crumple_ball',
   });
 
   /**
-   * 纸蓝手绘笔记 2.1 · 轻量 12 帧交互动作芽仔绘制器（零 Math.random / 零 strokeText / 严格等比刚体）
+   * 纸蓝手绘笔记 2.2 · 6 帧严格无背包交互动作芽仔绘制器（零 Math.random / 零 strokeText / 严格等比刚体）
    *
    * 支持两种传参形式：
    *   1) drawCelActionYazai(ctx, {manifest, images}, actionName, x, y, opts)
@@ -3306,13 +3312,14 @@
    * 特性：
    *   - 严格等比刚体缩放（|sx| === |sy|，支持 flipX 水平镜像）
    *   - 脚底锚点落地影（支持 liftY 离地跃起时阴影停留在地面并等比收缩）
-   *   - 自动按 cel-manifest.json 面罩 (cx, cy, rx, ry) 或 (x, y, w, h) 叠画 14×10 实时手绘表情
+   *   - 自动按 cel-manifest.json 面罩 (cx, cy, rx, ry, rot) 或 (x, y, w, h) 叠画 14×10 实时手绘表情
    *   - 缺图或非 yazai 模式自动优雅回退到 character-slot neutral（免费包零芽仔资产兼容）
    */
   function drawCelActionYazai(ctx, celAssets, actionName, x, y, opts = {}) {
     const mode = resolveCharacterMode(opts);
     const slot = getCharacterSlot();
-    const actId = String(actionName || 'walk_a');
+    const rawActId = String(actionName || 'write_pen');
+    const actId = CEL_ACTION_TO_SLOT_POSE[rawActId] ? rawActId : (CEL_ACTION_ALIASES[rawActId] || rawActId);
     const mappedPose = CEL_ACTION_TO_SLOT_POSE[actId] || 'stand';
     const liftY = Math.max(0, Number(opts.liftY) || 0);
     const flipX = Boolean(opts.flipX);
@@ -3334,9 +3341,11 @@
         const actions = (celAssets.manifest && celAssets.manifest.actions) || celAssets.actions || null;
         const images = celAssets.images || null;
         defaultPalette = (celAssets.manifest && celAssets.manifest.facePalette) || celAssets.facePalette || null;
-        if (actions && actions[actId]) cfg = actions[actId];
+        if (actions && actions[rawActId]) cfg = actions[rawActId];
+        else if (actions && actions[actId]) cfg = actions[actId];
         else if (actions && celAssets.manifest && actions[celAssets.manifest.defaultAction]) cfg = actions[celAssets.manifest.defaultAction];
-        if (images && images[actId]) img = images[actId];
+        if (images && images[rawActId]) img = images[rawActId];
+        else if (images && images[actId]) img = images[actId];
         else if (images && celAssets.manifest && images[celAssets.manifest.defaultAction]) img = images[celAssets.manifest.defaultAction];
       }
     }
