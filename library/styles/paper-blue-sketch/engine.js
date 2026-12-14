@@ -3280,6 +3280,214 @@
     ctx.restore();
   }
 
+  /** 12 帧手绘交互动作 → character-slot 中性角色兜底姿势映射（确保免费包 0 芽仔泄漏平滑降级） */
+  const CEL_ACTION_TO_SLOT_POSE = Object.freeze({
+    push_wall: 'point',
+    crumple_ball: 'think',
+    windup_throw: 'wave',
+    throw_release: 'point',
+    write_pen: 'point',
+    sweep_highlighter: 'wave',
+    leap_slash: 'idea',
+    pen_finish: 'approve',
+    walk_a: 'wave',
+    walk_b: 'wave',
+    hop_cheer: 'idea',
+    thumbs_up: 'approve',
+  });
+
+  /**
+   * 纸蓝手绘笔记 2.1 · 轻量 12 帧交互动作芽仔绘制器（零 Math.random / 零 strokeText / 严格等比刚体）
+   *
+   * 支持两种传参形式：
+   *   1) drawCelActionYazai(ctx, {manifest, images}, actionName, x, y, opts)
+   *   2) drawCelActionYazai(ctx, {img, actionCfg}, actionName, x, y, opts)
+   *
+   * 特性：
+   *   - 严格等比刚体缩放（|sx| === |sy|，支持 flipX 水平镜像）
+   *   - 脚底锚点落地影（支持 liftY 离地跃起时阴影停留在地面并等比收缩）
+   *   - 自动按 cel-manifest.json 面罩 (cx, cy, rx, ry) 或 (x, y, w, h) 叠画 14×10 实时手绘表情
+   *   - 缺图或非 yazai 模式自动优雅回退到 character-slot neutral（免费包零芽仔资产兼容）
+   */
+  function drawCelActionYazai(ctx, celAssets, actionName, x, y, opts = {}) {
+    const mode = resolveCharacterMode(opts);
+    const slot = getCharacterSlot();
+    const actId = String(actionName || 'walk_a');
+    const mappedPose = CEL_ACTION_TO_SLOT_POSE[actId] || 'stand';
+    const liftY = Math.max(0, Number(opts.liftY) || 0);
+    const flipX = Boolean(opts.flipX);
+
+    if (mode === 'none') {
+      return {handled: true, mode: 'none', action: actId, drawn: false};
+    }
+
+    // 解析动作帧图片与标定配置
+    let img = null;
+    let cfg = null;
+    let defaultPalette = null;
+    if (celAssets && typeof celAssets === 'object') {
+      if (celAssets.img && celAssets.actionCfg) {
+        img = celAssets.img;
+        cfg = celAssets.actionCfg;
+        defaultPalette = celAssets.facePalette || null;
+      } else {
+        const actions = (celAssets.manifest && celAssets.manifest.actions) || celAssets.actions || null;
+        const images = celAssets.images || null;
+        defaultPalette = (celAssets.manifest && celAssets.manifest.facePalette) || celAssets.facePalette || null;
+        if (actions && actions[actId]) cfg = actions[actId];
+        else if (actions && celAssets.manifest && actions[celAssets.manifest.defaultAction]) cfg = actions[celAssets.manifest.defaultAction];
+        if (images && images[actId]) img = images[actId];
+        else if (images && celAssets.manifest && images[celAssets.manifest.defaultAction]) img = images[celAssets.manifest.defaultAction];
+      }
+    }
+
+    const imgReady = Boolean(img && ((img.width > 0 && img.height > 0) || (img.naturalWidth > 0 && img.naturalHeight > 0)));
+    const fallbackNeeded = mode !== 'yazai' || !imgReady || !cfg;
+    if (fallbackNeeded) {
+      if (slot) {
+        const fallbackMode = mode === 'yazai' ? 'neutral' : mode;
+        const uniformScale = Math.abs(Number(opts.scale ?? opts.s ?? 1)) || 1;
+        const dispatched = slot.dispatchCharacterDraw(
+          ctx,
+          fallbackMode === 'custom' ? img : null,
+          {pose: mappedPose, width: 400, height: 600, refH: 600, anchors: {foot: {x: 0.5, y: 0.96}}},
+          x,
+          y - liftY,
+          {
+            ...opts,
+            characterMode: fallbackMode,
+            pose: mappedPose,
+            anchor: opts.anchor || 'foot',
+            scaleX: flipX ? -uniformScale : uniformScale,
+            scaleY: uniformScale,
+          },
+          'paper-blue-sketch',
+        );
+        if (dispatched && dispatched.handled) {
+          return {
+            handled: true,
+            mode: dispatched.mode || fallbackMode,
+            fallback: true,
+            action: actId,
+            mappedPose,
+            x: roundNum(x, 2),
+            y: roundNum(y - liftY, 2),
+            flipX,
+            drawn: true,
+          };
+        }
+      }
+      return {handled: true, mode: 'fallback-empty', fallback: true, action: actId, drawn: false};
+    }
+
+    const t = Number(opts.t) || 0;
+    const h = Number(opts.h ?? 360);
+    const refH = Number(cfg.refH || cfg.height || img.height || 600);
+    const baseK = h / Math.max(1, refH);
+    const drawW = Number(cfg.width || img.width || 400) * baseK;
+    const drawH = Number(cfg.height || img.height || 600) * baseK;
+
+    // 严格等比刚体缩放：|sx| === |sy|，不允许任何非等比拉伸压扁
+    const uniformScale = Math.abs(Number(opts.scale ?? opts.s ?? 1)) || 1;
+    const sx = flipX ? -uniformScale : uniformScale;
+    const sy = uniformScale;
+    const rot = Number(opts.rot ?? opts.r ?? 0);
+    const alpha = clamp(Number(opts.alpha ?? opts.a ?? 1), 0, 1);
+    if (alpha <= 0) {
+      return {handled: true, mode: 'yazai-cel', action: actId, drawn: false};
+    }
+
+    const anchorMode = opts.anchor || 'foot';
+    const footCfg = (cfg.anchors && cfg.anchors.foot) || {x: 0.5, y: 0.97};
+    const ax = anchorMode === 'foot' ? footCfg.x * drawW : drawW * 0.5;
+    const ay = anchorMode === 'foot' ? footCfg.y * drawH : drawH * 0.5;
+    const drawY = y - liftY;
+
+    // 脚底锚点落地影与确定性手绘地面短线（跃起 liftY > 0 时影子留在地面 y 处并等比缩小变淡）
+    const showShadow = opts.shadow !== false;
+    if (showShadow) {
+      const groundY = anchorMode === 'foot' ? y : y + (drawH - ay) * uniformScale;
+      const airRatio = clamp(1 - liftY / Math.max(180, drawH * 0.9), 0.35, 1);
+      const shRx = Math.max(24, drawW * 0.34 * uniformScale * airRatio);
+      const shRy = Math.max(6, shRx * 0.17);
+      ctx.save();
+      ctx.globalAlpha *= alpha * 0.16 * airRatio;
+      ctx.fillStyle = PALETTE.ink;
+      ctx.beginPath();
+      if (typeof ctx.ellipse === 'function') {
+        ctx.ellipse(x, groundY + 4, shRx, shRy, 0, 0, Math.PI * 2);
+      } else {
+        ctx.arc(x, groundY + 4, shRy, 0, Math.PI * 2);
+      }
+      ctx.fill();
+      ctx.restore();
+
+      if (opts.drawGround !== false) {
+        const gSpan = shRx * 1.12;
+        const gSk = new Sk(920 + (Number(opts.seed) || 71)).ground(x - gSpan, x + gSpan, groundY + 5, {
+          w: 2.2,
+          col: PALETTE.ink,
+          a: 0.45 * alpha * airRatio,
+        });
+        gSk.draw(ctx, 1);
+      }
+    }
+
+    // 主体精灵绘制（严格等比刚体变换）
+    let visorRect = null;
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    ctx.translate(x, drawY);
+    if (rot) ctx.rotate(rot);
+    ctx.scale(sx, sy);
+    ctx.translate(-ax, -ay);
+    ctx.drawImage(img, 0, 0, drawW, drawH);
+
+    // 空白深蓝黑面罩实时叠画 14×10 手绘像素表情
+    const v = cfg.visor;
+    const wantFace = opts.face !== false && opts.face !== 'none';
+    if (v && wantFace) {
+      const vw = (Number.isFinite(v.rx) ? v.rx * 2 : Number(v.w || 0.32)) * drawW;
+      const vh = (Number.isFinite(v.ry) ? v.ry * 2 : Number(v.h || 0.19)) * drawH;
+      const vcx = (Number.isFinite(v.cx) ? v.cx : Number(v.x || 0.34) + Number(v.w || 0.32) * 0.5) * drawW;
+      const vcy = (Number.isFinite(v.cy) ? v.cy : Number(v.y || 0.24) + Number(v.h || 0.19) * 0.5) * drawH;
+      const vrot = deg(v.rot || 0);
+      visorRect = {
+        cx: roundNum(vcx, 2),
+        cy: roundNum(vcy, 2),
+        w: roundNum(vw, 2),
+        h: roundNum(vh, 2),
+      };
+      ctx.save();
+      ctx.translate(vcx, vcy);
+      if (vrot) ctx.rotate(vrot);
+      drawYazaiFace(ctx, opts.face || 'idle', -vw * 0.5, -vh * 0.5, vw, vh, {
+        t,
+        facePalette: opts.facePalette || defaultPalette || YAZAI_FACE_PALETTE,
+        extraFaces: opts.extraFaces,
+      });
+      ctx.restore();
+    }
+    ctx.restore();
+
+    return {
+      handled: true,
+      mode: 'yazai-cel',
+      fallback: false,
+      action: actId,
+      x: roundNum(x, 2),
+      y: roundNum(drawY, 2),
+      groundY: roundNum(y, 2),
+      drawW: roundNum(drawW * uniformScale, 2),
+      drawH: roundNum(drawH * uniformScale, 2),
+      scaleX: roundNum(sx, 4),
+      scaleY: roundNum(sy, 4),
+      flipX,
+      visorRect,
+      drawn: true,
+    };
+  }
+
   /* ---------------- 舞台一键装配 ---------------- */
   function createStage(canvas, opts = {}) {
     const preset = opts.preset
@@ -3352,6 +3560,7 @@
       drawHighlighterSweepPush: (rect, p, o = {}, targetCtx = ctx) => drawHighlighterSweepPush(targetCtx, rect, p, o),
       drawStickyTearTransition: (p, o = {}, targetCtx = ctx) => drawStickyTearTransition(targetCtx, W, H, p, o),
       yazai: (img, poseCfg, x, y, o, targetCtx = ctx) => drawYazaiSprite(targetCtx, img, poseCfg, x, y, o),
+      celActionYazai: (celAssets, actionName, x, y, o, targetCtx = ctx) => drawCelActionYazai(targetCtx, celAssets, actionName, x, y, o),
       character: (img, poseCfg, x, y, o, targetCtx = ctx) => drawYazaiSprite(targetCtx, img, poseCfg, x, y, o),
     };
   }
@@ -4113,6 +4322,7 @@
     FX_SPEC,
     YAZAI_FACE_PALETTE,
     YAZAI_FACES,
+    CEL_ACTION_TO_SLOT_POSE,
     hand,
     round,
     en,
@@ -4212,6 +4422,7 @@
     drawSubtitle,
     drawYazaiFace,
     drawYazaiSprite,
+    drawCelActionYazai,
     drawCharacterSlot,
     resolveCharacterMode,
     drawLiveNibWriting,

@@ -30,7 +30,8 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {isMain} from './talk/common.mjs';
 
-export const FOREGROUND_ROLES = Object.freeze(['character', 'prop', 'type', 'data']);
+export const FOREGROUND_ROLES = Object.freeze(['actor', 'character', 'prop', 'type', 'data']);
+export const IP_ACTOR_ROLES = Object.freeze(['actor', 'character']);
 export const BACKGROUND_ROLES = Object.freeze(['bg', 'fx', 'camera']);
 export const MOTIVATED_TRANSITIONS = Object.freeze([
   'match-cut',
@@ -61,6 +62,7 @@ export const LAYER1_THRESHOLDS = Object.freeze({
   M6_MAX_CAMERA_ONLY_RATIO: 0.1,
   M7_MIN_MOTIVATED_TRANSITION_RATIO: 0.6,
   M8_MAX_CONCURRENT_PRIMARY: 1,
+  IP_CAUSALITY_MIN_CHAINS: 2,
   R10_MAX_HOLD_SEC: 0.5,
   R10_HOLD_WINDOW_SEC: 15.0,
   R10_MAX_HOLDS_PER_WINDOW: 1,
@@ -553,6 +555,49 @@ export function auditMotionLog(log, overrides = {}) {
   }
   const m8Passed = maxConcurrentPrimary <= th.M8_MAX_CONCURRENT_PRIMARY;
 
+  // ---- ipCausalityOk（软/可选统计项）：当 sceneGraph 存在 role: 'actor'（或 'character'）时，核验至少 >= 2 条以演员为起点的 actor -> prop 因果链 ----
+  const roleActorIds = [];
+  const roleCharacterIds = [];
+  for (const [aid, role] of actorRoleMap.entries()) {
+    if (role === 'actor') roleActorIds.push(aid);
+    if (role === 'character') roleCharacterIds.push(aid);
+  }
+  const hasExplicitRoleActor = roleActorIds.length > 0;
+  const ipActorIdSet = new Set(hasExplicitRoleActor ? roleActorIds : roleCharacterIds);
+  const ipCausalityApplicable = ipActorIdSet.size > 0;
+  const actorToPropChains = [];
+  if (ipCausalityApplicable && Array.isArray(events) && events.length > 0) {
+    const byChain = new Map();
+    for (const ev of events) {
+      const cid = ev.chainId || ev.id || 'chain_unknown';
+      if (!byChain.has(cid)) byChain.set(cid, []);
+      byChain.get(cid).push(ev);
+    }
+    for (const [chainId, list] of byChain.entries()) {
+      const rootEv = list.find((e) => e.parentEventId === null || Number(e.chainDepth) === 1) || list[0];
+      if (!rootEv) continue;
+      const rootRole = rootEv.targetRole || actorRoleMap.get(rootEv.target) || null;
+      const rootIsActor = ipActorIdSet.has(rootEv.target) || IP_ACTOR_ROLES.includes(rootRole);
+      if (!rootIsActor) continue;
+      const propChildren = list.filter((e) => {
+        if (e === rootEv) return false;
+        const r = e.targetRole || actorRoleMap.get(e.target) || null;
+        return r === 'prop';
+      });
+      if (propChildren.length > 0) {
+        actorToPropChains.push({
+          chainId,
+          actor: rootEv.target,
+          at: rootEv.at,
+          propTargets: [...new Set(propChildren.map((e) => e.target))],
+          maxDepth: list.reduce((m, e) => Math.max(m, Number(e.chainDepth) || 1), 1),
+        });
+      }
+    }
+    actorToPropChains.sort((a, b) => (a.at ?? Infinity) - (b.at ?? Infinity));
+  }
+  const ipCausalityOk = !ipCausalityApplicable || actorToPropChains.length >= th.IP_CAUSALITY_MIN_CHAINS;
+
   const checks = {
     M1: {
       name: '独立运动体数',
@@ -639,6 +684,18 @@ export function auditMotionLog(log, overrides = {}) {
       validHolds: validHolds.length,
       violations: r10Violations,
     },
+    ipCausality: {
+      name: '演员驱动因果链（actor -> prop）',
+      soft: true,
+      applicable: ipCausalityApplicable,
+      hasExplicitRoleActor,
+      passed: ipCausalityOk,
+      ipCausalityOk,
+      actorIds: [...ipActorIdSet],
+      actorToPropChainCount: actorToPropChains.length,
+      minRequired: th.IP_CAUSALITY_MIN_CHAINS,
+      chains: actorToPropChains,
+    },
   };
 
   const reasons = [];
@@ -677,6 +734,7 @@ export function auditMotionLog(log, overrides = {}) {
   return {
     layer: 'scene-graph-log',
     passed: reasons.length === 0,
+    ipCausalityOk,
     style: log.style || 'unknown',
     fps,
     duration,
@@ -1012,6 +1070,11 @@ export function formatAuditSummary(report) {
     lines.push(`  M8 单焦点守卫   : ${c.M8.passed ? 'PASS' : 'FAIL'} (最大并发 primary=${c.M8.maxConcurrentPrimary} <= ${c.M8.maxAllowed})`);
     lines.push(`  R6 缓动静态守卫 : ${c.R6.passed ? 'PASS' : 'FAIL'} (违规 ${c.R6.violations.length} 处)`);
     lines.push(`  R10 停顿合规性  : ${c.R10.passed ? 'PASS' : 'FAIL'} (违规 ${c.R10.violations.length} 处)`);
+    if (c.ipCausality) {
+      const ipc = c.ipCausality;
+      const tag = !ipc.applicable ? 'N/A' : (ipc.ipCausalityOk ? 'PASS' : 'WARN');
+      lines.push(`  IP 演员因果链   : ${tag} (actor->prop ${ipc.actorToPropChainCount}/${ipc.minRequired} 条, ipCausalityOk=${ipc.ipCausalityOk})`);
+    }
   }
   if (report.layer2) {
     const l2 = report.layer2;
