@@ -497,6 +497,7 @@
         clipAction,
         meta,
         frame,
+        visorBox: manifest.visorBoxes?.[clipAction]?.[idxInfo.frameIndex] || null,
         airborneRatio,
         ...idxInfo,
       };
@@ -504,10 +505,8 @@
 
     function drawSingleFrame(ctx, img, meta, x, y, scale, flip, frameAlpha, opts) {
       if (!img || frameAlpha <= 0.001) return;
-      const drawW = meta.width * scale;
-      const drawH = meta.height * scale;
-      const drawX = -drawW * meta.anchor.x;
-      const drawY = -drawH * meta.anchor.y;
+      const drawX = -meta.width * meta.anchor.x;
+      const drawY = -meta.height * meta.anchor.y;
       const dofBlur = Math.max(0, Number(opts.dofBlur ?? 0));
       const useKeyLight = opts.keyLight !== false;
 
@@ -536,11 +535,31 @@
       ctx.scale(flip ? -scale : scale, scale);
       ctx.drawImage(
         sourceDrawable,
-        -meta.width * meta.anchor.x,
-        -meta.height * meta.anchor.y,
+        drawX,
+        drawY,
         meta.width,
         meta.height,
       );
+      if (opts.face && opts.face !== 'clip-native' && typeof opts.drawFace === 'function' &&
+          Array.isArray(opts.visorBox) && opts.visorBox.length === 4 && opts.visorBox.every(Number.isFinite)) {
+        const [left, top, width, height] = opts.visorBox;
+        if (left >= 0 && top >= 0 && width > 0 && height > 0 && left + width <= 1 && top + height <= 1) {
+          const box = {x: drawX + left * meta.width, y: drawY + top * meta.height,
+            w: width * meta.width, h: height * meta.height};
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(box.x + box.w * .11, box.y + box.h * .15, box.w * .78, box.h * .70, box.h * .23);
+          ctx.clip();
+          const cover = ctx.createRadialGradient(box.x + box.w * .5, box.y + box.h * .5, box.w * .36,
+            box.x + box.w * .5, box.y + box.h * .5, box.w * .52);
+          cover.addColorStop(0, '#0D0D0F');
+          cover.addColorStop(1, 'rgba(13, 13, 15, 0)');
+          ctx.fillStyle = cover;
+          ctx.fillRect(box.x, box.y, box.w, box.h);
+          opts.drawFace(ctx, box, opts.face, opts.t);
+          ctx.restore();
+        }
+      }
       if (dofBlur > 0.01 && 'filter' in ctx) {
         ctx.filter = 'none';
       }
@@ -648,11 +667,16 @@
       const drawOpts = {
         dofBlur,
         keyLight: transform.keyLight,
+        face: (seg && seg.face) ?? transform.face ?? config.face,
+        drawFace: transform.drawFace || config.drawFace,
+        t,
       };
       if (blendInfo.blending && prevResolved && prevResolved.frame && blendInfo.prevAlpha > 0.001) {
-        drawSingleFrame(ctx, prevResolved.frame, prevResolved.meta, x, y, scale, flip, alpha * blendInfo.prevAlpha, drawOpts);
+        drawSingleFrame(ctx, prevResolved.frame, prevResolved.meta, x, y, scale, flip, alpha * blendInfo.prevAlpha,
+          {...drawOpts, visorBox: prevResolved.visorBox});
       }
-      drawSingleFrame(ctx, current.frame, meta, x, y, scale, flip, alpha * blendInfo.nextAlpha, drawOpts);
+      drawSingleFrame(ctx, current.frame, meta, x, y, scale, flip, alpha * blendInfo.nextAlpha,
+        {...drawOpts, visorBox: current.visorBox});
 
       return {
         drawn: true,
