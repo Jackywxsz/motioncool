@@ -1,26 +1,19 @@
-# Jacky Motion · MotionCool 2.0 开源免费版（Free-3）
+# MotionCool 2.0 开源免费版（Free-3）
 
 <p>
   <a href="#中文说明">中文</a> · <a href="#english">English</a> · <a href="https://motioncool.dev">官网 motioncool.dev</a> · <a href="https://motioncool.dev/zh/pro">MotionCool Pro</a>
 </p>
 
-> [!NOTE]
-> **旧版 v1 HTML 工程归档提示 / Legacy v1 Archive**
-> 旧版 v1 HTML 录屏工程已完整归档在 [`legacy-v1-html`](https://github.com/Jackywxsz/Jacky-motion/tree/legacy-v1-html) 分支与 [`v1-html-archive`](https://github.com/Jackywxsz/Jacky-motion/releases/tag/v1-html-archive) tag，本 `main` 分支现已升级为 **MotionCool 2.0 开源免费版（Free-3 · `v0.5.0`）**。
-> The legacy v1 HTML project is fully archived on the [`legacy-v1-html`](https://github.com/Jackywxsz/Jacky-motion/tree/legacy-v1-html) branch and the [`v1-html-archive`](https://github.com/Jackywxsz/Jacky-motion/releases/tag/v1-html-archive) tag.
-
----
-
 ## 中文说明
 
-**MotionCool 2.0 开源免费版（Free-3）** 是面向 AI Agent 的全画布讲解动画 Skill（Skill 名称：`jacky-motion`，版本：`v0.5.0`）。它用纯代码与本地渲染管线把口播稿、知识点或产品拆解制作成 16:9 横屏动画成片，**纯本地运行、零水印、零额外 npm 依赖**，开箱支持关键静帧确认、480px 手机端可读性检查、跨序确定性校验与反幻灯片审计。
+**MotionCool 2.0 开源免费版（Free-3）** 是面向 AI Agent 的全画布讲解动画 Skill（Skill 名称：`motioncool`，版本：`v0.5.0`）。它用纯代码与本地渲染管线把口播稿、知识点或产品拆解制作成 16:9 横屏动画成片，**纯本地运行、零水印、零额外 npm 依赖**，开箱支持关键静帧确认、480px 手机端可读性检查、跨序确定性校验与反幻灯片审计。
 
 ### 一键安装
 
 兼容 **Claude Code / Cursor / Codex / Antigravity** 等支持 Agent Skills 的工具：
 
 ```bash
-npx skills add Jackywxsz/Jacky-motion
+npx skills add Jackywxsz/motioncool
 ```
 
 也可以直接克隆本仓库后，在你的 AI Agent 中加载根目录的 [SKILL.md](SKILL.md)。
@@ -85,14 +78,14 @@ node library/tools/render-papercut.mjs library/styles/paper-blue-sketch/template
 
 ## English
 
-**MotionCool 2.0 Open-Source Free Edition (Free-3)** is a full-canvas explainer animation Skill for AI Agents (skill name: `jacky-motion`, version: `v0.5.0`). It turns scripts, concepts, and product breakdowns into **16:9 horizontal MP4 animations** rendered **100% locally with zero watermarks and zero extra npm dependencies**, including key-still inspection, 480px mobile readability sheets, deterministic seek verification, and anti-slideshow motion auditing.
+**MotionCool 2.0 Open-Source Free Edition (Free-3)** is a full-canvas explainer animation Skill for AI Agents (skill name: `motioncool`, version: `v0.5.0`). It turns scripts, concepts, and product breakdowns into **16:9 horizontal MP4 animations** rendered **100% locally with zero watermarks and zero extra npm dependencies**, including key-still inspection, 480px mobile readability sheets, deterministic seek verification, and anti-slideshow motion auditing.
 
 ### Quick Install
 
 Compatible with **Claude Code, Cursor, Codex, and Antigravity**:
 
 ```bash
-npx skills add Jackywxsz/Jacky-motion
+npx skills add Jackywxsz/motioncool
 ```
 
 Or clone this repository and load the root [SKILL.md](SKILL.md) in your AI agent.

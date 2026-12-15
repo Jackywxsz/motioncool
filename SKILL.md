@@ -1,5 +1,5 @@
 ---
-name: jacky-motion
+name: motioncool
 description: 开源全画布讲解动画 Skill：内置 paper-blue-sketch（纸蓝手绘笔记）、os-pop-collage（现代 OS 波普拼贴）与 pixel-rpg-quest（16-bit 像素 RPG）3 套一等全画布风格，支持 16:9 横版成片与 none（纯图形）/ neutral（原创可商用中性小导览员）角色模式。开箱跑通静帧确认、确定性校验与渲染质检。
 metadata:
   version: "0.5.0"
@@ -9,7 +9,7 @@ metadata:
   characterModes: ["none","neutral"]
 ---
 
-# Jacky Motion（开源免费版）
+# MotionCool（开源免费版）
 
 全画布讲解动画 Skill（版本 `0.5.0`）：内置 **3 套一等全画布风格**，支持 `h`（16:9 横版，1920×1080），默认采用无版权风险的 `neutral` 中性导览角色，并可随时切换纯图形模式。
 
@@ -64,9 +64,9 @@ metadata:
 
 ## 升级 MotionCool Pro
 
-当前免费开源版开放 **3 套代表性全画布风格** 与 **16:9 横版**。如需解锁更多创作能力，可了解 **MotionCool Pro**：
-- 解锁全套 **10 套一等全画布风格**（除免费版 3 套外，另含复古剪纸、超现实拼贴、小王子水彩绘本、黑白网点漫画、新中式留白水墨、软陶粘土微缩与温暖毛绒羊毛毡新作）；
-- 解锁完整 **三画幅输出**（`h` 16:9 横版 / `h43` 4:3 图文横版 / `v34` 3:4 竖版）；
-- 解锁 **导演级质检** 与 **`custom` 自有 IP 替换引导**；
-- 官网：https://motioncool.dev
-- MotionCool Pro：https://motioncool.dev/zh/pro
+免费版开放 **3 套全画布风格** 与 **16:9 横版**。MotionCool Pro 包含：
+- 全套 **10 套全画布风格**；
+- 完整 **三画幅输出**（`h` 16:9 横版 / `h43` 4:3 图文横版 / `v34` 3:4 竖版）；
+- **`custom` 自有角色插槽** 与角色替换指南。
+- 官网：<https://motioncool.dev>
+- Pro 升级页面：<https://motioncool.dev/zh/pro>
