@@ -85,8 +85,8 @@
 在仓库根目录或安装后含 [SKILL.md](SKILL.md) 的目录运行。依次导出中性角色、纯图形两组静帧，再打乱播放顺序，检查同一时刻的画面是否一致。
 
 ```bash
-tools=library/tools
-run=$tools/render-papercut.mjs
+bin=library/tools
+run=$bin/render-papercut.mjs
 style=paper-blue-sketch
 dir=library/styles/$style
 page=$dir/template.html
