@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="568" viewBox="0 0 1200 568"
+     role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" fill="#202239">
+  <title id="title">从口播稿到无水印 MP4</title>
+  <desc id="desc">按口播拆分镜头，选择画风和画幅，看关键静帧并检查 480px 宽小屏上的字号，再在本地渲染。</desc>
+  <rect width="1200" height="568" fill="#faf4e7"/>
+  <g id="keyframes">
+    <path d="M78 94V472" stroke="#b8a58b" stroke-width="4"/>
+    <path fill="#e96626" d="M78 74l20 20-20 20-20-20z M78 200l20 20-20 20-20-20z M78 326l20 20-20 20-20-20z M78 452l20 20-20 20-20-20z"/>
+    <path stroke="#d6c8b4" stroke-width="2" d="M136 159H1140M136 285H1140M136 411H1140"/>
+    <g font-size="56" font-family="Georgia,serif" font-style="italic" fill="#234cc7">
+      <text x="134" y="110">01</text><text x="134" y="236">02</text>
+      <text x="134" y="362">03</text><text x="134" y="488">04</text>
+    </g>
+  </g>
+  <g id="steps" font-size="46" font-weight="700">
+    <text x="254" y="111">交给 Agent</text>
+    <text x="254" y="237">选画风和画幅</text>
+    <text x="254" y="363">看关键静帧</text>
+    <text x="254" y="489">本地渲染</text>
+  </g>
+  <g id="results" font-size="42">
+    <text x="610" y="110">把口播稿拆成镜头</text>
+    <text x="610" y="236">免费版用 16:9 横屏</text>
+    <text x="610" y="362">缩到 480px 宽检查字号</text>
+    <text x="610" y="488">导出无水印 MP4</text>
+  </g>
+  <g id="play" transform="translate(1094 474)">
+    <rect x="-45" y="-29" width="90" height="58" rx="9" fill="#234cc7"/>
+    <path d="M-10-17L18 0-10 17Z" fill="#fff"/>
+  </g>
+</svg>

@@ -1,4 +1,5 @@
 # 16-bit 像素 RPG 闯关（pixel-rpg-quest）：风格宪法
+> 开源包不含下文提及的芽仔（Yazai）素材，演示角色不开放授权或商用。创作请使用可商用中性角色 `neutral`、纯图形 `none` 或自有 IP。
 
 本风格包以经典 16-bit SNES/GBA JRPG 闯关界面为全画布讲解舞台（已正式转正 `site: true`，与 `paper-blue-sketch`、`retro-papercut`、`surreal-collage`、`os-pop-collage` 并列为 5 套一等全画布风格）。色板与三画幅安全区参数在 `skin.json`；元数据与转场在 `style.json`；样式、渲染引擎与三画幅示范模板在 `stage.css`、`engine.js` 与 `template.html`；7 套 HD-2D 像素光影芽仔透明精灵资产位于 `ip/yazai/`。
 
