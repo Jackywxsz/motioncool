@@ -7,7 +7,7 @@
   <a href="https://motioncool.dev/zh/pro"><strong>Pro 早鸟 ¥59 / $9.9</strong></a> ·
   <a href="#english">English</a><br>
   <a href="https://www.jackywxsz.club">Jacky 官网 · AI 无限生长星球</a> ·
-  <a href="https://x.com/Jackywxsz">X @Jackywxsz</a><br>
+  <a href="https://x.com/Jackywxsz">X / Twitter</a><br>
   <a href="#全渠道与联系">微信 Jackywxsz（备注 MotionCool）</a>
 </p>
 
@@ -17,9 +17,7 @@
   <a href="https://motioncool.dev"><strong>▶ 去官网看 10 套完整有声样片</strong></a>
 </p>
 
-```bash
-npx skills add Jackywxsz/motioncool
-```
+<p align="center"><code>npx skills add Jackywxsz/motioncool</code></p>
 
 **MotionCool** 是一款讲解动画 Agent Skill。给它一段口播稿，选好画风，先看关键帧，再在本地导出无水印 MP4。
 
@@ -61,14 +59,14 @@ npx skills add Jackywxsz/motioncool
 
 ### Free-3 与 Pro 怎么选
 
-| 对比项目 | Free-3 | [MotionCool Pro](https://motioncool.dev/zh/pro) |
+| 对比项目 | Free-3 | [Pro](https://motioncool.dev/zh/pro) |
 | --- | --- | --- |
-| 画风 | 3 套 | 全 10 套，后续上新免费同步 |
-| 画幅 | 16:9 | 16:9 / 4:3 / 3:4 |
-| 角色 | 两种模式 | 自有 IP 替换引导 |
-| 质检 | 静帧预审、480px 字号检查 | 再加多画幅导演级质检 |
-| 价格 | MIT 免费 | 早鸟 ¥59 / $9.9 一次买断 |
-| 交付 | 自行安装 | 100% 线上自动交付 |
+| 画风 | 3 套 | 全 10 套<br>上新免费同步 |
+| 画幅 | 16:9 | 16:9 · 4:3 · 3:4 |
+| 角色 | 两种模式 | 自有 IP<br>替换引导 |
+| 质检 | 静帧预审<br>480px 字号 | 另加多画幅<br>导演级质检 |
+| 价格 | MIT 免费 | ¥59 / $9.9<br>早鸟买断 |
+| 交付 | 自行安装 | 100% 线上<br>自动交付 |
 
 [**解锁 MotionCool Pro**](https://motioncool.dev/zh/pro) · 早鸟价截至 **2026-12-31**，2027 年起恢复 **¥99 / $19**。
 
@@ -87,22 +85,27 @@ npx skills add Jackywxsz/motioncool
 在仓库根目录或安装后含 [SKILL.md](SKILL.md) 的目录运行。依次导出中性角色、纯图形两组静帧，再打乱播放顺序，检查同一时刻的画面是否一致。
 
 ```bash
-tool=library/tools/render-papercut.mjs
+tools=library/tools
+run=$tools/render-papercut.mjs
 style=paper-blue-sketch
 dir=library/styles/$style
+page=$dir/template.html
 
-node "$tool" "$dir/template.html" \
-  --ratio h --character neutral \
+node "$run" "$page" \
+  --ratio h \
+  --character neutral \
   --stills 1.8,5.4 \
   --outdir review/neutral
 
-node "$tool" "$dir/template.html" \
-  --ratio h --character none \
+node "$run" "$page" \
+  --ratio h \
+  --character none \
   --stills 1.8,5.4 \
   --outdir review/none
 
-node "$tool" "$dir/template.html" \
-  --ratio h --character neutral \
+node "$run" "$page" \
+  --ratio h \
+  --character neutral \
   --check-determinism
 ```
 
@@ -134,9 +137,9 @@ Find [Jacky and the AI community](https://www.jackywxsz.club) or [follow Jacky o
 | --- | --- |
 | [MotionCool 官网](https://motioncool.dev) | 试看 10 套有声样片和竖屏新作 |
 | [解锁 Pro](https://motioncool.dev/zh/pro) · [English](https://motioncool.dev/en/pro) | 早鸟 ¥59 / $9.9 一次买断 |
-| [Jacky 个人官网](https://www.jackywxsz.club) | 加入 AI 无限生长星球 |
+| [Jacky 官网](https://www.jackywxsz.club) | 加入 AI 无限生长星球 |
 | 微信 **Jackywxsz** | 备注 **MotionCool**，交流使用或咨询品牌专属 IP 与画风定制 |
-| [X · @Jackywxsz](https://x.com/Jackywxsz) | 关注样片和上新动态 |
+| [X / Twitter](https://x.com/Jackywxsz) | 关注 @Jackywxsz 的上新动态 |
 
 安装、交付与使用支持请联系 [support@motioncool.dev](mailto:support@motioncool.dev)。
 
