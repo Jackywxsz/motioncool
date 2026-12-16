@@ -1,4 +1,5 @@
 # 现代 OS 波普拼贴（os-pop-collage）：风格设计说明
+> 开源包不含下文提及的芽仔（Yazai）素材，演示角色不开放授权或商用。创作请使用可商用中性角色 `neutral`、纯图形 `none` 或自有 IP。
 
 本风格包以现代 macOS / iOS 界面语言做超现实波普拼贴全画布舞台（全画布第 4 一等风格，`site: true`）。色值与动效参数在 `skin.json`；元数据与转场在 `style.json`；样式、运行时引擎、7 姿势芽仔资产与三画幅示范模板分别在 `stage.css`、`engine.js`、`ip/yazai/` 与 `template.html`。
 

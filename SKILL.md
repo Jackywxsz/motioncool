@@ -35,6 +35,7 @@ metadata:
 1. **选风格并拷贝模板**：从 `library/styles/<风格>/` 复制 `template.html`（2.0 可参考 `template-v2.html`，改名 `index.html`）、`engine.js`，并确保页面可访问 `library/styles/_shared/`（含 `motion-core.js` / `actor-v2.js` / `puppet-2d.js` / `mechanisms.js`）与 `library/public/fonts/`。
 2. **选角色模式与分镜写稿**：按 [导演手册](references/directing.md) 写好 `window.TL`（含 `shots`、`cues`、`highlights`、`sfx`）与确定性 `window.seek(t)`，就绪置 `window.ready = true`。
    - 支持角色模式：`none`（无角色纯图形讲解）、`neutral`（原创免费可商用几何胶囊小导览员，按风格自动换肤，默认）。
+   - 演示中的作者个人 IP「芽仔（Yazai）」不开放授权与商用。使用开源模板创作时，须使用内置可商用 `neutral` 中性角色、`none` 纯图形模式，或替换为你自己的原创或自有 IP。
    - 可通过 `CONFIG.characterMode`、URL 参数 `?character=none|neutral` 或渲染参数 `--character` 随时切换。
    - 混排实拍/录屏见 [混合实拍指南](library/styles/_shared/HYBRID-MEDIA.md)。
 3. **关键静帧与 480 宽手机可读性确认（先画面后配音）**：

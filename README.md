@@ -1,14 +1,15 @@
 <p align="center">
-  <img src="./assets/readme/hero.png" width="100%" alt="MotionCool · Motion Skill with Good Taste — 把口播稿做成讲解动画。毛绒芽仔与像素、剪纸样片">
+  <img src="./assets/readme/hero.png" width="100%" alt="MotionCool · 把口播稿做成讲解动画。毛绒芽仔与像素、剪纸样片">
 </p>
+
+<p align="center"><strong>简体中文</strong> · <a href="./README.en.md">English</a></p>
 
 <p align="center">
   <a href="https://motioncool.dev"><strong>10 套有声样片</strong></a> ·
-  <a href="https://motioncool.dev/zh/pro"><strong>Pro 早鸟 ¥59 / $9.9</strong></a> ·
-  <a href="#english">English</a><br>
-  <a href="https://www.jackywxsz.club">Jacky 官网 · AI 无限生长星球</a> ·
-  <a href="https://x.com/Jackywxsz">X / Twitter</a><br>
-  <a href="#全渠道与联系">微信 Jackywxsz（备注 MotionCool）</a>
+  <a href="https://motioncool.dev/zh/pro"><strong>Pro 早鸟 ¥59 / $9.9</strong></a><br>
+  <a href="https://www.jackywxsz.club">Jacky 官网</a> ·
+  <a href="https://x.com/Jackywxsz">X / Twitter</a> ·
+  <a href="#全渠道与联系">微信 jackywxsz（备注 MotionCool）</a>
 </p>
 
 <a href="https://motioncool.dev"><img src="./assets/readme/preview-reel.gif" width="100%" alt="1080p 首发片剪辑。毛线裤拉亮灯光，芽仔从手绘笔记跳进像素关卡、漫画和水彩温室，最后登上巨幕。点击看有声样片"></a>
@@ -59,14 +60,23 @@
 
 ### Free-3 与 Pro 怎么选
 
-| 对比项目 | Free-3 | [Pro](https://motioncool.dev/zh/pro) |
-| --- | --- | --- |
-| 画风 | 3 套 | 全 10 套<br>上新免费同步 |
-| 画幅 | 16:9 | 16:9 · 4:3 · 3:4 |
-| 角色 | 两种模式 | 自有 IP<br>替换引导 |
-| 质检 | 静帧预审<br>480px 字号 | 另加多画幅<br>导演级质检 |
-| 价格 | MIT 免费 | ¥59 / $9.9<br>早鸟买断 |
-| 交付 | 自行安装 | 100% 线上<br>自动交付 |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="220" align="left">对比项目</th>
+      <th width="500" align="left">Free-3</th>
+      <th width="500" align="left"><a href="https://motioncool.dev/zh/pro">Pro</a></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td align="left">画风</td><td align="left">3 套</td><td align="left">全 10 套，后续上新免费同步</td></tr>
+    <tr><td align="left">画幅</td><td align="left">16:9</td><td align="left">16:9、4:3、3:4，博物馆九宫格漫画另支持 9:16</td></tr>
+    <tr><td align="left">角色</td><td align="left">中性导览员或纯图形</td><td align="left">两种模式，另附自有 IP 替换指南</td></tr>
+    <tr><td align="left">质检</td><td align="left">静帧预审与 480px 字号检查</td><td align="left">另含多画幅导演级质检</td></tr>
+    <tr><td align="left">价格</td><td align="left">MIT 免费</td><td align="left">早鸟 ¥59 / $9.9，一次买断</td></tr>
+    <tr><td align="left">交付</td><td align="left">自行安装</td><td align="left">线上自动交付</td></tr>
+  </tbody>
+</table>
 
 [**解锁 MotionCool Pro**](https://motioncool.dev/zh/pro) · 早鸟价截至 **2026-12-31**，2027 年起恢复 **¥99 / $19**。
 
@@ -111,40 +121,34 @@ node "$run" "$page" \
 
 打开 `review/` 下两组图片，查看原帧和 `*_480宽检查.png`。终端应显示三个时刻全部通过。换画风时，把 `style` 改为 `os-pop-collage` 或 `pixel-rpg-quest` 后重跑整段。
 
-## 角色授权
+## 角色使用
 
-演示中的芽仔（Yazai）为 Jacky 频道专属 IP，仅作展示参考，不开放商用；开源版与 Pro 版均内置可商用基础角色（`neutral`）与纯图形模式（`none`），Pro 支持按内置引导替换为你的自有 IP。
-
-芽仔只出现在 README 展示素材和官网样片中，两版交付的动画模板都不含芽仔。
-
-## English
-
-**MotionCool** turns a voiceover script into an animated explainer. Install it with `npx skills add Jackywxsz/motioncool` in your terminal. It works with Claude Code, Codex, Cursor and Antigravity. DeepSeek works too. For best results, try Claude, Gemini or ChatGPT.
-
-**Try it.** Ask your agent to turn your script into a 16:9 Paper Blue Sketch animation with the neutral guide. Review key frames at 480px wide, then export a watermark-free MP4 locally. To [test both character modes](#在本地验证模板), run the shell block above with Node.js 22+, ffmpeg, ffprobe and Chrome or Chromium. Check the stills in `review/` and look for three passing frame comparisons.
-
-**[Watch the 10 narrated demos](https://motioncool.dev).** Free-3 includes Paper Blue Sketch, Modern OS Pop Collage and 16-bit Pixel RPG in 16:9. Pro includes all three plus Warm Plush Wool Felt, Little Prince Watercolor, Clay Miniature, Manga Halftone, Retro Papercut, Neo Ink Editorial and Surreal Collage. New styles are included at no extra cost, starting with the 9:16 Museum Comic Grid in v2.6.
-
-**[Get MotionCool Pro](https://motioncool.dev/en/pro)** for 4:3 and 3:4 layouts, director-level review across formats and a guide to using your own character. Pay once with automatic online delivery. Early access costs **¥59 / $9.9** through December 31, 2026, then **¥99 / $19** from 2027.
-
-**Character rights.** Yazai (芽仔) belongs to Jacky’s channel and appears only in demos. Commercial use of Yazai is prohibited. Both editions include a commercially usable guide (`neutral`) and a graphics-only mode (`none`).
-
-Find [Jacky and the AI community](https://www.jackywxsz.club) or [follow Jacky on X](https://x.com/Jackywxsz). For custom characters and styles, add **Jackywxsz** on WeChat with the note **MotionCool** or email [support@motioncool.dev](mailto:support@motioncool.dev).
+开源版与 Pro 均提供可商用的中性导览员（`neutral`）和纯图形模式（`none`）。也可以换成你自己的原创或自有角色，Pro 附替换指南。两版模板均不含演示角色芽仔。
 
 ## 全渠道与联系
 
-| 入口 | 用途 |
-| --- | --- |
-| [MotionCool 官网](https://motioncool.dev) | 试看 10 套有声样片和竖屏新作 |
-| [解锁 Pro](https://motioncool.dev/zh/pro) · [English](https://motioncool.dev/en/pro) | 早鸟 ¥59 / $9.9 一次买断 |
-| [Jacky 官网](https://www.jackywxsz.club) | 加入 AI 无限生长星球 |
-| 微信 **Jackywxsz** | 备注 **MotionCool**，交流使用或咨询品牌专属 IP 与画风定制 |
-| [X / Twitter](https://x.com/Jackywxsz) | 关注 @Jackywxsz 的上新动态 |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="340" align="left">入口</th>
+      <th width="880" align="left">用途</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td align="left"><a href="https://motioncool.dev">MotionCool 官网</a></td><td align="left">试看 10 套有声样片和竖屏新作</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/zh/pro">解锁 Pro</a> · <a href="https://motioncool.dev/en/pro">英文版</a></td><td align="left">早鸟 ¥59 / $9.9 一次买断</td></tr>
+    <tr><td align="left"><a href="https://www.jackywxsz.club">Jacky 官网</a></td><td align="left">加入 AI 无限生长星球</td></tr>
+    <tr><td align="left">微信 <strong>jackywxsz</strong></td><td align="left">备注 <strong>MotionCool</strong>，交流使用或咨询品牌专属 IP 与画风定制</td></tr>
+    <tr><td align="left"><a href="https://x.com/Jackywxsz">X / Twitter</a></td><td align="left">关注 @Jackywxsz 的上新动态</td></tr>
+  </tbody>
+</table>
 
 安装、交付与使用支持请联系 [support@motioncool.dev](mailto:support@motioncool.dev)。
 
-### 许可与声明 · License
+## 许可与声明
 
-开源代码、内置基础角色与合成音效采用 [MIT](LICENSE) 许可。Xiaolai 和 Excalifont 字体遵循 SIL Open Font License 1.1。
+[MIT 许可](LICENSE) 仅适用于仓库源代码、Free-3 模板、内置程序绘制的中性角色（`character-slot.js`）及合成音效。
 
-Free-3 code, the neutral guide and synthesized effects use the MIT license. See [third-party notices](THIRD-PARTY-NOTICES.md) and [font licenses](licenses/) for the bundled fonts.
+**芽仔、`assets/readme/` 下的全部展示图片和动画，以及 MotionCool 品牌标识和徽标均归 Jacky 独家所有，保留所有权利。** 这些内容不在 MIT 许可范围内，不得商用、复制为角色素材或再分发。
+
+小赖体和 Excalifont 字体采用 SIL 开放字体许可 1.1，详见[第三方声明](THIRD-PARTY-NOTICES.md)和[字体许可原文](licenses/)。

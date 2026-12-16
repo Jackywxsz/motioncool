@@ -20,8 +20,19 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+END OF TERMS AND CONDITIONS
+
 Third-Party Notices:
 - Bundled Xiaolai and Excalifont webfont subsets are licensed under the SIL Open
   Font License 1.1 (see licenses/Xiaolai-OFL.txt and licenses/Excalifont-OFL.txt).
 - Built-in procedural neutral character artwork (character-slot.js) and
   synthesized SFX audio files are original works licensed under MIT above.
+
+Character IP, Brand & Showcase Carve-Out:
+The character "Yazai" (芽仔), all showcase visuals and animations under
+assets/readme/, and MotionCool brand marks and logos are the exclusive
+property of Jacky (All Rights Reserved). They are excluded from the MIT
+License above and may not be used commercially, copied as character assets,
+or redistributed. The MIT License above covers only the repository source
+code, Free-3 templates, the built-in procedural neutral character
+(character-slot.js), and synthesized SFX audio.
