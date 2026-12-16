@@ -30,7 +30,7 @@ npx skills add Jackywxsz/motioncool
 
 安装后，试着把这段话发给 Agent，再附上你的口播稿。
 
-> 用 MotionCool 把这段口播做成纸蓝手绘笔记动画。选 16:9 横屏，保留中性导览员。先给我看关键静帧和 480px 宽的手机预览，等我确认字号后再导出无声 MP4。
+> 用 MotionCool 把这段口播做成纸蓝手绘笔记动画。选 16:9 横屏，保留中性导览员。先给我看关键静帧和 480px 宽的手机预览，等我确认字号后再导出无水印 MP4。
 
 <img src="./assets/readme/workflow.svg" width="100%" alt="按口播稿拆镜头，选画风和画幅，检查关键静帧与 480px 宽小屏字号，最后在本地导出无水印 MP4">
 
@@ -66,7 +66,7 @@ node "$tool" "$dir/template.html" \
 
 <a href="https://motioncool.dev"><img src="./assets/readme/styles-spectrum.svg" width="100%" alt="免费版 3 套横屏画风，Pro 含全部 10 套与三种画幅。点击到 motioncool.dev 观看互动样片"></a>
 
-| Item | Free-3 | [MotionCool Pro](https://motioncool.dev/zh/pro) |
+| 对比项 | Free-3 | [MotionCool Pro](https://motioncool.dev/zh/pro) |
 | --- | --- | --- |
 | 画风 | 开源 3 套 | 全部 10 套，持续新增 |
 | 画幅 | 16:9 | 16:9、4:3、3:4 |
