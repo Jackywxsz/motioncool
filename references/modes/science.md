@@ -8,7 +8,7 @@
 - **禁止静态示意图**：机制组件必须在镜头推进中持续展现因果变化（粒子流动、筹码落盘、齿轮啮合、层级展开、脉冲传播或连锁推倒）。
 
 ## 2. 六大物理机制选型表（`library/styles/_shared/mechanisms.js`）
-所有组件挂载于 `window.JACKY_MECHANISMS`，直接传 `theme: styleId` 自动适配全部 10 套风格配色与线风：
+所有组件挂载于 `window.JACKY_MECHANISMS`，直接传 `theme: styleId` 自动适配各套全画布风格配色与线风：
 
 | 机制函数 | 适用概念 | 核心动态隐喻 |
 |---|---|---|

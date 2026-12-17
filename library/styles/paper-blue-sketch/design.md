@@ -1,5 +1,4 @@
 # 纸蓝手绘笔记全画布（paper-blue-sketch）：风格设计说明
-> 开源包不含下文提及的芽仔（Yazai）素材，演示角色不开放授权或商用。创作请使用可商用中性角色 `neutral`、纯图形 `none` 或自有 IP。
 
 本风格包是 Jacky 纸蓝基因与手绘研究笔记的全画布升级版（独立于旧 `paper-blue`、`retro-papercut` 与 `surreal-collage`，不改动旧风格任何文件）。色值与动效参数在同目录 `skin.json`；元数据与转场配置在 `style.json`；样式、运行时引擎、可直接起项目的通用骨架与 7 姿势精抠芽仔资产分别在 `stage.css`、`engine.js`、`template.html`、`ip/yazai/`。
 
