@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <title>16-bit 像素 RPG 闯关 × 全画布模板 · 全画布三画幅模板</title>
+  <title>16-bit 像素 RPG 闯关 · 全画布三画幅模板</title>
   <link rel="stylesheet" href="../../public/fonts/fonts.css">
   <link rel="stylesheet" href="stage.css">
   <style>
@@ -79,7 +79,7 @@
     const CHAR_SLOT = window.JACKY_CHARACTER_SLOT || null;
     const REQUESTED_CHAR_MODE = CHAR_SLOT
       ? CHAR_SLOT.resolveCharacterMode({config: CONFIG, strict: false})
-      : (CONFIG.characterMode || 'yazai');
+      : (CONFIG.characterMode || 'neutral');
 
     // 内联 7 姿势 HD-2D 像素芽仔元数据（与 ip/yazai/style-ip.json 保持一致，规避 file:// fetch 跨域限制）
     const DEFAULT_YAZAI_MANIFEST = {
@@ -161,9 +161,9 @@
         {id: 'S3', start: 6.0, end: 9.0, sceneTheme: 'starlight-boss', questTag: 'QUEST 03', chapter: 'Boss 击破通关', transition: 'dither-dissolve'},
       ],
       cues: [
-        {id: 1, show: 0.05, hide: 3.00, text: '用 像素闯关 任务主窗 开场，开箱直接抛出干货奖励'},
+        {id: 1, show: 0.00, hide: 3.00, text: '用 像素闯关 任务主窗 开场，开箱直接抛出干货奖励'},
         {id: 2, show: 3.00, hide: 6.00, text: '六步路线图配 核心拆解，一招 击破痛点 绝不枯燥'},
-        {id: 3, show: 6.00, hide: 8.95, text: '最后用 像素闯关 结算卡收尾，观众跟着一起 通关升级'},
+        {id: 3, show: 6.00, hide: 9.00, text: '最后用 像素闯关 结算卡收尾，观众跟着一起 通关升级'},
       ],
     };
 
@@ -289,7 +289,7 @@
           items: [
             {text: '4×4 Bayer 暮蓝夜空抖动 + 像素城堡远景', color: C.gold},
             {text: '高清锐利中文粗体，480px 小屏依然清楚', color: C.cyan},
-            {text: ACTIVE_CHAR_MODE === 'yazai' ? '像素芽仔刚体步进微跳 + 底部对话头像框' : '像素角色刚体步进微跳 + 底部 JRPG 对话框', color: C.hpGreen},
+            {text: '像素角色刚体步进微跳 + 底部 JRPG 对话框', color: C.hpGreen},
           ],
           progress: P(localT, 0.04, 0.36),
         });
@@ -452,7 +452,7 @@
           subtitle: '用 16-bit 像素 RPG 结构化拆解，复杂知识一屏看懂',
           items: [
             {text: '4×4 Bayer 抖动世界底 + 三画幅零裁切适配', color: C.gold},
-            {text: ACTIVE_CHAR_MODE === 'yazai' ? '7 姿势 HD-2D 像素芽仔 + 扒窗探头与对话头像框' : '7 姿态像素角色插槽 + 扒窗探头与对话头像框', color: C.cyan},
+            {text: '7 姿态像素角色插槽 + 扒窗探头与对话头像框', color: C.cyan},
           ],
           stamp: 'CLEAR!',
           progress: P(localT, 0.04, 0.36),

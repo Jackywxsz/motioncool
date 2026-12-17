@@ -3556,6 +3556,32 @@
       return this.store.loadFrame(mediaId, localTimeSec);
     }
 
+    // Showcase clips use the source clock. Never fall back to a poster or a held final frame.
+    async drawDemo(ctx, rect, t, {start = 0, sourceStart = 0, ink} = {}) {
+      const local = sourceStart + (t - start);
+      if (![t, start, sourceStart].every(Number.isFinite) || t < start || sourceStart < 0 || !(rect.w > 4 && rect.h > 4)) {
+        throw new Error('演示时间或格子无效');
+      }
+      const frame = await this.loadFrame(local);
+      const entry = frame?.entry;
+      if (!frame?.img || frame.previewOnly || entry?.type !== 'video' || !(entry.count > 1)) {
+        throw new Error('演示需要已抽帧的视频，不能使用封面或单帧');
+      }
+      if (Math.floor(local * (entry.fps || DEFAULT_FPS) + 1e-6) >= entry.count) {
+        throw new Error('演示超出源片范围，请缩短展示或补充素材');
+      }
+      const inner = {x: rect.x + 2, y: rect.y + 2, w: rect.w - 4, h: rect.h - 4};
+      const transform = computeMediaTransform(inner, frame.width, frame.height);
+      const {drawX, drawY, drawW, drawH} = transform;
+      ctx.save();
+      ctx.strokeStyle = ink || resolveTheme(this.style).ink;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(drawX - 1, drawY - 1, drawW + 2, drawH + 2);
+      ctx.drawImage(frame.img, drawX, drawY, drawW, drawH);
+      ctx.restore();
+      return {frameIndex: frame.frameIndex, transform};
+    }
+
     async draw(ctx, rect, localTimeSec = 0, opts = {}) {
       const mediaId = opts.mediaId || this.mediaId;
       const frame = mediaId ? await this.store.loadFrame(mediaId, localTimeSec) : null;

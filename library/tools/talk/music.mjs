@@ -1,9 +1,9 @@
 // 配乐：plan.audio.music = {file, gain?}；不写用风格默认曲，写 null 不要配乐。
 // build 时把配乐预混成一条和成片等长的铺底 WAV（public/media/<片>/music-bed.wav），作为一条 <audio> 交给 HyperFrames 和人声相加；
-// finish 照常对整条混音做 -12 LUFS。所以只要过 build，真人原声片和 TTS 配音片的配乐规则完全一样。
+// 全画布与旧版各自在合成后统一整片响度。
 //
 // 铺底的做法（沿用旧版 Remotion 的标准）：
-//   - 响度：把配乐的平均电平拉到 -34 dB（旧版 -38 dB，11-25 Jacky 听后要求稍响）；同时保证比人声整体低至少 16 LU（人声本来就小时跟着再压）。
+//   - 响度：有口播时在相同时间窗测量人声与铺底，默认相差 20 LU。无参考时以 -34 dBFS 为起点。
 //     plan 的 gain 是在这个自动值上再加减的 dB（+3 更响、-3 更轻）。
 //   - 句间空档：按逐字时间，说话区间前后各留 0.2 秒；空档里配乐抬 3 dB，0.25 秒渐变。
 //   - 首尾：开头 1 秒淡入、结尾 1.5 秒淡出（平方曲线，前后 0.5 秒几乎听不到）。
@@ -18,7 +18,7 @@ export const DEFAULT_STYLE = 'paper-blue';
 export const DEFAULT_MUSIC = {'paper-blue': 'music/paper-blue/default.mp3'};
 export const MIX = {
   targetDB: -34, // 配乐平均电平（dBFS，volumedetect 的 mean_volume 口径）
-  underVoiceLU: 16, // 至少比人声低这么多 LU
+  underVoiceLU: 20, // 有口播区间的目标响度差
   liftDB: 3, // 句间空档抬多少
   pad: 0.2, // 说话区间前后各留多少秒算“在说话”
   ramp: 0.25, // 抬升 / 回落的渐变秒数
@@ -158,9 +158,14 @@ function decode(file, sr) {
 }
 
 /** 整体响度（LUFS，ebur128）：只量 [start, start+duration) 这一截。全静音或量不出返回 null。 */
-export function loudness(file, start, duration) {
+export function loudness(file, start, duration, spans = []) {
   if (!file || !fs.existsSync(file)) return null;
-  const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-nostdin', '-ss', String(start), '-t', String(duration), '-i', file, '-map', '0:a:0', '-vn', '-af', 'ebur128', '-f', 'null', '-'], {encoding: 'utf8', maxBuffer: 64 * 1024 * 1024});
+  // Select the same 10 ms blocks on both stems, excluding pauses and unrelated music.
+  const windows = spans.map(([s, e]) => `between(t,${s},${e})`).join('+');
+  const filter = windows
+    ? `aresample=48000,aformat=channel_layouts=stereo,asetpts=PTS-STARTPTS,asetnsamples=n=480,aselect='${windows}',asetpts=N/SR/TB,ebur128`
+    : 'ebur128';
+  const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-nostdin', '-ss', String(start), '-t', String(duration), '-i', file, '-map', '0:a:0', '-vn', '-af', filter, '-f', 'null', '-'], {encoding: 'utf8', maxBuffer: 64 * 1024 * 1024});
   if (r.status !== 0) return null;
   const stderr = r.stderr || '';
   const m = stderr.slice(stderr.lastIndexOf('Summary:')).match(/I:\s+(-?\d+(?:\.\d+)?)\s+LUFS/);
@@ -198,9 +203,10 @@ function writeWav(file, interleaved, sr) {
  * @param {Array<{s:number,e:number}>} o.words 逐字时间（人声原始时间）
  * @param {number} [o.base] 成片 0 秒对应人声的第几秒
  * @param {number} [o.gain] 用户在自动电平上加减的 dB
+ * @param {string} [o.voiceFile] 同区间校准用的口播源文件
  * @param {number|null} [o.voiceLUFS] 人声整体响度；null 表示量不出（不做“低于人声”保护）
  */
-export function makeMusicBed({src, dest, duration, words, base = 0, gain = 0, voiceLUFS = null}) {
+export function makeMusicBed({src, dest, duration, words, base = 0, gain = 0, voiceLUFS = null, voiceFile = null}) {
   const sr = MIX.sampleRate;
   const stereo = decode(src, sr);
   const frames = Math.floor(stereo.length / 2);
@@ -218,8 +224,10 @@ export function makeMusicBed({src, dest, duration, words, base = 0, gain = 0, vo
     autoDB = voiceLUFS - MIX.underVoiceLU - musicLUFS;
     limitedByVoice = true;
   }
-  const gainDB = autoDB + gain;
+  let gainDB = autoDB + gain;
   const spans = talkingSpans(words, base, duration);
+  // Without a word clock, assume continuous speech instead of lifting the whole bed.
+  if (!spans.length && Number.isFinite(voiceLUFS)) spans.push([0, duration]);
   const env = envelope(duration, spans, gainDB, {sr});
   const xfade = Math.round(MIX.crossfade * sr);
   const out = new Float32Array(env.length * 2);
@@ -230,6 +238,24 @@ export function makeMusicBed({src, dest, duration, words, base = 0, gain = 0, vo
     out[2 * n + 1] = r * env[n];
   }
   writeWav(dest, out, sr);
+  let speechLUFS = null;
+  let bedLUFS = null;
+  if (voiceFile && Number.isFinite(voiceLUFS)) {
+    const windows = talkingSpans(words, base, duration, 0);
+    speechLUFS = loudness(voiceFile, base, duration, windows);
+    const initial = loudness(dest, 0, duration, windows);
+    if (speechLUFS !== null && initial !== null) {
+      // Respect explicit gain trims and cap automatic boosts on quiet sources.
+      const correction = Math.min(MIX.autoRange[1] - autoDB, speechLUFS - MIX.underVoiceLU + gain - initial);
+      autoDB += correction;
+      gainDB += correction;
+      const scale = amp(correction);
+      for (let n = 0; n < out.length; n++) out[n] *= scale;
+      writeWav(dest, out, sr);
+      bedLUFS = loudness(dest, 0, duration, windows);
+      limitedByVoice = true;
+    }
+  }
   const L = region.end - region.start;
   const X = Math.max(0, Math.min(xfade, Math.floor(L / 4)));
   const loopSeconds = L / sr, period = (L - X) / sr;
@@ -238,6 +264,6 @@ export function makeMusicBed({src, dest, duration, words, base = 0, gain = 0, vo
   return {
     meanDB: +meanDB.toFixed(1), musicLUFS: +musicLUFS.toFixed(1), autoDB: +autoDB.toFixed(1), gainDB: +gainDB.toFixed(1), userGain: gain, voiceLUFS, limitedByVoice,
     loop: {startSeconds: +(region.start / sr).toFixed(3), endSeconds: +(region.end / sr).toFixed(3), seconds: +loopSeconds.toFixed(3), crossfadeSeconds: X / sr, seams},
-    talkingSpans: spans.length,
+    talkingSpans: spans.length, speechLUFS, bedLUFS,
   };
 }

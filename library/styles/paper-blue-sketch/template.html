@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <title>纸蓝手绘笔记 × 全画布模板 · 全画布笔记模板</title>
+  <title>纸蓝手绘笔记 · 全画布笔记模板</title>
   <link rel="stylesheet" href="../../public/fonts/fonts.css">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -72,7 +72,7 @@
     const CHAR_SLOT = window.JACKY_CHARACTER_SLOT || null;
     const REQUESTED_CHAR_MODE = CHAR_SLOT
       ? CHAR_SLOT.resolveCharacterMode({config: CONFIG, strict: false})
-      : (CONFIG.characterMode || 'yazai');
+      : (CONFIG.characterMode || 'neutral');
 
     const YAZAI_MANIFEST = window.YAZAI_STYLE_IP || {
       "style": "paper-blue-sketch",
@@ -363,11 +363,11 @@
         结论拍板: 12.15,
       },
       cues: [
-        {id: 1, show: 0.05, hide: 2.80, text: '打开一页纸蓝笔记，所有线索一笔一画慢慢展开'},
+        {id: 1, show: 0.00, hide: 2.80, text: '打开一页纸蓝笔记，所有线索一笔一画慢慢展开'},
         {id: 2, show: 2.80, hide: 5.60, text: '把难题做成核心拆解，因果关系才能看得清清楚楚'},
         {id: 3, show: 5.60, hide: 8.40, text: '右下卷角翻页到新纸面，关键要点逐条打勾核对'},
         {id: 4, show: 8.40, hide: 11.20, text: '沿着纸蓝笔记往下推演，再把核心拆解拼成结论'},
-        {id: 5, show: 11.20, hide: 13.95, text: '用纸蓝橡皮擦出留白，最后稳稳盖上结论拍板'},
+        {id: 5, show: 11.20, hide: 14.00, text: '用纸蓝橡皮擦出留白，最后稳稳盖上结论拍板'},
       ],
       chars: [],
     };
@@ -406,7 +406,7 @@
     async function init() {
       const cueTexts = (TL.cues || []).map((c) => c.text).join('');
       const shotTexts = (TL.shots || []).map((s) => s.title || '').join('');
-      await PB.preloadFonts(cueTexts + shotTexts + (TL.title || '') + '纸蓝手绘笔记研究结论拆解核对清单芽仔观察中一笔一画清清楚楚结论拍板');
+      await PB.preloadFonts(cueTexts + shotTexts + (TL.title || '') + '纸蓝手绘笔记研究结论拆解核对清单导览笔记一笔一画清清楚楚结论拍板');
 
       const cv = STAGE_EL;
       const stage = PB.createStage(cv, {preset: PRESET});
@@ -644,9 +644,7 @@
             S1_FALLBACK_CARD.at(ctx, t, st + 0.62, 0.55);
             S1_GROUND.at(ctx, t, st + 1.05, 0.3);
           }
-          const obsTag = ACTIVE_CHAR_MODE === 'yazai'
-            ? '@芽仔观察中'
-            : (ACTIVE_CHAR_MODE === 'none' ? '@手绘要点' : '@导览笔记');
+          const obsTag = ACTIVE_CHAR_MODE === 'none' ? '@手绘要点' : '@导览笔记';
           stage.tag(obsTag, yzPos.tagX, yzPos.tagY, 36, P(t, st + 0.85, 0.24), C.blue);
         }
 

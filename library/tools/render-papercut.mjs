@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 全画布风格（retro-papercut / surreal-collage 等）正式渲染、音频混音与质检 CLI（零外部 npm 依赖，复用本机 Chrome + ffmpeg）。
-// 借鉴 dashi-animationstyle/pipeline/render.mjs 的无头 Chrome CDP 逐帧渲染设计，并统一接入 music.mjs 避让铺底、SFX 卡点与 -12 LUFS 标准化。
+// 借鉴 dashi-animationstyle/pipeline/render.mjs 的无头 Chrome CDP 逐帧渲染设计，并统一接入 music.mjs 避让铺底、SFX 卡点与 -14 LUFS 标准化。
 //
 // 用法：
 //   node tools/render-papercut.mjs <index.html|http://127.0.0.1:.../index.html> --stills t1,t2,t3 --outdir <dir> [--character none|neutral|custom|yazai] [--nosub] [--prefix <名>]
@@ -15,7 +15,7 @@ import {pathToFileURL} from 'node:url';
 import {buildMobileSheet} from './mobile-check.mjs';
 import {checkRichness, formatRichnessSummary} from './richness.mjs';
 import {
-  DEFAULT_RATIO,
+  DEFAULT_RATIO, RATIO_IDS,
   detectPresetBySize,
   getFormatPreset,
   resolveRatio,
@@ -43,32 +43,39 @@ export const SFX_DEFAULT_GAIN_DB = Object.freeze({
   tick: -14,
 });
 
-/** 2-pass 响度标准化目标口径（与 finish.mjs 一致：-12 LUFS，真峰值 <= -1.5 dBTP）。 */
-export const LOUDNORM_TARGET = Object.freeze({I: -12, TP: -1.5, LRA: 11});
+/** 2-pass 响度标准化目标口径（全画布口播：-14 LUFS，真峰值 <= -2 dBTP）。 */
+export const LOUDNORM_TARGET = Object.freeze({I: -14, TP: -2, LRA: 11});
+
+const CHARACTER_MODES = ["none","neutral"];
+const DEFAULT_SOUNDTRACK = 'none';
+const ratioHelp = RATIO_IDS.map(id => {
+  const {alias, w, h} = getFormatPreset(id);
+  return `${id} (${alias}, ${w}×${h})`;
+}).join(' / ');
 
 export const USAGE = `用法：
   1) 静帧 + 480 宽手机可读性检查图：
-     node tools/render-papercut.mjs <index.html|url> --stills t1,t2,t3 --outdir <dir> [--ratio h|h43|v34] [--character none|neutral|custom|yazai] [--nosub] [--prefix <名>]
+     node tools/render-papercut.mjs <index.html|url> --stills t1,t2,t3 --outdir <dir> [--ratio ${RATIO_IDS.join('|')}] [--character ${CHARACTER_MODES.join('|')}] [--nosub] [--prefix <名>]
   2) 3 时刻跨序 seek 逐像素确定性校验：
-     node tools/render-papercut.mjs <index.html|url> --check-determinism [auto|t1,t2,t3] [--ratio h|h43|v34] [--character none|neutral|custom|yazai] [--nosub]
+     node tools/render-papercut.mjs <index.html|url> --check-determinism [auto|t1,t2,t3] [--ratio ${RATIO_IDS.join('|')}] [--character ${CHARACTER_MODES.join('|')}] [--nosub]
   3) 渲染成片（默认按页面或 --ratio 决定分辨率，结束后自动跑 richness.mjs）：
-     node tools/render-papercut.mjs <index.html|url> --audio <wav> -o <out.mp4> [--ratio h|h43|v34] [--character none|neutral|custom|yazai] [--motion-log <out.json>] [--nosub] [--skip-richness]
+     node tools/render-papercut.mjs <index.html|url> --audio <wav> -o <out.mp4> [--ratio ${RATIO_IDS.join('|')}] [--character ${CHARACTER_MODES.join('|')}] [--motion-log <out.json>] [--nosub] [--skip-richness]
 
 选项：
-  --ratio <h|h43|v34>           画幅预设：h (16:9, 1920×1080) / h43 (4:3, 1440×1080) / v34 (3:4, 1080×1440)；也支持 16:9 / 4:3 / 3:4；未传时自动读页面 CANVAS_W/H/RATIO，均无则默认 h
-  --character <mode>            角色模式：none（纯图形）/ neutral（原创几何平替）/ custom（自有 IP）/ yazai（内部演示）；自动追加 ?character=<mode>
+  --ratio <${RATIO_IDS.join('|')}>           画幅预设：${ratioHelp}；也支持比例别名；未传时自动读页面 CANVAS_W/H/RATIO，均无则默认 h
+  --character <mode>            角色模式：${CHARACTER_MODES.join(' / ')}；自动追加 ?character=<mode>
   --motion-log <out.json>       渲染结束时自动抓取页面运动日志（window.__exportMotionLog / window.exportMotionLog / window.MOTION_SCENE_GRAPH.exportMotionLog）并落盘 JSON
   --stills <t1,t2,...>          导出指定秒数的 PNG 静帧，并自动联动 mobile-check.mjs 生成 *_480宽检查.png
   --outdir <目录>               静帧或 richness 报告输出目录
   --prefix <名>                 静帧与检查图文件名前缀（默认取页面目录名）
-  --check-determinism [值]      3 时刻跨序 seek 逐像素确定性校验（默认 auto = 25% / 50% / 75% 片长，也可传 t1,t2,t3）
+  --check-determinism [值]      别名 --determinism，3 时刻跨序 seek 逐像素确定性校验（默认 auto = 25% / 50% / 75% 片长，也可传 t1,t2,t3）
   --audio <文件>                口播音频文件（wav / mp3 / m4a）
   --no-audio                    渲染无声成片
-  --music <文件|default|none>   背景配乐（默认 default：优先找 library/music/<style>/default.mp3，无则回退 paper-blue/default.mp3；none 关闭）
+  --music <文件|none>   背景配乐（默认 ${DEFAULT_SOUNDTRACK}，none 关闭）
   --music-gain <dB>             配乐铺底电平微调（dB，默认 0，范围 [-20, 12]）
   --sfx <sfx.json|auto|none>    卡点音效（默认 auto：读取页面 window.TL.sfx；可传 JSON 文件或 none 关闭）
   --media <media.json>          外置混合媒体声明 JSON（可选；未传时自动探测页面 window.TL.media 并确定性抽帧缓存）
-  --no-loudnorm                 关闭成片 2-pass -12 LUFS / -1.5 dBTP 响度标准化
+  --no-loudnorm                 关闭成片 2-pass -14 LUFS / -2 dBTP 响度标准化
   -o, --out <out.mp4>           输出成片路径（默认 <页面目录>/<目录名>.mp4）
   --nosub, --no-subtitle        给页面追加 ?nosub=1（隐藏字幕与字幕底带）
   --skip-richness               成片完成后跳过 richness.mjs 自动丰富度检查
@@ -99,7 +106,7 @@ export function parseArgs(argv) {
     determinismSpec: 'auto',
     audio: null,
     noAudio: false,
-    music: 'default',
+    music: DEFAULT_SOUNDTRACK,
     musicGain: 0,
     sfx: 'auto',
     media: null,
@@ -146,6 +153,7 @@ export function parseArgs(argv) {
       case '--prefix':
         opts.prefix = nextVal();
         break;
+      case '--determinism':
       case '--check-determinism': {
         opts.checkDeterminism = true;
         const peek = argv[i + 1];
@@ -218,8 +226,8 @@ export function parseArgs(argv) {
       }
       case '--character': {
         const ch = String(nextVal()).trim().toLowerCase();
-        if (!['none', 'neutral', 'custom', 'yazai'].includes(ch)) {
-          throw new Error(`不支持的 --character 值 "${ch}"，可选：none、neutral、custom、yazai`);
+        if (!CHARACTER_MODES.includes(ch)) {
+          throw new Error(`不支持的 --character 值 "${ch}"，可选：${CHARACTER_MODES.join('、')}`);
         }
         opts.character = ch;
         break;
@@ -374,8 +382,8 @@ export function extractSpeechWords(tl) {
     const cueEnds = new Map();
     if (Array.isArray(tl.cues)) {
       for (const c of tl.cues) {
-        if (c && c.id !== undefined && Number.isFinite(Number(c.hide ?? c.end))) {
-          cueEnds.set(c.id, Number(c.hide ?? c.end));
+        if (c && c.id !== undefined && Number.isFinite(Number(c.hide ?? c.end ?? c.e))) {
+          cueEnds.set(c.id, Number(c.hide ?? c.end ?? c.e));
         }
       }
     }
@@ -396,7 +404,7 @@ export function extractSpeechWords(tl) {
   }
   if (Array.isArray(tl.cues) && tl.cues.length) {
     return tl.cues
-      .map((c) => ({s: Number(c.show ?? c.start), e: Number(c.hide ?? c.end)}))
+      .map((c) => ({s: Number(c.show ?? c.start ?? c.s), e: Number(c.hide ?? c.end ?? c.e)}))
       .filter((w) => Number.isFinite(w.s) && Number.isFinite(w.e) && w.e > w.s);
   }
   return [];
@@ -466,7 +474,7 @@ export function loadSfxEvents(sfxOpt = 'auto', pageSfx = [], {from = 0, to = Inf
 }
 
 /**
- * 透明广播级响度标准化（目标 I=-12 LUFS，真峰值 <= -1.5 dBTP）：
+ * 透明广播级响度标准化（目标 I=-14 LUFS，真峰值 <= -2 dBTP）：
  * - 先测量 EBU R128 综合响度与真峰值；遇全静音安全跳过。
  * - 使用恒定线性增益 + 4× 超采样前瞻真峰值限幅器（soxr 192kHz → alimiter → 48kHz），
  *   彻底避免 ffmpeg loudnorm 在人声峰值余量不足时静默回退 Dynamic 多段泵浦导致的「电流麦/发毛/抽吸」失真。
@@ -505,7 +513,7 @@ export function normalizeWavLoudness(inputWav, outputWav, target = LOUDNORM_TARG
     return {enabled: true, skipped: true, reason: 'silent', target: spec, measured: m};
   }
 
-  const tpLimitDb = target.TP - 0.5; // 留 0.5 dB 余量（-2.0 dBTP）防短瞬态 SFX + 192kbps AAC 编码后真峰值越过 -1.5 dBTP
+  const tpLimitDb = target.TP - 0.5; // 留 0.5 dB 余量（-2.5 dBTP）防短瞬态 SFX + 192kbps AAC 编码后真峰值越过 -2 dBTP
   const tpLimitLin = Math.pow(10, tpLimitDb / 20);
   const applyGain = (gainDb, useLimiter) => {
     const af = useLimiter
@@ -553,7 +561,7 @@ export function normalizeWavLoudness(inputWav, outputWav, target = LOUDNORM_TARG
   };
 }
 
-/** 合成完整 48kHz 立体声音轨：口播 + music.mjs 避让铺底 + SFX 卡点 + 透明 -12 LUFS 标准化。 */
+/** 合成完整 48kHz 立体声音轨：口播 + music.mjs 避让铺底 + SFX 卡点 + 透明 -14 LUFS 标准化。 */
 export function buildAudioMix({
   voiceAbs,
   from = 0,
@@ -561,7 +569,7 @@ export function buildAudioMix({
   style = DEFAULT_STYLE,
   speechWords = [],
   pageSfx = [],
-  music = 'default',
+  music = DEFAULT_SOUNDTRACK,
   musicGain = 0,
   sfx = 'auto',
   noLoudnorm = false,
@@ -586,6 +594,7 @@ export function buildAudioMix({
       words: speechWords,
       base: from,
       gain: musicGain,
+      voiceFile: voiceAbs,
       voiceLUFS,
     });
     musicInfo = {...musicResolved, ...bed};
@@ -656,7 +665,7 @@ export function buildAudioMix({
   let finalWav = mixedWav;
   let loudnormInfo = {enabled: false};
   if (!noLoudnorm && voiceIsSilent && (musicBedPath || sfxEvents.length > 0)) {
-    // 保护：口播音轨全静音时绝不将 -34 dB 铺底配乐暴拉 +22 dB 至 -12 LUFS（避免底噪与失真爆炸）
+    // 保护：口播音轨全静音时绝不将 -34 dB 铺底配乐暴拉 +20 dB 至 -14 LUFS（避免底噪与失真爆炸）
     console.warn(`[render-papercut] WARN 口播音频为空/静音（${voiceAbs}），跳过响度拉升以保护铺底配乐与音效电平`);
     finalWav = path.join(workDir, 'final-audio.wav');
     execFileSync('ffmpeg', [
@@ -954,6 +963,9 @@ async function openPage(cdp, pageUrl, {ratio = null} = {}) {
     if (errors.length) throw new Error(`页面初始化报错：\n  ${errors.join('\n  ')}`);
 
     const viewport = resolveRenderViewport(ratio, info);
+    if (ratio && info.style === 'museum-comic-grid' && viewport.ratio !== 'v916') {
+      throw new Error('museum-comic-grid 固定为 9:16，请使用 --ratio v916');
+    }
     if (viewport.width !== curW || viewport.height !== curH) {
       await S('Emulation.setDeviceMetricsOverride', {
         width: viewport.width,
@@ -1044,7 +1056,7 @@ async function injectMediaManifest(page, preparedMedia) {
 async function seekPage(page, t) {
   await evalInSession(
     page.S,
-    `(async () => { await window.seek(${Number(t).toFixed(6)}); return 1; })()`,
+    `(async () => { await window.seek(${Number(t)}); return 1; })()`,
     60000,
   );
   if (page.errors.length) {
@@ -1220,7 +1232,7 @@ export async function checkDeterminism(htmlPath, opts = {}) {
   });
 }
 
-/** 模式 3：渲染 30fps h264+aac 成片（支持 h / h43 / v34），默认结束后自动跑 richness.mjs。 */
+/** 模式 3：渲染 30fps h264+aac 成片（支持 h / h43 / v34 / v916），默认结束后自动跑 richness.mjs。 */
 export async function renderVideo(htmlPath, opts = {}) {
   const remote = isHttpUrl(htmlPath);
   const absHtml = remote ? null : path.resolve(htmlPath);
@@ -1271,7 +1283,7 @@ export async function renderVideo(htmlPath, opts = {}) {
             style: page.info.style || DEFAULT_STYLE,
             speechWords,
             pageSfx: page.info.sfx || [],
-            music: opts.music ?? 'default',
+            music: opts.music ?? DEFAULT_SOUNDTRACK,
             musicGain: opts.musicGain ?? 0,
             sfx: opts.sfx ?? 'auto',
             noLoudnorm: Boolean(opts.noLoudnorm),

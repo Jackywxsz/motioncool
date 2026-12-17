@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <title>现代 OS 波普拼贴 × 全画布模板 · Mac 主屏与 3D 键盘模板</title>
+  <title>现代 OS 波普拼贴 · Mac 主屏与 3D 键盘模板</title>
   <link rel="stylesheet" href="../../public/fonts/fonts.css">
   <link rel="stylesheet" href="stage.css">
   <style>
@@ -86,7 +86,7 @@
     const CHAR_SLOT = window.JACKY_CHARACTER_SLOT || null;
     const REQUESTED_CHAR_MODE = CHAR_SLOT
       ? CHAR_SLOT.resolveCharacterMode({config: CONFIG, strict: false})
-      : (CONFIG.characterMode || 'yazai');
+      : (CONFIG.characterMode || 'neutral');
 
     // 内嵌完整 7 姿势透明芽仔 manifest（与 library/styles/os-pop-collage/ip/yazai/style-ip.json 同步）
     const YAZAI_MANIFEST = window.YAZAI_STYLE_IP || {
@@ -183,9 +183,9 @@
         一屏看懂: 6.75,
       },
       cues: [
-        {id: 1, show: 0.05, hide: 3.00, text: REQUESTED_CHAR_MODE === 'yazai' ? '用 OS 波普 Mac 窗口 讲干货，芽仔踩亮 妙控键盘 超灵动' : '用 OS 波普 Mac 窗口 讲干货，点亮 妙控键盘 超灵动'},
+        {id: 1, show: 0.00, hide: 3.00, text: '用 OS 波普 Mac 窗口 讲干货，点亮 妙控键盘 超灵动'},
         {id: 2, show: 3.00, hide: 6.00, text: '对话气泡配 Spotlight 搜索，核心拆解 更像在用真系统'},
-        {id: 3, show: 6.00, hide: 8.95, text: REQUESTED_CHAR_MODE === 'yazai' ? '最后用 OS 波普 结论窗收尾，芽仔探头让重点 一屏看懂' : '最后用 OS 波普 结论窗收尾，核心重点 一屏看懂'},
+        {id: 3, show: 6.00, hide: 9.00, text: '最后用 OS 波普 结论窗收尾，核心重点 一屏看懂'},
       ],
     };
 
@@ -450,9 +450,7 @@
         stage.drawBubble(
           winX + 8,
           winY + winH + 34,
-          ACTIVE_CHAR_MODE === 'yazai'
-            ? (IS_H43 ? 'Mac 主屏演示，芽仔踩键互动！' : '干净 Mac 主屏做演示，芽仔踩键真互动！')
-            : (IS_H43 ? 'Mac 主屏演示，键盘联动互动！' : '干净 Mac 主屏做演示，键盘联动真互动！'),
+          (IS_H43 ? 'Mac 主屏演示，键盘联动互动！' : '干净 Mac 主屏做演示，键盘联动真互动！'),
           {
             variant: 'blue',
             tail: 'bl',

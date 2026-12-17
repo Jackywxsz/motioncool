@@ -1,6 +1,6 @@
 # MotionCool 2.0 真动效实战手册
 
-> 本文档面向零上下文 Agent：读完本手册即可在 10 套全画布风格中稳定交付**非幻灯片、通过双层 `motion-audit.mjs --strict`** 的 2.0 真动效成片。所有核心引擎均为本地 MIT 自研、零外部运行时依赖。
+> 本文档面向零上下文 Agent：读完本手册即可在 当前授权的全画布风格中稳定交付**非幻灯片、通过双层 `motion-audit.mjs --strict`** 的 2.0 真动效成片。所有核心引擎均为本地 MIT 自研、零外部运行时依赖。
 
 ---
 
@@ -245,7 +245,7 @@ node library/tools/rig-stress.mjs \
 `library/tools/render-papercut.mjs` 已内置完整广播级编码与音频管线：
 
 - **视频编码**：H.264 `High@4.1`（`-profile:v high -level:v 4.1`）、严格 CFR 帧率（2.0 动画推荐 `--fps 24`，拍二动作 12fps 整数倍无抖动；默认支持 `--fps 24` 或 `--fps 30`）、`yuv420p`、全链路 **BT.709**（删 ICC Profile + `out_color_matrix=bt709` + `color_primaries/trc/colorspace=bt709` + TV 有限色域）。
-- **音频响度**：`ebur128=peak=true` 测量 + 线性增益 2-pass 标准化至 **`-12 LUFS` / 真峰值 `≤ -1.5 dBTP`**（限幅器预留 `-2.0 dBTP` / `1ms` attack 防短瞬态 SFX 经 AAC 编码过冲），彻底避免动态多段泵浦失真（`--sfx auto` 自动挂载 `TL.sfx`）。
+- **口播交付**见[验收清单](narration-review.md)，全画布内部起点 -14 LUFS-I、-2 dBTP。
 - **本地 JSON 加载与自动导出 `motion-log.json`**：
   - 浏览器在 `file://` 协议下调用 `fetch('words.json')` 或 `fetch('ip/custom/rig.json')` 会触发 CORS 拦截。若项目使用 `fetch()` 读取本地 JSON，推荐在项目目录启动本机回环静态服务（如 `python3 -m http.server 8765 --bind 127.0.0.1`），并将 `http://127.0.0.1:8765/index.html` 直接传给 `render-papercut.mjs`（或在离线 `file://` 模式下将数据内联为 `<script src="data-bundle.js">`）；
   - 只要页面暴露 `window.__exportMotionLog()`（或 `window.exportMotionLog()` / `window.MOTION_SCENE_GRAPH.exportMotionLog()`），渲染时加上 `--motion-log "<项目>/out/motion-log.json"` 即可在成片结束时自动落盘供 `motion-audit.mjs` 审计。
@@ -269,7 +269,7 @@ node library/tools/render-papercut.mjs "http://127.0.0.1:8765/index.html" \
 
 ---
 
-## 6. 10 套风格的动效载体分级速查表
+## 6. 11 套风格的动效载体分级速查表（实际可用范围见本包 SKILL.md）
 
 | 分级 | 风格 ID | 中文名 | 免费开源 | 动效载体与主题扩展方式 |
 |---|---|---|---|---|
@@ -283,6 +283,7 @@ node library/tools/render-papercut.mjs "http://127.0.0.1:8765/index.html" \
 | | `neo-ink-editorial` | 新中式留白水墨 | Pro | 宣纸枯笔/飞白笔刷/朱砂印 + `puppet-2d.js`（水墨线） |
 | **实拍手作质感（2 套，内置通用件 + 按主题增补 + 代码物理）** | `plush-wool-felt` | 温暖毛绒羊毛毡 | Pro | 28 件实拍透明毛绒件 + `drawProceduralFeltText` + `drawPropWithWoolShadow` + `clip-actor.js` 12fps 序列帧 |
 | | `clay-miniature` | 软陶粘土微缩世界 | Pro | 内置软陶道具 + 按需增补 2–4 件实拍粘土件 + `evalClayLand` 弹性物理 |
+| **竖屏模块** | `museum-comic-grid` | 博物馆九宫格漫画 | Pro | 固定 `v916`，`index.html` + `art.mjs` + `timeline.mjs`，配齐底板、道具、词轴 |
 
 - 新主题视觉元素怎么来？详见 [按主题动态元素扩展 SOP](topic-elements.md)。
 - 如何替换为自己的品牌/个人 IP？详见 [自定义 IP 接入与三态规范](ip-onboard.md)。
