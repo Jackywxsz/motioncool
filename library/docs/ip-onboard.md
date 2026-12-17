@@ -1,6 +1,14 @@
 # 用户自定义 IP 一键替换与三态规范（IP Onboard）
 
-> MotionCool 2.0 通过 `library/styles/_shared/actor-v2.js` 彻底解耦「镜头导演调用」与「底层角色资产」，对外发布包（Free / Pro）严守版权红线：**默认内置原创可动平替 IP，10 分钟即可替换为任意自有品牌/个人 IP，且对外包物理剔除所有内部演示 IP 资产**。
+> MotionCool 2.0 通过 `library/styles/_shared/actor-v2.js` 彻底解耦「镜头导演调用」与「底层角色资产」，对外发布包（Free / Pro）严守版权红线：**默认内置原创可动平替 IP，2 分钟拖图或一句话即可替换为任意自有品牌/个人 IP，且对外包物理剔除所有内部演示 IP 资产**。
+
+---
+
+## 0. 2 分钟创作者极速上手（推荐，1 张图即可跑通全部风格）
+
+- **已有头像 / 吉祥物图片（1 步拖图）**：直接把图片发给 Agent，运行 `node library/tools/ip-prep.mjs "<原图>" "<项目>/ip/custom/stand.png"` 自动完成纯色去底、脏像素清零、4%–8% 紧凑裁切与 `600–1024px` 高度归一，随后静默执行 `node library/tools/ip-onboard-check.mjs --dir "<项目>/ip/custom" --strict` 并切换 `--character custom`。
+- **还没有图（1 句话生成）**：用一句话描述角色；有生图工具时直接生成 1 张纯平中性灰底 `#808080` 正面全身站姿图并自动整理成 `stand.png`；无生图工具时输出 1 条可复制提示词，用户出图拖回即可。
+- **1 张 `stand.png` 全片可用**：引擎自动复用到各姿态槽位；多姿势（`point.png` / `approve.png` / `peek.png` 等）以及下文 `rig.json` / `12fps` 序列帧均为**进阶可选**。
 
 ---
 
@@ -17,7 +25,7 @@
 
 ---
 
-## 2. 平面线条风格替换流程（10 分钟接入 `puppet-2d.js` v2）
+## 2. 进阶玩法（可选）：平面线条风格分件木偶（`puppet-2d.js` v2）
 
 适用风格：`manga-halftone`、`paper-blue-sketch`、`neo-ink-editorial`（以及支持 `custom` 贴纸的其余平面风格）。
 
@@ -70,7 +78,7 @@ node library/tools/rig-stress.mjs --style manga-halftone --ip-dir "<项目>/ip/c
 
 ---
 
-## 3. 实拍手作风格替换流程（`plush-wool-felt` / `clay-miniature`）
+## 3. 进阶玩法（可选）：实拍手作风格（`plush-wool-felt` / `clay-miniature`）
 
 先准备 1 张 **纯平中性灰 `#808080`、3200K 左上 45° 暖顶光** 的全身站姿透明图（`stand.png`），按预算与动效需求二选一：
 

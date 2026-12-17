@@ -28,5 +28,5 @@
 4. **合（定印象，10–13s）**：`point_target` 或 `hold_prop(flag/lightbulb)` 指向最终结论并给微笑定格。
 
 ## 4. 兼容贴图角色纪律
-- `neutral` 模式自动启用 6 部位关节角色（`head / torso / leftArm / rightArm / face / propSlot`）并按 10 套风格自动换肤。
+- `neutral` 模式自动启用 6 部位关节角色（`head / torso / leftArm / rightArm / face / propSlot`）并按各套全画布风格自动换肤。
 - `custom` / `yazai` 贴图角色统一使用 `drawActingSprite(ctx, spriteOrFrames, poseCfg, actorState, opts)`，支持 2–4 帧轻量序列帧切换，倾角锁死在 `±8°` 内且严格等比刚体缩放（`|scaleX| === |scaleY|`）。
