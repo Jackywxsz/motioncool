@@ -2321,7 +2321,7 @@
         }
       }
     }
-    return lines.filter((ln) => ln.length > 0).slice(0, 2);
+    return lines.filter((ln) => ln.length > 0);
   }
 
   function drawDialogSubtitle(ctx, t, tl, opts = {}) {
@@ -2405,12 +2405,13 @@
       let font = disp(fontSize, 800);
       const segs = tokenizeSubtitle(rawText, tl?.highlights || opts.highlights, tl?.emphasis || opts.emphasis);
       let lines = splitSegmentsToLines(ctx, segs, availW, font);
-      if (lines.length === 2 && fontSize > 36) {
+      if (lines.length >= 2 && fontSize > 36) {
         fontSize = Math.max(34, fontSize - 4);
         font = disp(fontSize, 800);
         lines = splitSegmentsToLines(ctx, segs, availW, font);
       }
 
+      if (lines.length > 2) throw new Error('字幕超过两行，请按词轴拆句');
       const lineH = Math.round(fontSize * 1.34);
       const totalH = lines.length * lineH;
       const startY = Math.round(inner.y + (inner.h - totalH) * 0.5 + lineH * 0.5);

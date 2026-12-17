@@ -4,6 +4,8 @@
 
 ---
 
+博物馆漫画（Pro）走独立 9:16 模块。保留纸底和旁白安全区，在 `art.mjs` 更换展品和构图，配套更新底板、道具、词轴和 `timeline.mjs` 节拍。以下两类适用于常规模板。
+
 ## 1. 纯代码平面 8 套风格（¥0 无限扩展，零生图 API）
 
 适用风格：`paper-blue-sketch`、`os-pop-collage`、`pixel-rpg-quest`（免费开源 3 套），以及 `retro-papercut`、`surreal-collage`、`little-prince-watercolor`、`manga-halftone`、`neo-ink-editorial`（Pro 5 套）。

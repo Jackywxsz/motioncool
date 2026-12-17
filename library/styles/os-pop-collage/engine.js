@@ -2871,7 +2871,7 @@
     const subTop = opts.subTop ?? (H > W ? 1236 : SUB_TOP);
     const bandH = H - subTop - BRAND_BAR_HEIGHT;
     const maxW = opts.maxWidth ?? Math.max(460, W - 128);
-    const fadeIn = clamp((t - cue.show) / 0.1, 0, 1);
+    const fadeIn = opts.fadeIn ? clamp((t - cue.show) / 0.1, 0, 1) : 1;
     const baseSize = opts.fontSize ?? (H > W ? 48 : (W < 1600 ? 50 : 54));
 
     const measureLine = (lineStr, fontSize) => {
@@ -2890,19 +2890,10 @@
 
     let linesData = [measureLine(cue.text, baseSize)];
     if (linesData[0].tot > maxW) {
-      if (H > W || bandH >= 175) {
-        const parts = splitSubTextTwoLines(cue.text);
-        let fs = Math.min(baseSize, 44);
-        linesData = parts.map((p) => measureLine(p, fs));
-        const widest = Math.max(...linesData.map((l) => l.tot));
-        if (widest > maxW) {
-          fs = Math.max(34, Math.floor(fs * (maxW / widest)));
-          linesData = parts.map((p) => measureLine(p, fs));
-        }
-      } else {
-        const shrunk = Math.max(36, Math.floor(baseSize * (maxW / linesData[0].tot)));
-        linesData = [measureLine(cue.text, shrunk)];
-      }
+      const parts = splitSubTextTwoLines(cue.text);
+      const size = Math.min(baseSize, H > W ? 44 : 42);
+      linesData = parts.map((part) => measureLine(part, size));
+      if (linesData.some((line) => line.tot > maxW)) throw new Error('字幕超出安全区，请按词轴拆句');
     }
 
     const centerY = opts.y ?? Math.round(subTop + bandH * 0.50);

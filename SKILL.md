@@ -55,12 +55,13 @@ node "$SK/library/tools/env-check.mjs"
      node "$SK/library/tools/render-papercut.mjs" "<项目>/index.html" --ratio h --character neutral --audio "<口播音频.wav>" --music none --sfx auto --format jpeg -o "<项目>/out/video.mp4"
      ```
      铺底音乐可传自有免版权音频 `--music "<bgm.mp3>"`；无声演示传 `--no-audio`。
-   - **后台静默质检与自动修复**：依次在后台运行跨序确定性校验（`--check-determinism`）、双层反幻灯片门禁（`motion-audit.mjs --strict`）、黑帧/卡死卫生检（`richness.mjs`）与手机字号/2-pass `-12 LUFS` 响度复核；若任意门禁未过，Agent 后台自动修复并重跑，不向用户堆砌工程日志或追加审批。
+   - **后台静默质检与自动修复**：依次在后台运行跨序确定性校验（`--check-determinism`）、双层反幻灯片门禁（`motion-audit.mjs --strict`）、黑帧/卡死卫生检（`richness.mjs`）与手机字号/2-pass `-14 LUFS-I` 响度复核；若任意门禁未过，Agent 后台自动修复并重跑，不向用户堆砌工程日志或追加审批。
 3. **干净交付**：直接给出最终 MP4 路径，并提示如需回剪映/CapCut 统一做字幕，可一键追加 `--nosub` 导出干净无字幕版本。
 
 ## 参考手册与角色模式
 
 - 支持角色模式：`none`（无角色纯图形讲解）、`neutral`（原创可商用几何胶囊小导览员，按风格自动换肤，默认）（可通过 `--character`、`?character=` 或 `CONFIG.characterMode` 随时切换）。
+- 按[口播验收](library/docs/narration-review.md)逐句回拼、核对演示与截图、节奏和混音。
 - 导演与分镜原则见 [导演手册](references/directing.md)，音频与响度见 [声音与混音](references/voice.md)。
 - 2.0 真动效实战、主题动态元素扩展与自定义 IP 工程接入见 [2.0 实战手册](library/docs/motioncool-2.0.md)、[主题元素扩展](library/docs/topic-elements.md) 与 [自定义 IP 接入](library/docs/ip-onboard.md)。
 

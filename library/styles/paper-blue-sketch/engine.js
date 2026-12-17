@@ -3075,7 +3075,7 @@
     const subTop = opts.subTop ?? (H > W ? 1236 : SUB_TOP);
     const bandH = H - subTop - BRAND_BAR_HEIGHT;
     const maxW = opts.maxWidth ?? Math.max(480, W - 112);
-    const a = subIn(cues, cue, t, 0.08);
+    const a = opts.fadeIn ? subIn(cues, cue, t, 0.08) : 1;
     const baseSize = opts.fontSize ?? (H > W ? 54 : (W < 1600 ? 56 : 64));
 
     const measureLine = (lineStr, fontSize) => {
@@ -3093,19 +3093,10 @@
 
     let linesData = [measureLine(cue.text, baseSize)];
     if (linesData[0].tot > maxW) {
-      if (H > W || bandH >= 180) {
-        const parts = splitSubTextTwoLines(cue.text);
-        let fs = Math.min(baseSize, 48);
-        linesData = parts.map((p) => measureLine(p, fs));
-        const widest = Math.max(...linesData.map((l) => l.tot));
-        if (widest > maxW) {
-          fs = Math.max(36, Math.floor(fs * (maxW / widest)));
-          linesData = parts.map((p) => measureLine(p, fs));
-        }
-      } else {
-        const shrunk = Math.max(40, Math.floor(baseSize * (maxW / linesData[0].tot)));
-        linesData = [measureLine(cue.text, shrunk)];
-      }
+      const parts = splitSubTextTwoLines(cue.text);
+      const size = Math.min(baseSize, H > W ? 44 : 42);
+      linesData = parts.map((part) => measureLine(part, size));
+      if (linesData.some((line) => line.tot > maxW)) throw new Error('字幕超出安全区，请按词轴拆句');
     }
 
     const r = mulberry32((cue.id || 1) * 977 + 3);

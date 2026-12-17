@@ -1,6 +1,6 @@
 # 混合实拍接入指南（人物口播动态运镜窗 + 真实截图/录屏）
 
-本文档说明如何在 3 套全画布风格（`paper-blue-sketch` / `retro-papercut` / `surreal-collage`）× 3 种画幅（`h` 16:9 / `h43` 4:3 / `v34` 3:4）中原生混排**人物口播动态运镜窗（`PresenterCamera`）**与**真实截图/录屏画框（`MediaFrame`）**，并保持 100% 跨序确定性。
+可用风格和画幅以本包 SKILL.md 为准。完整演示与字幕、分页验收见[口播验收](../../docs/narration-review.md)。以下用常规模板举例，说明如何混排**人物口播动态运镜窗（`PresenterCamera`）**与**真实截图/录屏画框（`MediaFrame`）**，并保持 100% 跨序确定性。
 
 ---
 

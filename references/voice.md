@@ -12,5 +12,7 @@
 
 ## 响度标准
 
-- `render-papercut.mjs` 默认执行 2-pass 响度标准化，目标 **-12 LUFS**、真峰值 **≤ -1.5 dBTP**。
+按[口播验收](../library/docs/narration-review.md)复核同区间配乐差与编码后峰值。
+
+- `render-papercut.mjs` 默认执行 2-pass 响度标准化，目标 **-14 LUFS-I**、真峰值 **≤ -2 dBTP**。
 - 调试无音频演示可传 `--no-audio`；如需跳过响度标准化可传 `--no-loudnorm`。
