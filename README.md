@@ -56,7 +56,7 @@
   <img src="./assets/readme/surreal-collage.webp" width="410" alt="10 超现实拼贴 · 芽仔、巨大眼睛与秒表记录视线停留时间">
 </p>
 
-**v2.6 上新** · 11 套精选画风由 Free-3 开源的 3 套与 Pro 专属的 8 套组成。第 11 套是 [博物馆九宫格漫画](https://motioncool.dev)，专为 9:16 竖屏制作。仓库保留现有 10 张 `assets/readme/` 预览图，第 11 套以官网实时展示为准，不新增虚构本地图片。
+**v2.6 上新** · 11 套精选画风由 Free-3 开源的 3 套与 Pro 专属的 8 套组成。第 11 套是 [博物馆九宫格漫画](https://motioncool.dev)，专为 9:16 竖屏制作。上方展示 10 套横版预览图，第 11 套 9:16 竖屏成片可在官网直接观看完整有声演示。
 
 ### Free-3 与 Pro 怎么选
 
@@ -135,7 +135,7 @@ node "$run" "$page" \
     </tr>
   </thead>
   <tbody>
-    <tr><td align="left"><a href="https://motioncool.dev">MotionCool 官网</a></td><td align="left">试看 11 套画风的完整有声样片和竖屏新作</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev">MotionCool 官网</a></td><td align="left">试看全部 11 套画风有声样片（含 9:16 竖屏新作）</td></tr>
     <tr><td align="left"><a href="https://motioncool.dev/zh/pro">解锁 Pro</a> · <a href="https://motioncool.dev/en/pro">英文版</a></td><td align="left">早鸟 ¥59 / $9.9 一次买断</td></tr>
     <tr><td align="left"><a href="https://www.jackywxsz.club">Jacky 官网</a></td><td align="left">加入 AI 无限生长星球</td></tr>
     <tr><td align="left">微信 <strong>jackywxsz</strong></td><td align="left">备注 <strong>MotionCool</strong>，交流使用或咨询品牌专属 IP 与画风定制</td></tr>

@@ -56,7 +56,7 @@ Use [Paper Blue Sketch](library/styles/paper-blue-sketch/design.md) to explain a
   <img src="./assets/readme/surreal-collage.webp" width="410" alt="10 Surreal Collage · Yazai, a giant eye and a stopwatch track how long a gaze lingers.">
 </p>
 
-The repository keeps the ten existing preview images in `assets/readme/`. The eleventh style has no fabricated local image and is shown live on the website.
+Other Pro styles include Little Prince Watercolor, Clay Miniature, Manga Halftone, Retro Papercut, Neo Ink Editorial, Surreal Collage, and the 9:16 vertical Museum Comic Grid.
 
 **New in v2.6** · The 11 curated styles combine 3 open-source Free-3 styles with 8 Pro styles. Style #11, [Museum Comic Grid](https://motioncool.dev), is designed for 9:16 vertical video and is shown live on the website.
 
@@ -137,7 +137,7 @@ Both editions include a neutral guide for commercial use (`neutral`) and a graph
     </tr>
   </thead>
   <tbody>
-    <tr><td align="left"><a href="https://motioncool.dev">MotionCool</a></td><td align="left">Watch 11 art styles with sound and the new vertical short.</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev">MotionCool</a></td><td align="left">Watch all 11 art styles with sound (including the 9:16 vertical short).</td></tr>
     <tr><td align="left"><a href="https://motioncool.dev/en/pro">Get Pro</a> · <a href="https://motioncool.dev/zh/pro">Chinese site</a></td><td align="left">Pay once at the early bird price of ¥59 / $9.9.</td></tr>
     <tr><td align="left"><a href="https://www.jackywxsz.club">Jacky’s website</a></td><td align="left">Join Jacky’s AI creator community.</td></tr>
     <tr><td align="left">WeChat: <strong>jackywxsz</strong></td><td align="left">Add the note <strong>MotionCool</strong> for help or custom characters and styles.</td></tr>
