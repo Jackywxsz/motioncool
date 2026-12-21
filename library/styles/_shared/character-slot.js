@@ -3,7 +3,7 @@
  * 支持 4 种角色模式：
  *   - 'none'    : 无角色纯图形讲解模式（不渲染角色、不发图片请求）
  *   - 'neutral' : 原创可商用 6 部位可独立驱动关节导览员（head / torso / leftArm / rightArm / face / propSlot + legs），
- *                 程序化矢量绘制，零外部图片版权依赖，自动适配全部 10 套一等风格主题，并支持 character-acting 肢体演绎
+ *                 程序化矢量绘制，零外部图片版权依赖，自动适配全部 11 套一等风格主题，并支持 character-acting 肢体演绎
  *   - 'custom'  : 用户自有角色插槽（读取 ip/custom/<pose>.png 或 ip/custom/stand.png，等比刚体缩放，无图安全回退 neutral）
  *   - 'yazai'   : 内部主仓默认芽仔模式（若 ip/yazai/ 资产缺失则由模板安全降级至 neutral/none，绝不裂图）
  *
@@ -145,7 +145,7 @@
     P6_peek_felt: 'peek',
   });
 
-  /** 10 套一等全画布风格的自动换肤主题（含描边、底色、围巾主色、点缀色、材质模式与定格节拍）。 */
+  /** 11 套一等全画布风格的自动换肤主题（含描边、底色、围巾主色、点缀色、材质模式与定格节拍）。 */
   const STYLE_THEMES = Object.freeze({
     'paper-blue-sketch': Object.freeze({
       id: 'paper-blue-sketch',
@@ -371,7 +371,7 @@
     });
   }
 
-  /** 将 10 套风格的任意姿势 ID 或 poseCfg 归一映射到 7 种通用姿态。 */
+  /** 将 11 套风格的任意姿势 ID 或 poseCfg 归一映射到 7 种通用姿态。 */
   function resolveNeutralPose(poseInput, poseCfg, opts = {}) {
     if (opts && (opts.mode === 'peek' || opts.mode === 'panel-peek' || opts.mode === 'peek-card' || opts.mode === 'scroll-peek' || opts.mode === 'card-peek')) {
       return 'peek';
@@ -2013,7 +2013,7 @@
   }
 
   /**
-   * 统一角色绘制分流器（供全部 10 套引擎 drawYazaiSprite / stage.character 调用）：
+   * 统一角色绘制分流器（供全部 11 套引擎 drawYazaiSprite / stage.character 调用）：
    *   - 'none'    → 返回 {handled: true, drawn: false, mode: 'none'}
    *   - 'neutral' → 渲染 6 部位可驱动中性导览员，返回 {handled: true, ...}
    *   - 'custom'  → 渲染用户自有图片（无图安全回退 neutral），返回 {handled: true, ...}
@@ -2040,7 +2040,7 @@
   }
 
   /**
-   * 安全加载角色图片资产（供全部 10 套 template.html 统一使用）：
+   * 安全加载角色图片资产（供全部 11 套 template.html 统一使用）：
    *   - none / neutral 模式：0 网络/文件请求，直接返回空表（杜绝 404 与裂图）
    *   - custom 模式：按 poseId → 规范姿势名 → stand.png 顺序加载 ip/custom/*.png；若全无则自动安全降级为 neutral
    *   - yazai 模式：按 manifest 加载 ip/yazai/*.png；若 0 张成功加载（如已剔除芽仔资产的公开包）则自动安全降级为 neutral

@@ -5,7 +5,7 @@
 <p align="center"><strong>简体中文</strong> · <a href="./README.en.md">English</a></p>
 
 <p align="center">
-  <a href="https://motioncool.dev"><strong>10 套有声样片</strong></a> ·
+  <a href="https://motioncool.dev"><strong>11 套画风</strong></a> ·
   <a href="https://motioncool.dev/zh/pro"><strong>Pro 早鸟 ¥59 / $9.9</strong></a><br>
   <a href="https://www.jackywxsz.club">Jacky 官网</a> ·
   <a href="https://x.com/Jackywxsz">X / Twitter</a> ·
@@ -15,7 +15,7 @@
 <a href="https://motioncool.dev"><img src="./assets/readme/preview-reel.gif" width="100%" alt="1080p 首发片剪辑。毛线裤拉亮灯光，芽仔从手绘笔记跳进像素关卡、漫画和水彩温室，最后登上巨幕。点击看有声样片"></a>
 
 <p align="center">
-  <a href="https://motioncool.dev"><strong>▶ 去官网看 10 套完整有声样片</strong></a>
+  <a href="https://motioncool.dev"><strong>▶ 去官网看 11 套画风的完整有声样片</strong></a>
 </p>
 
 <p align="center"><code>npx skills add Jackywxsz/motioncool</code></p>
@@ -37,9 +37,9 @@
 
 讲概念选[纸蓝手绘笔记](library/styles/paper-blue-sketch/design.md)，演示工具选[现代 OS 波普拼贴](library/styles/os-pop-collage/design.md)，把教程做成闯关任务选 [16-bit 像素 RPG](library/styles/pixel-rpg-quest/design.md)。
 
-## Pro · 解锁全部 10 套
+## Pro · 解锁全部 11 套画风
 
-**含上面 3 套和下面 7 套，后续上新免费同步。** 旗舰画风「温暖毛绒羊毛毡」把焦虑时的心理活动搬进驾驶舱。警报拉满，谁在掌舵？
+**含上面 3 套开源画风和 8 套 Pro 画风，后续上新免费同步。** 旗舰画风「温暖毛绒羊毛毡」把焦虑时的心理活动搬进驾驶舱。警报拉满，谁在掌舵？
 
 <img src="./assets/readme/plush-wool-felt.webp" width="100%" alt="04 温暖毛绒羊毛毡 · 芽仔紧握方向盘，针织座舱里亮起红色警报">
 
@@ -56,7 +56,7 @@
   <img src="./assets/readme/surreal-collage.webp" width="410" alt="10 超现实拼贴 · 芽仔、巨大眼睛与秒表记录视线停留时间">
 </p>
 
-**v2.6 上新** · 除这 10 套外，Pro 用户已免费同步第 11 套 [博物馆九宫格漫画](https://motioncool.dev)，专为 9:16 竖屏制作。
+**v2.6 上新** · 11 套精选画风由 Free-3 开源的 3 套与 Pro 专属的 8 套组成。第 11 套是 [博物馆九宫格漫画](https://motioncool.dev)，专为 9:16 竖屏制作。上方展示 10 套横版预览图，第 11 套 9:16 竖屏成片可在官网直接观看完整有声演示。
 
 ### Free-3 与 Pro 怎么选
 
@@ -69,7 +69,7 @@
     </tr>
   </thead>
   <tbody>
-    <tr><td align="left">画风</td><td align="left">3 套</td><td align="left">全 10 套，后续上新免费同步</td></tr>
+    <tr><td align="left">画风</td><td align="left">3 套</td><td align="left">11 套画风（Free-3 3 套 + Pro 8 套），后续上新免费同步</td></tr>
     <tr><td align="left">画幅</td><td align="left">16:9</td><td align="left">16:9、4:3、3:4，博物馆九宫格漫画另支持 9:16</td></tr>
     <tr><td align="left">角色</td><td align="left">中性导览员或纯图形</td><td align="left">两种模式，另附自有 IP 替换指南</td></tr>
     <tr><td align="left">质检</td><td align="left">静帧预审与 480px 字号检查</td><td align="left">另含多画幅导演级质检</td></tr>
@@ -135,7 +135,7 @@ node "$run" "$page" \
     </tr>
   </thead>
   <tbody>
-    <tr><td align="left"><a href="https://motioncool.dev">MotionCool 官网</a></td><td align="left">试看 10 套有声样片和竖屏新作</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev">MotionCool 官网</a></td><td align="left">试看全部 11 套画风有声样片（含 9:16 竖屏新作）</td></tr>
     <tr><td align="left"><a href="https://motioncool.dev/zh/pro">解锁 Pro</a> · <a href="https://motioncool.dev/en/pro">英文版</a></td><td align="left">早鸟 ¥59 / $9.9 一次买断</td></tr>
     <tr><td align="left"><a href="https://www.jackywxsz.club">Jacky 官网</a></td><td align="left">加入 AI 无限生长星球</td></tr>
     <tr><td align="left">微信 <strong>jackywxsz</strong></td><td align="left">备注 <strong>MotionCool</strong>，交流使用或咨询品牌专属 IP 与画风定制</td></tr>
