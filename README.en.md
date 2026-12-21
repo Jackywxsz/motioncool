@@ -5,7 +5,7 @@
 <p align="center"><a href="./README.md">简体中文</a> · <strong>English</strong></p>
 
 <p align="center">
-  <a href="https://motioncool.dev"><strong>10 demos with sound</strong></a> ·
+  <a href="https://motioncool.dev"><strong>11 art styles</strong></a> ·
   <a href="https://motioncool.dev/en/pro"><strong>Pro early bird ¥59 / $9.9</strong></a><br>
   <a href="https://www.jackywxsz.club">Jacky’s website</a> ·
   <a href="https://x.com/Jackywxsz">X / Twitter</a> ·
@@ -15,7 +15,7 @@
 <a href="https://motioncool.dev"><img src="./assets/readme/preview-reel.gif" width="100%" alt="Watch Yazai jump from a sketchbook into a pixel game, a comic and a watercolor greenhouse. Click for demos with sound."></a>
 
 <p align="center">
-  <a href="https://motioncool.dev"><strong>▶ Watch all 10 demos with sound</strong></a>
+  <a href="https://motioncool.dev"><strong>▶ Watch all 11 art styles with sound</strong></a>
 </p>
 
 <p align="center"><code>npx skills add Jackywxsz/motioncool</code></p>
@@ -37,9 +37,9 @@ It works with **Claude Code, Codex, Cursor and Antigravity**. You can start with
 
 Use [Paper Blue Sketch](library/styles/paper-blue-sketch/design.md) to explain a concept, [Modern OS Pop Collage](library/styles/os-pop-collage/design.md) to demo a tool or [16-bit Pixel RPG](library/styles/pixel-rpg-quest/design.md) to turn a tutorial into a quest.
 
-## Pro · All 10 styles
+## Pro · All 11 art styles
 
-**Get the three styles above, the seven below and new releases at no extra cost.** In Warm Plush Wool Felt, anxiety takes over the cockpit. With every alarm going off, who’s at the wheel?
+**Get the three open-source Free-3 styles, eight Pro styles and new releases at no extra cost.** In Warm Plush Wool Felt, anxiety takes over the cockpit. With every alarm going off, who’s at the wheel?
 
 <img src="./assets/readme/plush-wool-felt.webp" width="100%" alt="04 Warm Plush Wool Felt · Yazai grips the wheel as red alarms light up the knitted cockpit.">
 
@@ -56,9 +56,9 @@ Use [Paper Blue Sketch](library/styles/paper-blue-sketch/design.md) to explain a
   <img src="./assets/readme/surreal-collage.webp" width="410" alt="10 Surreal Collage · Yazai, a giant eye and a stopwatch track how long a gaze lingers.">
 </p>
 
-Other Pro styles include Little Prince Watercolor, Clay Miniature, Manga Halftone, Retro Papercut, Neo Ink Editorial and Surreal Collage.
+The repository keeps the ten existing preview images in `assets/readme/`. The eleventh style has no fabricated local image and is shown live on the website.
 
-**New in v2.6** · Pro users also get an eleventh style at no extra cost. [Museum Comic Grid](https://motioncool.dev) is designed for 9:16 vertical video.
+**New in v2.6** · The 11 curated styles combine 3 open-source Free-3 styles with 8 Pro styles. Style #11, [Museum Comic Grid](https://motioncool.dev), is designed for 9:16 vertical video and is shown live on the website.
 
 ### Free-3 or Pro?
 
@@ -71,7 +71,7 @@ Other Pro styles include Little Prince Watercolor, Clay Miniature, Manga Halfton
     </tr>
   </thead>
   <tbody>
-    <tr><td align="left">Styles</td><td align="left">3 styles</td><td align="left">All 10 styles, plus new releases at no extra cost</td></tr>
+    <tr><td align="left">Styles</td><td align="left">3 styles</td><td align="left">11 art styles (3 Free-3 + 8 Pro), plus new releases at no extra cost</td></tr>
     <tr><td align="left">Formats</td><td align="left">16:9</td><td align="left">16:9, 4:3 and 3:4, plus 9:16 for Museum Comic Grid</td></tr>
     <tr><td align="left">Characters</td><td align="left">Neutral guide or graphics only</td><td align="left">Both modes, plus a guide to using your own character</td></tr>
     <tr><td align="left">Review</td><td align="left">Check key frames and text at 480px</td><td align="left">Director-level review across formats</td></tr>
@@ -137,7 +137,7 @@ Both editions include a neutral guide for commercial use (`neutral`) and a graph
     </tr>
   </thead>
   <tbody>
-    <tr><td align="left"><a href="https://motioncool.dev">MotionCool</a></td><td align="left">Watch 10 demos with sound and the new vertical short.</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev">MotionCool</a></td><td align="left">Watch 11 art styles with sound and the new vertical short.</td></tr>
     <tr><td align="left"><a href="https://motioncool.dev/en/pro">Get Pro</a> · <a href="https://motioncool.dev/zh/pro">Chinese site</a></td><td align="left">Pay once at the early bird price of ¥59 / $9.9.</td></tr>
     <tr><td align="left"><a href="https://www.jackywxsz.club">Jacky’s website</a></td><td align="left">Join Jacky’s AI creator community.</td></tr>
     <tr><td align="left">WeChat: <strong>jackywxsz</strong></td><td align="left">Add the note <strong>MotionCool</strong> for help or custom characters and styles.</td></tr>
