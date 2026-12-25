@@ -5,7 +5,7 @@
 <p align="center"><a href="./README.md">简体中文</a> · <strong>English</strong></p>
 
 <p align="center">
-  <a href="https://motioncool.dev"><strong>11 art styles</strong></a> ·
+  <a href="https://motioncool.dev/en"><strong>MotionCool Official Website</strong></a> ·
   <a href="https://motioncool.dev/en/pro"><strong>Pro early bird ¥59 / $9.9</strong></a><br>
   <a href="https://www.jackywxsz.club">Jacky’s website</a> ·
   <a href="https://x.com/Jackywxsz">X / Twitter</a> ·
@@ -35,11 +35,11 @@ It works with **Claude Code, Codex, Cursor and Antigravity**. You can start with
   <img src="./assets/readme/pixel-rpg-quest.webp" width="410" alt="03 16-bit Pixel RPG · Yazai levels up and unlocks four habit quests.">
 </p>
 
-Use [Paper Blue Sketch](library/styles/paper-blue-sketch/design.md) to explain a concept, [Modern OS Pop Collage](library/styles/os-pop-collage/design.md) to demo a tool or [16-bit Pixel RPG](library/styles/pixel-rpg-quest/design.md) to turn a tutorial into a quest.
+Use [Paper Blue Sketch](https://motioncool.dev/en/styles/paper-blue-sketch) ([design notes](library/styles/paper-blue-sketch/design.md)) to explain a concept, [Modern OS Pop Collage](https://motioncool.dev/en/styles/os-pop-collage) ([design notes](library/styles/os-pop-collage/design.md)) to demo a tool or [16-bit Pixel RPG](https://motioncool.dev/en/styles/pixel-rpg-quest) ([design notes](library/styles/pixel-rpg-quest/design.md)) to turn a tutorial into a quest.
 
 ## Pro · All 11 art styles
 
-**Get the three open-source Free-3 styles, eight Pro styles and new releases at no extra cost.** In Warm Plush Wool Felt, anxiety takes over the cockpit. With every alarm going off, who’s at the wheel?
+**Get the three open-source Free-3 styles, eight Pro styles and new releases at no extra cost.** In [Warm Plush Wool Felt](https://motioncool.dev/en/styles/plush-wool-felt), anxiety takes over the cockpit. With every alarm going off, who’s at the wheel?
 
 <img src="./assets/readme/plush-wool-felt.webp" width="100%" alt="04 Warm Plush Wool Felt · Yazai grips the wheel as red alarms light up the knitted cockpit.">
 
@@ -56,9 +56,9 @@ Use [Paper Blue Sketch](library/styles/paper-blue-sketch/design.md) to explain a
   <img src="./assets/readme/surreal-collage.webp" width="410" alt="10 Surreal Collage · Yazai, a giant eye and a stopwatch track how long a gaze lingers.">
 </p>
 
-Other Pro styles include Little Prince Watercolor, Clay Miniature, Manga Halftone, Retro Papercut, Neo Ink Editorial, Surreal Collage, and the 9:16 vertical Museum Comic Grid.
+The frames above show [Little Prince Watercolor](https://motioncool.dev/en/styles/little-prince-watercolor), [Clay Miniature](https://motioncool.dev/en/styles/clay-miniature), [Manga Halftone](https://motioncool.dev/en/styles/manga-halftone), [Retro Papercut](https://motioncool.dev/en/styles/retro-papercut), [Neo Ink Editorial](https://motioncool.dev/en/styles/neo-ink-editorial), and [Surreal Collage](https://motioncool.dev/en/styles/surreal-collage).
 
-**New in v2.6** · The 11 curated styles combine 3 open-source Free-3 styles with 8 Pro styles. Style #11, [Museum Comic Grid](https://motioncool.dev), is designed for 9:16 vertical video and is shown live on the website.
+**New in v2.6** · The 11 curated styles combine 3 open-source Free-3 styles with 8 Pro styles. Style #11, [Museum Comic Grid](https://motioncool.dev/en/styles/museum-comic-grid), is designed for 9:16 vertical video and is shown live on the website.
 
 ### Free-3 or Pro?
 

@@ -5,7 +5,7 @@
 <p align="center"><strong>简体中文</strong> · <a href="./README.en.md">English</a></p>
 
 <p align="center">
-  <a href="https://motioncool.dev"><strong>11 套画风</strong></a> ·
+  <a href="https://motioncool.dev/zh"><strong>MotionCool 官网</strong></a> ·
   <a href="https://motioncool.dev/zh/pro"><strong>Pro 早鸟 ¥59 / $9.9</strong></a><br>
   <a href="https://www.jackywxsz.club">Jacky 官网</a> ·
   <a href="https://x.com/Jackywxsz">X / Twitter</a> ·
@@ -35,11 +35,11 @@
   <img src="./assets/readme/pixel-rpg-quest.webp" width="410" alt="03 16-bit 像素 RPG · 芽仔跳进升级光柱，解锁四项习惯任务">
 </p>
 
-讲概念选[纸蓝手绘笔记](library/styles/paper-blue-sketch/design.md)，演示工具选[现代 OS 波普拼贴](library/styles/os-pop-collage/design.md)，把教程做成闯关任务选 [16-bit 像素 RPG](library/styles/pixel-rpg-quest/design.md)。
+讲概念选[纸蓝手绘笔记](https://motioncool.dev/zh/styles/paper-blue-sketch)（[设计文档](library/styles/paper-blue-sketch/design.md)），演示工具选[现代 OS 波普拼贴](https://motioncool.dev/zh/styles/os-pop-collage)（[设计文档](library/styles/os-pop-collage/design.md)），把教程做成闯关任务选 [16-bit 像素 RPG](https://motioncool.dev/zh/styles/pixel-rpg-quest)（[设计文档](library/styles/pixel-rpg-quest/design.md)）。
 
 ## Pro · 解锁全部 11 套画风
 
-**含上面 3 套开源画风和 8 套 Pro 画风，后续上新免费同步。** 旗舰画风「温暖毛绒羊毛毡」把焦虑时的心理活动搬进驾驶舱。警报拉满，谁在掌舵？
+**含上面 3 套开源画风和 8 套 Pro 画风，后续上新免费同步。** 旗舰画风「[温暖毛绒羊毛毡](https://motioncool.dev/zh/styles/plush-wool-felt)」把焦虑时的心理活动搬进驾驶舱。警报拉满，谁在掌舵？
 
 <img src="./assets/readme/plush-wool-felt.webp" width="100%" alt="04 温暖毛绒羊毛毡 · 芽仔紧握方向盘，针织座舱里亮起红色警报">
 
@@ -56,7 +56,9 @@
   <img src="./assets/readme/surreal-collage.webp" width="410" alt="10 超现实拼贴 · 芽仔、巨大眼睛与秒表记录视线停留时间">
 </p>
 
-**v2.6 上新** · 11 套精选画风由 Free-3 开源的 3 套与 Pro 专属的 8 套组成。第 11 套是 [博物馆九宫格漫画](https://motioncool.dev)，专为 9:16 竖屏制作。上方展示 10 套横版预览图，第 11 套 9:16 竖屏成片可在官网直接观看完整有声演示。
+上图依次为[小王子水彩绘本](https://motioncool.dev/zh/styles/little-prince-watercolor)、[软陶粘土微缩世界](https://motioncool.dev/zh/styles/clay-miniature)、[黑白网点漫画分镜](https://motioncool.dev/zh/styles/manga-halftone)、[复古剪纸](https://motioncool.dev/zh/styles/retro-papercut)、[新中式留白水墨](https://motioncool.dev/zh/styles/neo-ink-editorial)、[超现实拼贴](https://motioncool.dev/zh/styles/surreal-collage)。
+
+**v2.6 上新** · 11 套精选画风由 Free-3 开源的 3 套与 Pro 专属的 8 套组成。第 11 套是 [博物馆九宫格漫画](https://motioncool.dev/zh/styles/museum-comic-grid)，专为 9:16 竖屏制作。官网可观看全部 11 套画风的完整有声样片。
 
 ### Free-3 与 Pro 怎么选
 
