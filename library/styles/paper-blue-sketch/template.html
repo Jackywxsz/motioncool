@@ -27,7 +27,7 @@
   <canvas id="stage" width="1920" height="1080"></canvas>
   <!--
     复制到新项目后：
-    1) 把 library/styles/paper-blue-sketch/engine.js（支持 --character neutral|none|custom）拷到项目目录
+    1) 把 library/styles/paper-blue-sketch/engine.js（支持 --character none|neutral）拷到项目目录
     2) 可选外置 timeline.js（挂载 window.TL）与 scenes.js（挂载 window.SKETCH_RENDER_SCENE）
     3) 静帧、确定性与共享音频管线成片（自动读取 TL.sfx + BGM 避让 + -12 LUFS）：
        node "$SK/library/tools/render-papercut.mjs" index.html --stills 1.8,4.3,5.72,11.24,13.1 --outdir review/stills
@@ -36,6 +36,10 @@
   -->
   <script src="../_shared/format.js"></script>
   <script src="../_shared/character-slot.js"></script>
+  <script src="../_shared/hybrid-media.js"></script>
+  <script src="../_shared/subject-frame.js"></script>
+  <script src="../_shared/t1-scenes.js"></script>
+  <script src="../_shared/camera-whip.js"></script>
   <script src="engine.js"></script>
   <script>
   (function () {
@@ -384,6 +388,7 @@
       TL.cueAt = (t) => (TL.cues || []).find((c) => t >= c.show && t < c.hide) || null;
     }
 
+    const V3 = TL.motionV3 && window.T1Scenes.prepare(TL);
     window.TL = TL;
     window.NOSUB = NOSUB;
     window.DURATION = TL.duration;
@@ -404,6 +409,7 @@
     }
 
     async function init() {
+      const drawSlot = V3 && await window.T1Scenes.preload(TL, loadImage);
       const cueTexts = (TL.cues || []).map((c) => c.text).join('');
       const shotTexts = (TL.shots || []).map((s) => s.title || '').join('');
       await PB.preloadFonts(cueTexts + shotTexts + (TL.title || '') + '纸蓝手绘笔记研究结论拆解核对清单导览笔记一笔一画清清楚楚结论拍板');
@@ -767,30 +773,44 @@
         }
       }
 
-      const apiHelpers = {stage, ctx, C, PB, TL, PRESET, RATIO, W, H, SUB_TOP, SAFE_BOX, FOCAL, cuts, CAM, drawYazai, yazaiImgs, YAZAI_MANIFEST, sStart};
+      const apiHelpers = {stage, ctx, C, PB, TL, PRESET, RATIO, W, H, SUB_TOP, SAFE_BOX, FOCAL, cuts, CAM, drawYazai, yazaiImgs, YAZAI_MANIFEST, sStart, drawSlot};
 
       // 层次：纸色 + 纸纹 → 页边涂鸦（0.4×视差）→ 场景 → 卷角/纸蓝橡皮转场 → 纸页光影 → 钢笔/马克笔尖 → 底部固定笔记字幕带（含 14px 纸蓝细条）
       window.seek = function seek(rawT) {
         const t = clamp(Number(rawT) || 0, 0, TL.duration);
         stage.resetCtx();
-        const cam = PB.fxCam(t, TL.shots || [], CAM0, CAM, cuts, FX_DEFAULT);
-        const smoothCam = PB.camAt(t, CAM0, CAM, true);
-        const shk = PB.shakeAt(t, impacts);
+        const idx = V3 && window.T1Scenes.index(TL, t);
+        const shot = V3 && TL.shots[idx];
+        const slot = shot?.subject;
+        const steady = V3 && (slot || V3.steady || V3.camera === 'whip-snap-hold');
+        const focus = {x: FOCAL.x, y: FOCAL.y + (slot || window.SKETCH_RENDER_SCENE ? 0 : idx * SEC_H)};
+        const cam = steady
+          ? (V3.camera === 'whip-snap-hold' ? window.sampleWhip(t - shot.start, focus, V3.whipDistance ?? W * 0.12) : {...focus, z: 1})
+          : PB.fxCam(t, TL.shots || [], CAM0, CAM, cuts, FX_DEFAULT);
+        const smoothCam = steady ? cam : PB.camAt(t, CAM0, CAM, true);
+        const shk = steady ? {dx: 0, dy: 0} : PB.shakeAt(t, impacts);
         const v = PB.view(cam, W, H, FOCAL);
 
         stage.renderPaper(cam);
-        if (FX_DEFAULT) stage.renderDoodles(t, smoothCam);
+        if (FX_DEFAULT) stage.renderDoodles(steady ? 0 : t, smoothCam);
         stage.applyNotebookCam(cam, shk.dx, shk.dy);
 
         if (typeof window.SKETCH_RENDER_SCENE === 'function') {
           window.SKETCH_RENDER_SCENE(ctx, t, v, apiHelpers);
         } else {
-          drawDefaultScenes(t, v);
+          if (!slot) drawDefaultScenes(t, v);
         }
 
-        stage.renderTransitions(t, cam, smoothCam, cuts, FX_DEFAULT);
+        if (slot && !slot.manual) {
+          drawSlot(ctx, shot, 'paper-blue-sketch', W, SUB_TOP);
+          if (slot.actor) {
+            const {pose, x, y, ...opts} = slot.actor;
+            drawYazai(pose, x, y, {...opts, t: t - shot.start});
+          }
+        }
+        stage.renderTransitions(t, cam, smoothCam, cuts, FX_DEFAULT && !steady);
         if (FX_DEFAULT) {
-          stage.renderLight(t);
+          stage.renderLight(steady ? 0 : t);
         }
         // 默认显式挂载实时钢笔/马克笔尖（防新项目拷贝模板后漏挂导致退化为静态图）
         stage.renderPen(t);

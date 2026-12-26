@@ -39,6 +39,8 @@
   <script src="../_shared/format.js"></script>
   <script src="../_shared/character-slot.js"></script>
   <script src="../_shared/hybrid-media.js"></script>
+  <script src="../_shared/subject-frame.js"></script>
+  <script src="../_shared/t1-scenes.js"></script>
   <script src="engine.js"></script>
   <script>
   (function () {
@@ -171,6 +173,7 @@
       TL.cueAt = (t) => (TL.cues || []).find((c) => t >= c.show && t < c.hide) || null;
     }
 
+    const V3 = TL.motionV3 && window.T1Scenes.prepare(TL);
     window.TL = TL;
     window.NOSUB = NOSUB;
     window.DURATION = TL.duration;
@@ -191,6 +194,7 @@
     }
 
     async function init() {
+      const drawSlot = V3 && await window.T1Scenes.preload(TL, loadImage);
       const cueTexts = (TL.cues || []).map((c) => c.text).join('');
       await RPG.preloadFonts(cueTexts + (TL.title || '') + '像素RPG闯关主线任务核心拆解痛点攻坚通关升级奖励宝箱技能树');
 
@@ -484,14 +488,14 @@
       }
 
       const apiHelpers = {
-        stage, ctx, C, RPG, HM, TL, PRESET, RATIO, W, H, SUB_TOP, SAFE_BOX, FOCAL, cuts, yazaiImgs, getYazaiPose,
+        stage, ctx, C, RPG, HM, TL, PRESET, RATIO, W, H, SUB_TOP, SAFE_BOX, FOCAL, cuts, yazaiImgs, getYazaiPose, drawSlot,
       };
 
       window.seek = async function seek(rawT) {
         const t = clamp(Number(rawT) || 0, 0, TL.duration);
         stage.resetCtx();
 
-        const shotIdx = RPG.activeShotIndex(t, TL.shots || []);
+        const shotIdx = V3 ? window.T1Scenes.index(TL, t) : RPG.activeShotIndex(t, TL.shots || []);
         const shot = (TL.shots && TL.shots[shotIdx]) || {start: 0, sceneTheme: 'twilight-overworld'};
         const localT = Math.max(0, t - (shot.start || 0));
         const tx = RPG.getTransitionTransform(t, cuts, W);
@@ -499,34 +503,43 @@
         // 1) 4×4 Bayer 像素冒险世界背景
         stage.renderWorldBg(t, {sceneTheme: shot.sceneTheme || 'twilight-overworld'});
 
-        // 2) 顶部 RPG 任务 HUD 条（随时间轴推进 XP，最终镜触发 LEVEL UP! 闪光）
-        const xpProgress = clamp(0.22 + (t / Math.max(1, TL.duration)) * 0.78, 0, 1);
+        // 2) 顶部 RPG 任务 HUD 条（eventHUD 模式仅响应已发生的奖励）
+        const award = V3?.eventHUD && window.T1Scenes.hud(TL, t);
+        const xpProgress = award ? award.xp : clamp(0.22 + (t / Math.max(1, TL.duration)) * 0.78, 0, 1);
+        // Keep the event HUD readable at quarter-size on landscape phones when bare subject-only mode is active.
+        const largeHud = award && W >= 1920 && shot.subject && !shot.subject.manual;
+        if (largeHud) {
+          ctx.save();
+          ctx.translate(0, -20);
+          ctx.scale(2, 2);
+        }
         stage.renderQuestHud(t, {
+          ...(largeHud ? {width: W / 2, height: H / 2} : {}),
           questTag: shot.questTag || `QUEST 0${shotIdx + 1}`,
           chapter: shot.chapter || TL.title,
-          hp: shotIdx === 1 ? 0.78 : 0.96,
+          hp: award ? award.hp ?? 0.96 : shotIdx === 1 ? 0.78 : 0.96,
           xp: xpProgress,
-          level: shotIdx === 2 && localT > 0.6 ? 5 : 4,
-          coins: 120 + shotIdx * 80,
-          skills: `${Math.min(6, 2 + shotIdx * 2)}/6`,
-          levelUp: shotIdx === 2 && localT > 0.5,
+          level: award ? award.level ?? 4 : shotIdx === 2 && localT > 0.6 ? 5 : 4,
+          coins: award ? award.coins ?? 120 : 120 + shotIdx * 80,
+          skills: award ? award.skills ?? '2/6' : `${Math.min(6, 2 + shotIdx * 2)}/6`,
+          levelUp: award ? award.levelUp : shotIdx === 2 && localT > 0.5,
         });
+
+        if (largeHud) ctx.restore();
 
         // 3) 前景 16-bit 讲解舞台组件与像素芽仔
         ctx.save();
         if (tx.tx || tx.ty || tx.alpha !== 1) {
           ctx.globalAlpha = tx.alpha;
-          ctx.translate(tx.tx, tx.ty);
+          if (V3) ctx.translate(window.T1Scenes.grid(tx.tx), window.T1Scenes.grid(tx.ty));
+          else ctx.translate(tx.tx, tx.ty);
         }
         if (typeof window.PIXEL_RPG_RENDER_SCENE === 'function') {
           await window.PIXEL_RPG_RENDER_SCENE(ctx, t, apiHelpers);
-        } else if (shotIdx === 0) {
-          drawShot1(t, localT);
-        } else if (shotIdx === 1) {
-          drawShot2(t, localT);
-        } else {
-          drawShot3(t, localT);
+        } else if (!V3 || !shot.subject) {
+          [drawShot1, drawShot2, drawShot3][Math.min(shotIdx, 2)](t, localT);
         }
+        if (V3 && shot.subject && !shot.subject.manual) drawSlot(ctx, shot, 'pixel-rpg-quest', W, SUB_TOP);
         ctx.restore();
 
         // 4) 4 种 RPG 像素专属转场
