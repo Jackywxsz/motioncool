@@ -301,6 +301,26 @@
       fontHand: '"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif',
       fontUi: '"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif',
     }),
+    'museum-comic-grid': Object.freeze({
+      id: 'museum-comic-grid',
+      paper: '#EDE8D8',
+      frameFill: '#F6F2E7',
+      chromeBg: '#E4DEC9',
+      ink: '#1B1E23',
+      outline: '#16191F',
+      accentA: '#D9483B',
+      accentB: '#2563EB',
+      accentC: '#BC9E69',
+      muted: '#6B675C',
+      shadow: 'rgba(22, 25, 31, 0.22)',
+      badgeBg: '#16191F',
+      badgeFg: '#F6F2E7',
+      calloutColor: '#D9483B',
+      dots: ['#D9483B', '#BC9E69', '#2563EB'],
+      fontHand: '"Songti SC", "STSong", "Noto Serif CJK SC", serif',
+      fontUi: '"PingFang SC", "Hiragino Sans GB", sans-serif',
+      fontMono: '"SF Mono", "Menlo", "Monaco", monospace',
+    }),
   });
 
   function resolveTheme(style) {
@@ -818,6 +838,11 @@
         if (sorted[k].mediaId) { mediaId = sorted[k].mediaId; break; }
       }
     }
+    let faceBox = activeTrack.faceBox;
+    for (let k = idx - 1; faceBox === undefined && k >= 0; k--) {
+      if (sorted[k].mediaId && sorted[k].mediaId !== mediaId) break;
+      faceBox = sorted[k].faceBox;
+    }
     const label = activeTrack.label !== undefined ? activeTrack.label : (prev && prev.label !== undefined ? prev.label : null);
 
     return {
@@ -836,6 +861,7 @@
       opacity,
       mediaId,
       mediaTime: computeMediaTime(activeTrack, time),
+      ...(faceBox ? {faceBox} : {}),
       label,
       anchor: toRect.anchor,
       _fromRect: fromRect,
@@ -2170,11 +2196,21 @@
   }
 
   /** 绘制图像 cover / contain（人像默认 cover 且偏上 focusY=0.35 避免切头顶）。 */
-  function drawImageFit(ctx, img, rect, {fit = 'cover', focusX = 0.5, focusY = 0.35} = {}) {
+  function drawImageFit(ctx, img, rect, {faceBox, fit = 'cover', focusX = 0.5, focusY = 0.35} = {}) {
     const iw = (img && (img.naturalWidth || img.width)) || 0;
     const ih = (img && (img.naturalHeight || img.height)) || 0;
     if (!img || !(iw > 0 && ih > 0)) return false;
 
+    if (faceBox?.w > 0 && faceBox.h > 0) {
+      // Fit the protected face even if a narrow window requires letterboxing.
+      const scale = Math.min(Math.max(rect.w / iw, rect.h / ih),
+        rect.w / (iw * faceBox.w), rect.h / (ih * faceBox.h));
+      const offset = (span, full, center) => clamp(span / 2 - full * center,
+        Math.min(0, span - full), Math.max(0, span - full));
+      ctx.drawImage(img, rect.x + offset(rect.w, iw * scale, faceBox.x + faceBox.w / 2),
+        rect.y + offset(rect.h, ih * scale, faceBox.y + faceBox.h / 2), iw * scale, ih * scale);
+      return true;
+    }
     const scale = fit === 'contain'
       ? Math.min(rect.w / iw, rect.h / ih)
       : Math.max(rect.w / iw, rect.h / ih);
@@ -2217,8 +2253,8 @@
     const h = state.h;
     const r = state.radius ?? 20;
     const label = opts.label !== undefined ? opts.label : state.label;
-    const focusX = opts.focusX ?? 0.5;
-    const focusY = opts.focusY ?? 0.34;
+    const framing = {fit: opts.fit || 'cover', focusX: opts.focusX ?? 0.5,
+      focusY: opts.focusY ?? 0.34, faceBox: opts.faceBox ?? state.faceBox};
     const seed = opts.seed ?? 109;
 
     ctx.save();
@@ -2230,7 +2266,7 @@
       ctx.save();
       roundRectPath(ctx, x, y, w, h, Math.max(4, r - 4));
       ctx.clip();
-      if (!drawImageFit(ctx, img, {x, y, w, h}, {fit: opts.fit || 'cover', focusX, focusY})) {
+      if (!drawImageFit(ctx, img, {x, y, w, h}, framing)) {
         drawPlaceholder(ctx, {x, y, w, h}, theme, label || 'PRESENTER');
       }
       ctx.restore();
@@ -2266,7 +2302,7 @@
       ctx.save();
       roundRectPath(ctx, x, y, w, h, 4);
       ctx.clip();
-      if (!drawImageFit(ctx, img, {x, y, w, h}, {fit: opts.fit || 'cover', focusX, focusY})) {
+      if (!drawImageFit(ctx, img, {x, y, w, h}, framing)) {
         drawPlaceholder(ctx, {x, y, w, h}, theme, label || 'PRESENTER');
       }
       ctx.restore();
@@ -2303,7 +2339,7 @@
       ctx.save();
       roundRectPath(ctx, x, y, w, h, cardR);
       ctx.clip();
-      if (!drawImageFit(ctx, img, {x, y, w, h}, {fit: opts.fit || 'cover', focusX, focusY})) {
+      if (!drawImageFit(ctx, img, {x, y, w, h}, framing)) {
         drawPlaceholder(ctx, {x, y, w, h}, theme, label || 'PRESENTER');
       }
       ctx.restore();
@@ -2377,7 +2413,7 @@
       ctx.beginPath();
       ctx.rect(mediaRect.x, mediaRect.y, mediaRect.w, mediaRect.h);
       ctx.clip();
-      if (!drawImageFit(ctx, img, mediaRect, {fit: opts.fit || 'cover', focusX, focusY})) {
+      if (!drawImageFit(ctx, img, mediaRect, framing)) {
         drawPlaceholder(ctx, mediaRect, theme, label || 'PLAYER 1');
       }
       ctx.restore();
@@ -2397,7 +2433,7 @@
       ctx.save();
       roundRectPath(ctx, x, y, w, h, Math.max(6, r - 8));
       ctx.clip();
-      if (!drawImageFit(ctx, img, {x, y, w, h}, {fit: opts.fit || 'cover', focusX, focusY})) {
+      if (!drawImageFit(ctx, img, {x, y, w, h}, framing)) {
         drawPlaceholder(ctx, {x, y, w, h}, theme, label || 'STORYTELLER');
       }
       ctx.restore();
@@ -2422,7 +2458,7 @@
       ctx.beginPath();
       ctx.rect(x + 3, y + 3, Math.max(1, w - 6), Math.max(1, h - 6));
       ctx.clip();
-      if (!drawImageFit(ctx, img, {x: x + 3, y: y + 3, w: Math.max(1, w - 6), h: Math.max(1, h - 6)}, {fit: opts.fit || 'cover', focusX, focusY})) {
+      if (!drawImageFit(ctx, img, {x: x + 3, y: y + 3, w: Math.max(1, w - 6), h: Math.max(1, h - 6)}, framing)) {
         drawPlaceholder(ctx, {x, y, w, h}, theme, label || 'PRESENTER');
       }
       ctx.restore();
@@ -2442,7 +2478,7 @@
       ctx.save();
       roundRectPath(ctx, x, y, w, h, Math.min(8, Math.max(4, r * 0.35)));
       ctx.clip();
-      if (!drawImageFit(ctx, img, {x, y, w, h}, {fit: opts.fit || 'cover', focusX, focusY})) {
+      if (!drawImageFit(ctx, img, {x, y, w, h}, framing)) {
         drawPlaceholder(ctx, {x, y, w, h}, theme, label || 'PRESENTER');
       }
       ctx.restore();
@@ -2484,7 +2520,7 @@
         ctx.beginPath();
         ctx.arc(cx, cy, rad, 0, Math.PI * 2);
         ctx.clip();
-        if (!drawImageFit(ctx, img, {x, y, w, h}, {fit: opts.fit || 'cover', focusX, focusY})) {
+        if (!drawImageFit(ctx, img, {x, y, w, h}, framing)) {
           drawPlaceholder(ctx, {x, y, w, h}, theme, label || 'PRESENTER');
         }
         ctx.restore();
@@ -2501,7 +2537,7 @@
         ctx.save();
         roundRectPath(ctx, x, y, w, h, innerR);
         ctx.clip();
-        if (!drawImageFit(ctx, img, {x, y, w, h}, {fit: opts.fit || 'cover', focusX, focusY})) {
+        if (!drawImageFit(ctx, img, {x, y, w, h}, framing)) {
           drawPlaceholder(ctx, {x, y, w, h}, theme, label || 'PRESENTER');
         }
         ctx.restore();
@@ -2551,7 +2587,7 @@
         ctx.beginPath();
         ctx.arc(cx, cy, rad, 0, Math.PI * 2);
         ctx.clip();
-        if (!drawImageFit(ctx, img, {x, y, w, h}, {fit: opts.fit || 'cover', focusX, focusY})) {
+        if (!drawImageFit(ctx, img, {x, y, w, h}, framing)) {
           drawPlaceholder(ctx, {x, y, w, h}, theme, label || 'PRESENTER');
         }
         ctx.restore();
@@ -2581,7 +2617,7 @@
         ctx.save();
         roundRectPath(ctx, x, y, w, h, innerR);
         ctx.clip();
-        if (!drawImageFit(ctx, img, {x, y, w, h}, {fit: opts.fit || 'cover', focusX, focusY})) {
+        if (!drawImageFit(ctx, img, {x, y, w, h}, framing)) {
           drawPlaceholder(ctx, {x, y, w, h}, theme, label || 'PRESENTER');
         }
         ctx.restore();
@@ -2611,7 +2647,7 @@
       ctx.save();
       roundRectPath(ctx, x + 2, y + 2, w - 4, h - 4, Math.max(4, r - 2));
       ctx.clip();
-      if (!drawImageFit(ctx, img, {x: x + 2, y: y + 2, w: w - 4, h: h - 4}, {fit: opts.fit || 'cover', focusX, focusY})) {
+      if (!drawImageFit(ctx, img, {x: x + 2, y: y + 2, w: w - 4, h: h - 4}, framing)) {
         drawPlaceholder(ctx, {x, y, w, h}, theme, label || 'PRESENTER');
       }
       ctx.restore();
@@ -3380,8 +3416,8 @@
 
         // 3 颗对应风格色点（os-pop-collage 为红/黄/绿 macOS 交通灯）
         const dotY = y + barH / 2 + 1;
-        const dotR = isOsPop ? 6.5 : 5.5;
-        const dotStep = isOsPop ? 22 : 20;
+        const dotR = isOsPop ? (opts.mounted ? Math.min(11, Math.max(6.5, barH * 0.16)) : 6.5) : 5.5;
+        const dotStep = isOsPop ? (opts.mounted ? Math.round(dotR * 3.1) : 22) : 20;
         for (let i = 0; i < 3; i++) {
           const dx = x + 22 + i * dotStep;
           ctx.beginPath();
@@ -3402,10 +3438,12 @@
         // 顶栏可选短标题
         if (opts.title) {
           ctx.fillStyle = isDarkWin ? 'rgba(235, 242, 255, 0.88)' : theme.ink;
-          ctx.font = `600 ${isOsPop ? 18 : 17}px ${theme.fontUi}`;
+          const osTitleSz = opts.mounted ? Math.min(34, Math.max(18, Math.round(barH * 0.44))) : 18;
+          ctx.font = `600 ${isOsPop ? osTitleSz : 17}px ${theme.fontUi}`;
           ctx.textAlign = opts.titleAlign === 'left' ? 'left' : 'center';
           ctx.textBaseline = 'middle';
-          const tx = opts.titleAlign === 'left' ? (x + 22 + dotStep * 2 + 22) : (x + w / 2);
+          const leftSafe = x + 22 + dotStep * 2 + dotR + 20;
+          const tx = opts.titleAlign === 'left' ? leftSafe : Math.max(leftSafe + 60, x + w / 2);
           ctx.fillText(String(opts.title), tx, dotY + 0.5);
         }
 
@@ -3434,7 +3472,37 @@
     const ih = (img && (img.naturalHeight || img.height)) || 0;
     if (img && iw > 0 && ih > 0) {
       transform = computeMediaTransform(innerRect, iw, ih, {fit, zoom: opts.zoom});
-      ctx.drawImage(img, transform.drawX, transform.drawY, transform.drawW, transform.drawH);
+      if (isPixelRpg && opts.grid === 4) {
+        for (const k of ['drawX', 'drawY', 'drawW', 'drawH']) transform[k] = 4 * Math.round(transform[k] / 4);
+      }
+      const {drawX, drawY, drawW, drawH} = transform;
+      if (opts.mounted && theme.id === 'paper-blue-sketch') {
+        ctx.save();
+        ctx.shadowBlur = 15;
+        ctx.shadowOffsetY = 10;
+        ctx.shadowColor = 'rgba(27,42,70,.32)';
+        ctx.drawImage(img, drawX, drawY, drawW, drawH);
+        ctx.restore();
+      } else if (opts.mounted && (theme.id === 'retro-papercut' || theme.id === 'clay-miniature' || theme.id === 'plush-wool-felt' || theme.id === 'little-prince-watercolor')) {
+        ctx.save();
+        ctx.shadowBlur = theme.id === 'retro-papercut' ? 16 : 18;
+        ctx.shadowOffsetX = theme.id === 'retro-papercut' ? 7 : 0;
+        ctx.shadowOffsetY = theme.id === 'retro-papercut' ? 11 : 10;
+        ctx.shadowColor = theme.id === 'retro-papercut' ? 'rgba(28, 38, 30, 0.30)' : 'rgba(56, 42, 30, 0.22)';
+        ctx.drawImage(img, drawX, drawY, drawW, drawH);
+        ctx.restore();
+      } else {
+        if (opts.plates) {
+          const ox = Number.isFinite(opts.plateOffsetX) ? opts.plateOffsetX : 16;
+          const oy = Number.isFinite(opts.plateOffsetY) ? opts.plateOffsetY : 14;
+          ctx.save();
+          ctx.globalAlpha = Number.isFinite(opts.plateAlpha) ? opts.plateAlpha : 0.92;
+          ctx.drawImage(opts.plates[0], drawX - ox, drawY + oy, drawW, drawH);
+          ctx.drawImage(opts.plates[1], drawX + ox * 0.875, drawY - oy * 0.43, drawW, drawH);
+          ctx.restore();
+        }
+        ctx.drawImage(img, drawX, drawY, drawW, drawH);
+      }
     } else {
       transform = computeMediaTransform(innerRect, innerRect.w, innerRect.h, {fit, zoom: opts.zoom});
       drawPlaceholder(ctx, innerRect, theme, opts.title || 'SCREEN MEDIA');
@@ -3466,6 +3534,20 @@
       ctx.lineWidth = 1.5;
       roundRectPath(ctx, x, y, w, h, radius);
       ctx.stroke();
+    } else if (theme.id === 'museum-comic-grid') {
+      ctx.strokeStyle = theme.ink || '#1B1E23';
+      ctx.lineWidth = 3.2;
+      ctx.strokeRect(x, y, w, h);
+      const tk = 14;
+      ctx.strokeStyle = theme.accentC || '#BC9E69';
+      ctx.lineWidth = 2.2;
+      [[x + 8, y + 8, 1, 1], [x + w - 8, y + 8, -1, 1], [x + 8, y + h - 8, 1, -1], [x + w - 8, y + h - 8, -1, -1]].forEach(([cx0, cy0, sx, sy]) => {
+        ctx.beginPath();
+        ctx.moveTo(cx0, cy0 + sy * tk);
+        ctx.lineTo(cx0, cy0);
+        ctx.lineTo(cx0 + sx * tk, cy0);
+        ctx.stroke();
+      });
     } else if (theme.id === 'surreal-collage') {
       ctx.strokeStyle = 'rgba(26, 23, 21, 0.26)';
       ctx.lineWidth = 1.3;

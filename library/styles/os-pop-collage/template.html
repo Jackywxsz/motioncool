@@ -38,6 +38,9 @@
   -->
   <script src="../_shared/format.js"></script>
   <script src="../_shared/character-slot.js"></script>
+  <script src="../_shared/hybrid-media.js"></script>
+  <script src="../_shared/subject-frame.js"></script>
+  <script src="../_shared/t1-scenes.js"></script>
   <script src="engine.js"></script>
   <script>
   (function () {
@@ -193,6 +196,7 @@
       TL.cueAt = (t) => (TL.cues || []).find((c) => t >= c.show && t < c.hide) || null;
     }
 
+    const V3 = TL.motionV3 && window.T1Scenes.prepare(TL);
     window.TL = TL;
     window.NOSUB = NOSUB;
     window.DURATION = TL.duration;
@@ -236,6 +240,7 @@
     }
 
     async function init() {
+      const drawSlot = V3 && await window.T1Scenes.preload(TL, loadImage);
       const cueTexts = (TL.cues || []).map((c) => c.text).join('');
       await OS.preloadFonts(cueTexts + (TL.title || '') + 'OS波普拼贴Mac窗口妙控键盘核心拆解选题起飞文件编辑视图一屏看懂');
 
@@ -667,14 +672,14 @@
         );
       }
 
-      const apiHelpers = {stage, ctx, C, OS, TL, PRESET, RATIO, W, H, SUB_TOP, SAFE_BOX, FOCAL, cuts, drawYazai, yazaiImgs, YAZAI_MANIFEST};
+      const apiHelpers = {stage, ctx, C, OS, TL, PRESET, RATIO, W, H, SUB_TOP, SAFE_BOX, FOCAL, cuts, drawYazai, yazaiImgs, YAZAI_MANIFEST, drawSlot, getKeyboardSpecForShot};
 
       // 层次：Mac 点阵主屏 + 顶部菜单栏（可选日历底）→ 3D 铝合金妙控键盘 → 景深外缘 App 图标 → 当前镜前景组件与芽仔 → OS 专属转场 → 底部磨砂白字幕带
       window.seek = function seek(rawT) {
         const t = clamp(Number(rawT) || 0, 0, TL.duration);
         stage.resetCtx();
 
-        const shotIdx = OS.activeShotIndex(t, TL.shots || []);
+        const shotIdx = V3 ? window.T1Scenes.index(TL, t) : OS.activeShotIndex(t, TL.shots || []);
         const shot = (TL.shots && TL.shots[shotIdx]) || {start: 0, appName: 'Workspace'};
         const localT = Math.max(0, t - (shot.start || 0));
         const tx = OS.getTransitionTransform(t, cuts, W, H);
@@ -683,6 +688,7 @@
         stage.renderStageBackdrop(t, {
           bgMode: CONFIG.bgMode || 'mac-canvas',
           mac: {
+            menuBar: !V3?.focus,
             appName: shot.appName || shot.month || 'Workspace',
             clock: ['09:41', '09:42', '09:43'][shotIdx] || '09:41',
           },
@@ -690,7 +696,8 @@
             year: CONFIG.year || '2026',
             month: shot.month || CONFIG.month || 'September',
           },
-          keyboard: {
+          icons: !V3?.focus,
+          keyboard: V3?.focus ? false : {
             ...kbSpec,
             deferLinks: true,
           },
@@ -705,14 +712,11 @@
         }
         if (typeof window.OS_POP_RENDER_SCENE === 'function') {
           window.OS_POP_RENDER_SCENE(ctx, t, apiHelpers);
-        } else if (shotIdx === 0) {
-          drawShot1(t, localT);
-        } else if (shotIdx === 1) {
-          drawShot2(t, localT);
-        } else {
-          drawShot3(t, localT);
+        } else if (!V3 || !shot.subject) {
+          [drawShot1, drawShot2, drawShot3][Math.min(shotIdx, 2)](t, localT);
         }
-        stage.renderKeyboardTriggers(t, kbSpec);
+        if (V3 && shot.subject && !shot.subject.manual) drawSlot(ctx, shot, 'os-pop-collage', W, SUB_TOP);
+        if (!V3?.focus) stage.renderKeyboardTriggers(t, kbSpec);
         ctx.restore();
 
         stage.renderTransitions(t, cuts);

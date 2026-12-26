@@ -73,6 +73,7 @@ export const USAGE = `用法：
   --no-audio                    渲染无声成片
   --music <文件|none>   背景配乐（默认 ${DEFAULT_SOUNDTRACK}，none 关闭）
   --music-gain <dB>             配乐铺底电平微调（dB，默认 0，范围 [-20, 12]）
+  --foley <style|off>           按画风染色，事件 x ∈ [0,1] 控制左右声像
   --sfx <sfx.json|auto|none>    卡点音效（默认 auto：读取页面 window.TL.sfx；可传 JSON 文件或 none 关闭）
   --media <media.json>          外置混合媒体声明 JSON（可选；未传时自动探测页面 window.TL.media 并确定性抽帧缓存）
   --no-loudnorm                 关闭成片 2-pass -14 LUFS / -2 dBTP 响度标准化
@@ -179,6 +180,10 @@ export function parseArgs(argv) {
         opts.musicGain = v;
         break;
       }
+      case '--foley':
+        opts.foley = nextVal();
+        if (!['style', 'off'].includes(opts.foley)) throw Error('--foley style|off');
+        break;
       case '--sfx':
         opts.sfx = nextVal();
         break;
@@ -285,6 +290,17 @@ export function buildPageUrl(htmlPath, {nosub = false, ratio = null, character =
 
 /** 综合 CLI --ratio 与页面导出的 CANVAS_W/H/RATIO/TL.ratio 解析最终渲染画幅。 */
 export function resolveRenderViewport(explicitRatio = null, pageInfo = null) {
+  // A horizontal-only distribution must also check page metadata and actual canvas.
+  if (RATIO_IDS.length === 1) {
+    const allowed = getFormatPreset(DEFAULT_RATIO);
+    for (const id of [explicitRatio, pageInfo?.ratio, pageInfo?.tlRatio]) {
+      if (id) resolveRatio(id);
+    }
+    if (pageInfo?.canvasW && pageInfo?.canvasH &&
+        pageInfo.canvasW * allowed.h !== pageInfo.canvasH * allowed.w) {
+      throw new Error(`不支持画幅 ${pageInfo.canvasW}×${pageInfo.canvasH}，仅支持 ${allowed.id}`);
+    }
+  }
   if (explicitRatio) {
     const preset = getFormatPreset(explicitRatio);
     return {ratio: preset.id, width: preset.w, height: preset.h, preset};
@@ -461,6 +477,7 @@ export function loadSfxEvents(sfxOpt = 'auto', pageSfx = [], {from = 0, to = Inf
     }
     events.push({
       index: idx,
+      ...(ev.x === undefined ? {} : {x: ev.x}),
       at: round(at, 3),
       offsetSec: round(at - from, 3),
       kind,
@@ -561,6 +578,20 @@ export function normalizeWavLoudness(inputWav, outputWav, target = LOUDNORM_TARG
   };
 }
 
+export function foleyFilter(style, x, preset = 'off') {
+  if (!['off', 'style'].includes(preset)) throw Error('--foley style|off');
+  const warm = preset === 'style' && /paper|felt|watercolor/.test(style);
+  const crisp = preset === 'style' && /os-pop|pixel/.test(style);
+  const tint = warm ? 'lowpass=f=6200' : crisp ? 'lowpass=f=14500' : 'lowpass=f=11000';
+  let pan = '';
+  if (preset === 'style' && x !== undefined) {
+    if (!Number.isFinite(x) || x < 0 || x > 1) throw Error('SFX x must be in [0,1]');
+    const angle = x * Math.PI / 2;
+    pan = ',pan=stereo|c0=' + Math.cos(angle).toFixed(6) + '*c0|c1=' + Math.sin(angle).toFixed(6) + '*c1';
+  }
+  return tint + pan + ',afade=t=in:st=0:d=' + (crisp ? '0.001' : '0.004');
+}
+
 /** 合成完整 48kHz 立体声音轨：口播 + music.mjs 避让铺底 + SFX 卡点 + 透明 -14 LUFS 标准化。 */
 export function buildAudioMix({
   voiceAbs,
@@ -572,6 +603,7 @@ export function buildAudioMix({
   music = DEFAULT_SOUNDTRACK,
   musicGain = 0,
   sfx = 'auto',
+  foley = 'off',
   noLoudnorm = false,
   workDir,
   libRoot = ROOT,
@@ -634,9 +666,9 @@ export function buildAudioMix({
   sfxEvents.forEach((ev, i) => {
     ffArgs.push('-i', ev.file);
     const delayMs = Math.max(0, Math.round(ev.offsetSec * 1000));
-    // 每个 SFX 统一做 4ms 淡入 + 8ms 淡出（消掉非零尾切点击声）与 45Hz–11kHz 带宽柔化（消掉刺耳高频噪刺）
+    // 默认 4ms 淡入、8ms 淡出、45Hz–11kHz。显式开启风格后仅改变淡入、高频和声像。
     filterParts.push(
-      `[${nextIdx}:a]aresample=48000:resampler=soxr,aformat=sample_rates=48000:channel_layouts=stereo,highpass=f=45,lowpass=f=11000,afade=t=in:st=0:d=0.004,areverse,afade=t=in:st=0:d=0.008,areverse,volume=${ev.gainDb.toFixed(2)}dB,adelay=${delayMs}|${delayMs}[s${i}]`,
+      `[${nextIdx}:a]aresample=48000:resampler=soxr,aformat=sample_rates=48000:channel_layouts=stereo,highpass=f=45,${foleyFilter(style, ev.x, foley)},areverse,afade=t=in:st=0:d=0.008,areverse,volume=${ev.gainDb.toFixed(2)}dB,adelay=${delayMs}|${delayMs}[s${i}]`,
     );
     mixInputs.push(`[s${i}]`);
     nextIdx++;
@@ -822,7 +854,9 @@ async function launchChrome({chrome, gpu = false, width = DEFAULT_W, height = DE
     '--force-color-profile=srgb',
     '--force-device-scale-factor=1',
     `--window-size=${width},${height}`,
-    ...(gpu ? [] : ['--disable-gpu']),
+    ...(gpu ? (process.platform === 'darwin'
+      ? ['--enable-gpu', '--use-gl=angle', '--use-angle=metal', '--enable-webgl']
+      : ['--enable-gpu']) : ['--disable-gpu']),
     'about:blank',
   ];
   const proc = spawn(exe, args, {stdio: ['ignore', 'ignore', 'pipe']});
@@ -881,7 +915,7 @@ async function closeChrome({proc, tmpDir, userDir} = {}) {
   }
 }
 
-async function withChrome(opts, fn) {
+export async function withChrome(opts, fn) {
   const browser = await launchChrome(opts);
   const cdp = new CDPClient(browser.ws);
   try {
@@ -893,7 +927,7 @@ async function withChrome(opts, fn) {
   }
 }
 
-async function evalInSession(S, expression, timeoutMs = 30000) {
+export async function evalInSession(S, expression, timeoutMs = 30000) {
   const r = await S('Runtime.evaluate', {expression, awaitPromise: true, returnByValue: true}, timeoutMs);
   if (r.exceptionDetails) {
     const d = r.exceptionDetails;
@@ -902,7 +936,7 @@ async function evalInSession(S, expression, timeoutMs = 30000) {
   return r.result.value;
 }
 
-async function openPage(cdp, pageUrl, {ratio = null} = {}) {
+async function openPage(cdp, pageUrl, {ratio = null, offline = false} = {}) {
   const {targetId} = await cdp.send('Target.createTarget', {url: 'about:blank'});
   const {sessionId} = await cdp.send('Target.attachToTarget', {targetId, flatten: true});
   const S = (m, p, t) => cdp.send(m, p, sessionId, t);
@@ -922,6 +956,10 @@ async function openPage(cdp, pageUrl, {ratio = null} = {}) {
     let curW = initPreset.w;
     let curH = initPreset.h;
 
+    if (offline) {
+      await S('Network.enable');
+      await S('Network.setBlockedURLs', {urls: ['http://*', 'https://*', 'ws://*', 'wss://*']});
+    }
     await S('Page.enable');
     await S('Runtime.enable');
     await S('Emulation.setDeviceMetricsOverride', {width: curW, height: curH, deviceScaleFactor: 1, mobile: false});
@@ -1232,6 +1270,100 @@ export async function checkDeterminism(htmlPath, opts = {}) {
   });
 }
 
+// Shared offline session. Keep seek in seconds, and quantize only at the caller.
+export async function withCapturePage(html, opts, run) {
+  if (opts.character && !CHARACTER_MODES.includes(opts.character)) throw new Error('不支持 --character');
+  return withChrome(opts, async cdp => {
+    const page = await openPage(cdp, buildPageUrl(html, opts), {...opts, offline: true});
+    try {
+      const browser = (await cdp.send('Browser.getVersion')).product;
+      if (!opts.plan) await injectMediaManifest(page, preparePageMedia(html, page.info.media, opts));
+      return await run({...page, browser, evaluate: expression => evalInSession(page.S, expression)});
+    } finally {
+      await page.close();
+    }
+  });
+}
+
+export function captureFrame(page, globalFrame, fps, format = 'png', offset = 0) {
+  return seekAndCapture(page, offset + globalFrame / fps, {format});
+}
+
+export async function encodeFrames(page, {
+  fps, crf = 18, totalFrames, from = 0, startFrame = 0, frameFormat = 'png',
+  muxAudioPath = null, outPath, logProgress = true, segment = false,
+}) {
+  const {width, height} = page.viewport;
+  const pipeCodec = frameFormat === 'jpeg' ? 'mjpeg' : 'png';
+  const ffArgs = [
+    '-hide_banner', '-loglevel', 'error', '-y',
+    '-f', 'image2pipe', '-vcodec', pipeCodec, '-framerate', String(fps), '-i', '-',
+  ];
+  if (muxAudioPath) {
+    ffArgs.push('-i', muxAudioPath);
+  }
+  // QuickTime / macOS 硬件零拷贝友好编码：
+  // - 剥离 Chrome 截帧 PNG/JPEG 自带的 ICC Profile side_data，统一显式 sRGB → BT.709 limited-range；
+  // - 2 秒 GOP（-g 2*fps）+ High@4.1 + 2 B-frames + VBV 峰值封顶 + 严格 CFR，避免打开卡顿与拖动停顿。
+  const gop = Math.max(15, Math.round(fps * 2));
+  const keyintMin = Math.max(10, Math.round(fps));
+  const vf = `sidedata=mode=delete:type=ICC_PROFILE,scale=${width}:${height}:flags=lanczos:in_range=full:out_range=limited:out_color_matrix=bt709,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv`;
+  ffArgs.push(
+    '-map', '0:v:0',
+    ...(muxAudioPath ? ['-map', '1:a:0'] : []),
+    '-vf', vf,
+    '-c:v', 'libx264',
+    '-profile:v', 'high',
+    '-level:v', '4.1',
+    '-pix_fmt', 'yuv420p',
+    '-crf', String(crf),
+    '-preset', 'medium',
+    '-g', String(gop),
+    '-keyint_min', String(keyintMin),
+    '-bf', ...(segment ? ['0', '-x264-params', 'open-gop=0:scenecut=0'] : ['2']),
+    '-maxrate', '12M',
+    '-bufsize', '24M',
+    '-fps_mode', 'cfr',
+    '-r', String(fps),
+    '-video_track_timescale', segment ? String(fps * 1000) : '30000',
+    '-colorspace', 'bt709',
+    '-color_primaries', 'bt709',
+    '-color_trc', 'bt709',
+    '-color_range', 'tv',
+    '-movflags', '+faststart',
+    ...(muxAudioPath ? ['-c:a', 'aac', '-ar', '48000', '-ac', '2', '-b:a', '192k', '-shortest'] : ['-an']),
+    outPath,
+  );
+
+  const ff = spawn('ffmpeg', ffArgs, {stdio: ['pipe', 'ignore', 'pipe']});
+  let ffErr = '';
+  ff.stderr.on('data', (d) => { ffErr += d; });
+  const ffExit = once(ff, 'close');
+
+  let pipeError;
+  ff.stdin.on('error', err => { pipeError = err; });
+  try {
+    const logStep = Math.max(1, Math.floor(totalFrames / 10));
+    for (let f = 0; f < totalFrames; f++) {
+      const t = from + f / fps;
+      const frameBuf = await captureFrame(page, startFrame + f, fps, frameFormat, from);
+      if (pipeError || ff.stdin.destroyed) throw pipeError || new Error(ffErr);
+      if (!ff.stdin.write(frameBuf)) await once(ff.stdin, 'drain');
+      if (logProgress && ((f + 1) % logStep === 0 || f === totalFrames - 1)) {
+        const pct = Math.round(((f + 1) / totalFrames) * 100);
+        console.log(`[render-papercut] 帧 ${f + 1}/${totalFrames} (${pct}%) t=${t.toFixed(2)}s`);
+      }
+    }
+  } catch (error) {
+    ff.kill();
+    await ffExit;
+    throw error;
+  }
+  ff.stdin.end();
+  const [code] = await ffExit;
+  if (code !== 0) throw new Error(`ffmpeg 编码失败（退出码 ${code}）：${ffErr.trim()}`);
+}
+
 /** 模式 3：渲染 30fps h264+aac 成片（支持 h / h43 / v34 / v916），默认结束后自动跑 richness.mjs。 */
 export async function renderVideo(htmlPath, opts = {}) {
   const remote = isHttpUrl(htmlPath);
@@ -1286,6 +1418,7 @@ export async function renderVideo(htmlPath, opts = {}) {
             music: opts.music ?? DEFAULT_SOUNDTRACK,
             musicGain: opts.musicGain ?? 0,
             sfx: opts.sfx ?? 'auto',
+            foley: opts.foley,
             noLoudnorm: Boolean(opts.noLoudnorm),
             workDir: audioWorkDir,
           });
@@ -1293,65 +1426,9 @@ export async function renderVideo(htmlPath, opts = {}) {
         }
 
         const frameFormat = opts.format === 'jpeg' ? 'jpeg' : 'png';
-        const pipeCodec = frameFormat === 'jpeg' ? 'mjpeg' : 'png';
-        const ffArgs = [
-          '-hide_banner', '-loglevel', 'error', '-y',
-          '-f', 'image2pipe', '-vcodec', pipeCodec, '-framerate', String(fps), '-i', '-',
-        ];
-        if (muxAudioPath) {
-          ffArgs.push('-i', muxAudioPath);
-        }
-        // QuickTime / macOS 硬件零拷贝友好编码：
-        // - 剥离 Chrome 截帧 PNG/JPEG 自带的 ICC Profile side_data，统一显式 sRGB → BT.709 limited-range；
-        // - 2 秒 GOP（-g 2*fps）+ High@4.1 + 2 B-frames + VBV 峰值封顶 + 严格 CFR，避免打开卡顿与拖动停顿。
-        const gop = Math.max(15, Math.round(fps * 2));
-        const keyintMin = Math.max(10, Math.round(fps));
-        const vf = `sidedata=mode=delete:type=ICC_PROFILE,scale=${width}:${height}:flags=lanczos:in_range=full:out_range=limited:out_color_matrix=bt709,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv`;
-        ffArgs.push(
-          '-map', '0:v:0',
-          ...(muxAudioPath ? ['-map', '1:a:0'] : []),
-          '-vf', vf,
-          '-c:v', 'libx264',
-          '-profile:v', 'high',
-          '-level:v', '4.1',
-          '-pix_fmt', 'yuv420p',
-          '-crf', String(crf),
-          '-preset', 'medium',
-          '-g', String(gop),
-          '-keyint_min', String(keyintMin),
-          '-bf', '2',
-          '-maxrate', '12M',
-          '-bufsize', '24M',
-          '-fps_mode', 'cfr',
-          '-r', String(fps),
-          '-video_track_timescale', '30000',
-          '-colorspace', 'bt709',
-          '-color_primaries', 'bt709',
-          '-color_trc', 'bt709',
-          '-color_range', 'tv',
-          '-movflags', '+faststart',
-          ...(muxAudioPath ? ['-c:a', 'aac', '-ar', '48000', '-ac', '2', '-b:a', '192k', '-shortest'] : ['-an']),
-          outPath,
-        );
-
-        const ff = spawn('ffmpeg', ffArgs, {stdio: ['pipe', 'ignore', 'pipe']});
-        let ffErr = '';
-        ff.stderr.on('data', (d) => { ffErr += d; });
-        const ffExit = once(ff, 'close');
-
-        const logStep = Math.max(1, Math.floor(totalFrames / 10));
-        for (let f = 0; f < totalFrames; f++) {
-          const t = from + f / fps;
-          const frameBuf = await seekAndCapture(page, t, {format: frameFormat});
-          if (!ff.stdin.write(frameBuf)) await once(ff.stdin, 'drain');
-          if (opts.logProgress !== false && ((f + 1) % logStep === 0 || f === totalFrames - 1)) {
-            const pct = Math.round(((f + 1) / totalFrames) * 100);
-            console.log(`[render-papercut] 帧 ${f + 1}/${totalFrames} (${pct}%) t=${t.toFixed(2)}s`);
-          }
-        }
-        ff.stdin.end();
-        const [code] = await ffExit;
-        if (code !== 0) throw new Error(`ffmpeg 编码失败（退出码 ${code}）：${ffErr.trim()}`);
+        await encodeFrames(page, {
+          fps, crf, totalFrames, from, frameFormat, muxAudioPath, outPath, logProgress: opts.logProgress,
+        });
 
         let motionLogPath = null;
         if (opts.motionLog) {

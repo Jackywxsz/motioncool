@@ -11,7 +11,7 @@
  * 工程红线：
  *   - 零外部依赖，挂载 window.JACKY_MECHANISMS 并兼容 Node require
  *   - 零 ctx.strokeText、零 Math.random()、严格跨序 seek(t) 像素级确定性
- *   - 所有绘制严格约束在 rect 安全区内，支持全部 11 套风格自动换肤与自定义 theme 对象
+ *   - 所有绘制严格约束在 rect 安全区内，支持全部 10 套风格自动换肤与自定义 theme 对象
  */
 (function (root) {
   'use strict';
@@ -28,7 +28,7 @@
 
   const DEFAULT_FONT_STACK = '"Alibaba PuHuiTi", "Alibaba-PuHuiTi-Bold", "Noto Sans SC", sans-serif';
 
-  /** 11 套一等风格的机制可视化主题配色与线风预设。 */
+  /** 10 套一等风格的机制可视化主题配色与线风预设。 */
   const STYLE_THEME_PRESETS = Object.freeze({
     'paper-blue-sketch': Object.freeze({
       id: 'paper-blue-sketch',

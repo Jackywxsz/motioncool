@@ -1,6 +1,6 @@
-/* 全 11 套一等风格专属运动物理库（library/styles/_shared/style-physics.js）
+/* 全 10 套一等风格专属运动物理库（library/styles/_shared/style-physics.js）
  *
- * 彻底消除“11 套风格动画手感同质化”，为每套风格提供可复用、像素级确定性的物理运动原语：
+ * 彻底消除“10 套风格动画手感同质化”，为每套风格提供可复用、像素级确定性的物理运动原语：
  *   1. paper-blue-sketch        : evalStrokeDrawOn / drawStrokeDrawOn（真逐笔生长+笔尖跟随）/ drawHighlighterSweep
  *   2. os-pop-collage           : evalSpring（欠阻尼物理弹簧）/ drawCursorClick（贝塞尔指针飞入点击涟漪）
  *   3. pixel-rpg-quest          : evalGridSnap / evalGridPoint（强制离散像素格）/ drawFloatingStat / drawRpgCursor
@@ -664,7 +664,7 @@
   }
 
   /* ============================================================================
-   * 11 套风格物理映射总表
+   * 10 套风格物理映射总表
    * ============================================================================ */
   const STYLE_PHYSICS_MAP = Object.freeze({
     'paper-blue-sketch': Object.freeze({

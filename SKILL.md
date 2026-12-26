@@ -15,7 +15,7 @@ metadata:
 
 ## 首次使用：1 分钟环境自检（可选）
 
-`SK` 为本 `SKILL.md` 所在目录绝对路径（路径均加引号），零额外 npm 依赖，开箱即跑：
+`SK` 为本 `SKILL.md` 所在目录绝对路径（路径均加引号）。常规模板零额外 npm 依赖，开箱即跑：
 
 ```sh
 node "$SK/library/tools/env-check.mjs"
@@ -35,28 +35,29 @@ node "$SK/library/tools/env-check.mjs"
 
 ### 第 1 拍：一屏收齐缺失选择（只问一次）
 
-收到文案或需求后，**把用户没说清的选项合并在一条简短消息里一次问清**（用户开场已说明的项直接带入，不重复追问；无人值守/自动模式按合理默认推进并记录）：
+附本地主物缩略图和署名，**把用户没说清的选项合并在一条简短消息里一次问清**（用户开场已说明的项直接带入，不重复追问；无人值守/自动模式按合理默认推进并记录）：
 
 1. **风格**：上方 3 选 1；
 2. **画幅**：`h`（16:9 横版，1920×1080）；
 3. **角色模式**：`neutral` 默认导览员 / `none` 纯图形；
 4. **声音与字幕**：自有口播音频 / 无声演示 / AI 配音；字幕烧进画面还是导出一版无字幕（`--nosub`）给剪映用。若需调用付费 TTS API，**在此直接一并报出预估费用**，后续不再单独停顿问费用。
 
-### 第 2 拍：3 张代表静帧快看 → 点头后直出成片
+### 第 2 拍：离线看板，点头后直出
 
-1. **建页与 3 张代表静帧（几秒出图）**：第 1 拍确认后，从 `library/styles/<风格>/` 复制模板（`template.html` + `engine.js`，或模块风格 `index.html` + `art.mjs` + `timeline.mjs`），按 [导演手册](references/directing.md) 写好分镜 `window.TL` 与确定性 `window.seek(t)`（就绪置 `window.ready = true`；混排实拍/录屏见 [混合实拍指南](library/styles/_shared/HYBRID-MEDIA.md)），立即导出**开头 / 中段 / 结尾 3 张代表静帧**（自动附带 `*_480宽检查.png` 手机可读性检查图）：
-   ```sh
-   node "$SK/library/tools/render-papercut.mjs" "<项目>/index.html" --ratio h --character neutral --stills 1.8,5.4,8.2 --outdir "<项目>/review/stills"
-   ```
-   把 **3 张静帧 + 简明镜头表** 发给用户快速确认画面与角色效果。
-2. **点头后直出全片 + 后台静默质检（不再额外停顿）**：
-   - 用户确认 3 张静帧后，直接一气呵成完成配音/时间对齐（如需）与全片渲染，**无需中途停下来等 60 秒动态样片或二次确认费用**（仅当用户主动要求时才用 `--from 0 --to 60` 等可选参数）：
-     ```sh
-     node "$SK/library/tools/render-papercut.mjs" "<项目>/index.html" --ratio h --character neutral --audio "<口播音频.wav>" --music none --sfx auto --format jpeg -o "<项目>/out/video.mp4"
-     ```
-     铺底音乐可传自有免版权音频 `--music "<bgm.mp3>"`；无声演示传 `--no-audio`。
-   - **后台静默质检与自动修复**：依次在后台运行跨序确定性校验（`--check-determinism`）、双层反幻灯片门禁（`motion-audit.mjs --strict`）、黑帧/卡死卫生检（`richness.mjs`）与手机字号/2-pass `-14 LUFS-I` 响度复核；若任意门禁未过，Agent 后台自动修复并重跑，不向用户堆砌工程日志或追加审批。
-3. **干净交付**：直接给出最终 MP4 路径，并提示如需回剪映/CapCut 统一做字幕，可一键追加 `--nosub` 导出干净无字幕版本。
+保留模板的相对目录、字体和共享脚本，写好 `window.TL`、确定性 `window.seek(t)`（秒），加载完置 `window.ready = true`。主物署名写进项目 `CREDITS.md`。实拍见[安全区](library/styles/_shared/HYBRID-MEDIA.md)。
+
+可选 `window.__motionPlan = () => ({schema:1, fps:30, shots:[{id:"S01",from:0,to:150,dependsOn:[]}]})`。按全局帧连续覆盖整片，含起点不含终点。页面自行加载 `shots/S01.json` 等局部文案，跨镜可见内容在使用方的 `dependsOn` 填来源镜号。声明不全时保留共享文件。无声明按 TL.shots、显式 BEATS 或整片 single 处理。
+
+```sh
+T="$SK/library/tools"
+P="<项目>"
+node "$T/director-board.mjs" "$P/index.html" --draft
+# 打开 review/board.html 看首中尾及 480px，按镜号导出批注，确认后对齐原声
+node "$T/render-shots.mjs" "$P/index.html" --incremental --audio "$P/voice.wav" -o "$P/out/video.mp4"
+node "$T/director-board.mjs" "$P/index.html" --final
+```
+
+无声省略 `--audio` 与文件名。各步保持相同画幅（`--ratio h`）、角色和字幕参数。改字先用 `render-shots.mjs "$P/index.html" --plan --changed S03` 核对影响，再重复增量渲染和终板。按[声音说明](references/voice.md)与[口播验收](library/docs/narration-review.md)复核声画，后台查确定性、motion-audit、richness、手机可读性和 -14 LUFS-I，失败定位到镜。交付 MP4、署名和审片板，保留相对目录，`--nosub` 可出无字幕版，不自动发布。
 
 ## 参考手册与角色模式
 
@@ -77,7 +78,7 @@ node "$SK/library/tools/env-check.mjs"
 ## 升级 MotionCool Pro
 
 免费版开放 **3 套全画布风格** 与 **16:9 横版**。MotionCool Pro 包含：
-- 全套 **11 套全画布风格**；
+- 全套 **12 套全画布风格**；
 - 完整 **四画幅输出**（`h` 16:9 横版 / `h43` 4:3 图文横版 / `v34` 3:4 竖版 / `v916` 9:16 竖屏短视频）；
 - **`custom` 自有角色插槽** 与 2 分钟拖图 / 一句话换 IP 指南。
 - 官网：<https://motioncool.dev>

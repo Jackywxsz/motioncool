@@ -69,6 +69,7 @@ export function evaluateRichness({
         pairCount: 0,
         avgDiff: 0,
         avgDiffWithoutFirst: 0,
+        meanExcludingFirstPair: null,
         firstPairExcluded: false,
         flatPairs: 0,
         movingRatio: 0,
@@ -176,6 +177,7 @@ export function evaluateRichness({
       pairCount: pairs.length,
       avgDiff: round(avgDiff, 2),
       avgDiffWithoutFirst: round(avgDiffWithoutFirst, 2),
+      meanExcludingFirstPair: firstPairExcluded ? round(avgDiffWithoutFirst, 2) : null,
       firstPairExcluded,
       flatPairs,
       movingRatio: round(movingRatio, 4),
@@ -296,6 +298,7 @@ export function formatRichnessSummary(report) {
   const lines = [
     `[richness] ${path.basename(report.video)} | ${vm.width}×${vm.height} | ${m.duration.toFixed(2)}s (${m.frameCount} 帧, ${m.fps.toFixed(1)} fps) | 每 ${m.every}s 一格，排除底部 ${vm.subtitleExcludeScaledPx}px 字幕区`,
   ];
+  lines.push('  meanExcludingFirstPair: ' + (m.meanExcludingFirstPair ?? 'N/A'));
   for (const p of report.pairs) {
     lines.push(`  格 ${p.index} → ${p.index + 1} (${p.from.toFixed(1)}s → ${p.to.toFixed(1)}s): ${p.diff.toFixed(2)}${p.flat ? `  ← 死板 (<${report.thresholds.FLAT})` : ''}`);
   }
