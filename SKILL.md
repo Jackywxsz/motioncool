@@ -57,7 +57,7 @@ node "$T/render-shots.mjs" "$P/index.html" --incremental --audio "$P/voice.wav" 
 node "$T/director-board.mjs" "$P/index.html" --final
 ```
 
-无声省略 `--audio` 与文件名。各步保持相同画幅（`--ratio h`）、角色和字幕参数。改字先用 `render-shots.mjs "$P/index.html" --plan --changed S03` 核对影响，再重复增量渲染和终板。按[声音说明](references/voice.md)与[口播验收](library/docs/narration-review.md)复核声画，后台查确定性、motion-audit、richness、手机可读性和 -14 LUFS-I，失败定位到镜。交付 MP4、署名和审片板，保留相对目录，`--nosub` 可出无字幕版，不自动发布。
+无声省略 `--audio` 与文件名。各步保持相同画幅（`--ratio h`）、角色和字幕参数。`director-board.mjs` 生成 MotionCool 原创日光美术馆策展审片台（含全景胶片时间轴、480px 手机安全区框与单镜一键复制 `--changed` 命令）。改字先用 `render-shots.mjs "$P/index.html" --plan --changed S03` 核对影响，再重复增量渲染和终板。按[声音说明](references/voice.md)与[口播验收](library/docs/narration-review.md)复核声画，后台查确定性、motion-audit、richness、手机可读性和 -14 LUFS-I，失败定位到镜。交付 MP4、署名和审片板，保留相对目录，`--nosub` 可出无字幕版，不自动发布。
 
 ## 参考手册与角色模式
 
@@ -68,6 +68,7 @@ node "$T/director-board.mjs" "$P/index.html" --final
 
 ## 画面与动画判断原则
 
+- **打造风格世界（严禁硬套固定模板）**：每个风格是一套三层风格世界（物理材质与光影宪法 × 语义原语家族 × 按句现场造物 / `customBuilder`），每条片须围绕真实口播语义设计隐喻道具与构图，严禁把旧样片的固定道具或版式拿来生搬硬套。
 - **动作不放慢**：口播变长只延停留，拉慢动作会让片子发黏。
 - **静止可以，漂浮不行**：每个元素都要有“起始 → 变化 → 落定”。
 - **字数上限是硬限制**：按画面槽位换短词或换布局，不缩小字号硬塞。
@@ -78,7 +79,7 @@ node "$T/director-board.mjs" "$P/index.html" --final
 ## 升级 MotionCool Pro
 
 免费版开放 **3 套全画布风格** 与 **16:9 横版**。MotionCool Pro 包含：
-- 全套 **12 套全画布风格**；
+- 全套 **13 套全画布风格**；
 - 完整 **四画幅输出**（`h` 16:9 横版 / `h43` 4:3 图文横版 / `v34` 3:4 竖版 / `v916` 9:16 竖屏短视频）；
 - **`custom` 自有角色插槽** 与 2 分钟拖图 / 一句话换 IP 指南。
 - 官网：<https://motioncool.dev>

@@ -2,6 +2,10 @@
 
 各风格视觉规范见对应 `design.md`（如 [纸蓝手绘笔记](../library/styles/paper-blue-sketch/design.md)、[现代 OS 波普拼贴](../library/styles/os-pop-collage/design.md)、[16-bit 像素 RPG](../library/styles/pixel-rpg-quest/design.md)）。2.0 真动效法则（R1–R10）、动态分镜关卡与 `motion-core.js` 实战见 [2.0 实战手册](../library/docs/motioncool-2.0.md)，按主题扩展元素见 [主题元素扩展](../library/docs/topic-elements.md)，自定义 IP 替换见 [IP 接入指南](../library/docs/ip-onboard.md)。口播见[中文隐喻与双色锚点](../library/docs/chinese-metaphors.md)和[主物与审片工具](../library/docs/talk-engine.md)。
 
+## 顶层硬原则：打造风格世界，绝不硬套模板
+
+每个风格都是一套完整的**三层风格世界**：① 锁定统一的物理材质、光影与色彩宪法；② 围绕信息传达语义调用模块化原语家族；③ 遇具体题材专属隐喻时，直接沿用同一套物理材质现场造物（含 3D `customBuilder` / 2D 新绘原语），严禁把旧样片中的固定道具、版式或构图机械硬套到新文案上。
+
 ## 每段必写的 4 项判断
 
 1. **这一段要让观众记住什么（`intent`）？** 一句大白话主判断，不把整段口播全塞进画面。
