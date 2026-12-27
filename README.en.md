@@ -15,7 +15,7 @@
 <a href="https://motioncool.dev"><img src="./assets/readme/preview-reel.gif" width="100%" alt="Watch Yazai jump from a sketchbook into a pixel game, a comic and a watercolor greenhouse. Click for demos with sound."></a>
 
 <p align="center">
-  <a href="https://motioncool.dev"><strong>▶ Watch all 11 art styles with sound</strong></a>
+  <a href="https://motioncool.dev"><strong>▶ Watch all 13 art styles with sound</strong></a>
 </p>
 
 <p align="center"><code>npx skills add Jackywxsz/motioncool</code></p>
@@ -37,9 +37,9 @@ It works with **Claude Code, Codex, Cursor and Antigravity**. You can start with
 
 Use [Paper Blue Sketch](https://motioncool.dev/en/styles/paper-blue-sketch) ([design notes](library/styles/paper-blue-sketch/design.md)) to explain a concept, [Modern OS Pop Collage](https://motioncool.dev/en/styles/os-pop-collage) ([design notes](library/styles/os-pop-collage/design.md)) to demo a tool or [16-bit Pixel RPG](https://motioncool.dev/en/styles/pixel-rpg-quest) ([design notes](library/styles/pixel-rpg-quest/design.md)) to turn a tutorial into a quest.
 
-## Pro · All 11 art styles
+## Pro · All 13 art styles
 
-**Get the three open-source Free-3 styles, eight Pro styles and new releases at no extra cost.** In [Warm Plush Wool Felt](https://motioncool.dev/en/styles/plush-wool-felt), anxiety takes over the cockpit. With every alarm going off, who’s at the wheel?
+**Get the three open-source Free-3 styles, ten Pro styles and new releases at no extra cost.** In [Warm Plush Wool Felt](https://motioncool.dev/en/styles/plush-wool-felt), anxiety takes over the cockpit. With every alarm going off, who’s at the wheel?
 
 <img src="./assets/readme/plush-wool-felt.webp" width="100%" alt="04 Warm Plush Wool Felt · Yazai grips the wheel as red alarms light up the knitted cockpit.">
 
@@ -58,7 +58,7 @@ Use [Paper Blue Sketch](https://motioncool.dev/en/styles/paper-blue-sketch) ([de
 
 The frames above show [Little Prince Watercolor](https://motioncool.dev/en/styles/little-prince-watercolor), [Clay Miniature](https://motioncool.dev/en/styles/clay-miniature), [Manga Halftone](https://motioncool.dev/en/styles/manga-halftone), [Retro Papercut](https://motioncool.dev/en/styles/retro-papercut), [Neo Ink Editorial](https://motioncool.dev/en/styles/neo-ink-editorial), and [Surreal Collage](https://motioncool.dev/en/styles/surreal-collage).
 
-**New in v2.6** · The 11 curated styles combine 3 open-source Free-3 styles with 8 Pro styles. Style #11, [Museum Comic Grid](https://motioncool.dev/en/styles/museum-comic-grid), is designed for 9:16 vertical video and is shown live on the website.
+**New in v2.11** · The 13 curated art-style worlds combine 3 open-source Free-3 styles with 10 Pro styles: Style #11, [Museum Comic Grid](https://motioncool.dev/en/styles/museum-comic-grid), is designed for 9:16 vertical video; Style #12, [Studio Kinetic 3D](https://motioncool.dev/en/styles/studio-kinetic), and the brand-new Style #13, [Pop-Up Theater 3D](https://motioncool.dev/en/styles/popup-theater-3d), are native 16:9 3D flagships. Every style includes single-shot hot rerendering and our original sunlit curatorial review board—watch all 13 live with sound on the website.
 
 ### Free-3 or Pro?
 
@@ -71,10 +71,10 @@ The frames above show [Little Prince Watercolor](https://motioncool.dev/en/style
     </tr>
   </thead>
   <tbody>
-    <tr><td align="left">Styles</td><td align="left">3 styles</td><td align="left">11 art styles (3 Free-3 + 8 Pro), plus new releases at no extra cost</td></tr>
-    <tr><td align="left">Formats</td><td align="left">16:9</td><td align="left">16:9, 4:3 and 3:4, plus 9:16 for Museum Comic Grid</td></tr>
+    <tr><td align="left">Styles</td><td align="left">3 styles</td><td align="left">13 art styles (3 Free-3 + 10 Pro), plus new releases at no extra cost</td></tr>
+    <tr><td align="left">Formats</td><td align="left">16:9</td><td align="left">16:9, 4:3 and 3:4 for the first 10, 9:16 for Museum Comic Grid, native 16:9 for both 3D flagships</td></tr>
     <tr><td align="left">Characters</td><td align="left">Neutral guide or graphics only</td><td align="left">Both modes, plus a guide to using your own character</td></tr>
-    <tr><td align="left">Review</td><td align="left">Check key frames and text at 480px</td><td align="left">Director-level review across formats</td></tr>
+    <tr><td align="left">Review & Rerender</td><td align="left">Sunlit curatorial review board, 480px check & hot rerender</td><td align="left">Per-shot hot rerender across all 13 styles (including 3D) & auto photo cutout</td></tr>
     <tr><td align="left">Price</td><td align="left">Free under MIT</td><td align="left">¥59 / $9.9 early bird, one-time payment</td></tr>
     <tr><td align="left">Delivery</td><td align="left">Install it yourself</td><td align="left">Automatic online delivery</td></tr>
   </tbody>
@@ -137,7 +137,7 @@ Both editions include a neutral guide for commercial use (`neutral`) and a graph
     </tr>
   </thead>
   <tbody>
-    <tr><td align="left"><a href="https://motioncool.dev">MotionCool</a></td><td align="left">Watch all 11 art styles with sound (including the 9:16 vertical short).</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev">MotionCool</a></td><td align="left">Watch all 13 art styles with sound (including dual 3D flagships and the 9:16 vertical short).</td></tr>
     <tr><td align="left"><a href="https://motioncool.dev/en/pro">Get Pro</a> · <a href="https://motioncool.dev/zh/pro">Chinese site</a></td><td align="left">Pay once at the early bird price of ¥59 / $9.9.</td></tr>
     <tr><td align="left"><a href="https://www.jackywxsz.club">Jacky’s website</a></td><td align="left">Join Jacky’s AI creator community.</td></tr>
     <tr><td align="left">WeChat: <strong>jackywxsz</strong></td><td align="left">Add the note <strong>MotionCool</strong> for help or custom characters and styles.</td></tr>

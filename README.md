@@ -15,7 +15,7 @@
 <a href="https://motioncool.dev"><img src="./assets/readme/preview-reel.gif" width="100%" alt="1080p 首发片剪辑。毛线裤拉亮灯光，芽仔从手绘笔记跳进像素关卡、漫画和水彩温室，最后登上巨幕。点击看有声样片"></a>
 
 <p align="center">
-  <a href="https://motioncool.dev"><strong>▶ 去官网看 11 套画风的完整有声样片</strong></a>
+  <a href="https://motioncool.dev"><strong>▶ 去官网看 13 套画风的完整有声样片</strong></a>
 </p>
 
 <p align="center"><code>npx skills add Jackywxsz/motioncool</code></p>
@@ -37,9 +37,9 @@
 
 讲概念选[纸蓝手绘笔记](https://motioncool.dev/zh/styles/paper-blue-sketch)（[设计文档](library/styles/paper-blue-sketch/design.md)），演示工具选[现代 OS 波普拼贴](https://motioncool.dev/zh/styles/os-pop-collage)（[设计文档](library/styles/os-pop-collage/design.md)），把教程做成闯关任务选 [16-bit 像素 RPG](https://motioncool.dev/zh/styles/pixel-rpg-quest)（[设计文档](library/styles/pixel-rpg-quest/design.md)）。
 
-## Pro · 解锁全部 11 套画风
+## Pro · 解锁全部 13 套画风
 
-**含上面 3 套开源画风和 8 套 Pro 画风，后续上新免费同步。** 旗舰画风「[温暖毛绒羊毛毡](https://motioncool.dev/zh/styles/plush-wool-felt)」把焦虑时的心理活动搬进驾驶舱。警报拉满，谁在掌舵？
+**含上面 3 套开源画风和 10 套 Pro 画风，后续上新免费同步。** 旗舰画风「[温暖毛绒羊毛毡](https://motioncool.dev/zh/styles/plush-wool-felt)」把焦虑时的心理活动搬进驾驶舱。警报拉满，谁在掌舵？
 
 <img src="./assets/readme/plush-wool-felt.webp" width="100%" alt="04 温暖毛绒羊毛毡 · 芽仔紧握方向盘，针织座舱里亮起红色警报">
 
@@ -58,7 +58,7 @@
 
 上图依次为[小王子水彩绘本](https://motioncool.dev/zh/styles/little-prince-watercolor)、[软陶粘土微缩世界](https://motioncool.dev/zh/styles/clay-miniature)、[黑白网点漫画分镜](https://motioncool.dev/zh/styles/manga-halftone)、[复古剪纸](https://motioncool.dev/zh/styles/retro-papercut)、[新中式留白水墨](https://motioncool.dev/zh/styles/neo-ink-editorial)、[超现实拼贴](https://motioncool.dev/zh/styles/surreal-collage)。
 
-**v2.6 上新** · 11 套精选画风由 Free-3 开源的 3 套与 Pro 专属的 8 套组成。第 11 套是 [博物馆九宫格漫画](https://motioncool.dev/zh/styles/museum-comic-grid)，专为 9:16 竖屏制作。官网可观看全部 11 套画风的完整有声样片。
+**v2.11 上新** · 13 套精选艺术风格世界由 Free-3 开源的 3 套与 Pro 专属的 10 套组成：第 11 套 [博物馆九宫格漫画](https://motioncool.dev/zh/styles/museum-comic-grid) 专为 9:16 竖屏制作；第 12 套 [瑞士立体杂志 3D](https://motioncool.dev/zh/styles/studio-kinetic) 与全新第 13 套 [立体纸雕弹出书 3D](https://motioncool.dev/zh/styles/popup-theater-3d) 为原生 16:9 3D 旗舰风格，全系支持单段热重渲与原创日光策展审片台。官网可观看全部 13 套画风的完整有声样片。
 
 ### Free-3 与 Pro 怎么选
 
@@ -71,10 +71,10 @@
     </tr>
   </thead>
   <tbody>
-    <tr><td align="left">画风</td><td align="left">3 套</td><td align="left">11 套画风（Free-3 3 套 + Pro 8 套），后续上新免费同步</td></tr>
-    <tr><td align="left">画幅</td><td align="left">16:9</td><td align="left">16:9、4:3、3:4，博物馆九宫格漫画另支持 9:16</td></tr>
+    <tr><td align="left">画风</td><td align="left">3 套</td><td align="left">13 套画风（Free-3 3 套 + Pro 10 套），后续上新免费同步</td></tr>
+    <tr><td align="left">画幅</td><td align="left">16:9</td><td align="left">前 10 套支持 16:9 / 4:3 / 3:4，博物馆九宫格漫画支持 9:16，双 3D 旗舰为原生 16:9</td></tr>
     <tr><td align="left">角色</td><td align="left">中性导览员或纯图形</td><td align="left">两种模式，另附自有 IP 替换指南</td></tr>
-    <tr><td align="left">质检</td><td align="left">静帧预审与 480px 字号检查</td><td align="left">另含多画幅导演级质检</td></tr>
+    <tr><td align="left">审片与重渲</td><td align="left">原创日光策展审片台、480px 字号检查与单段热重渲</td><td align="left">全系（含双 3D）单段热重渲、多画幅策展审片与实景自动抠图</td></tr>
     <tr><td align="left">价格</td><td align="left">MIT 免费</td><td align="left">早鸟 ¥59 / $9.9，一次买断</td></tr>
     <tr><td align="left">交付</td><td align="left">自行安装</td><td align="left">线上自动交付</td></tr>
   </tbody>
@@ -137,7 +137,7 @@ node "$run" "$page" \
     </tr>
   </thead>
   <tbody>
-    <tr><td align="left"><a href="https://motioncool.dev">MotionCool 官网</a></td><td align="left">试看全部 11 套画风有声样片（含 9:16 竖屏新作）</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev">MotionCool 官网</a></td><td align="left">试看全部 13 套画风有声样片（含双 3D 旗舰与 9:16 竖屏新作）</td></tr>
     <tr><td align="left"><a href="https://motioncool.dev/zh/pro">解锁 Pro</a> · <a href="https://motioncool.dev/en/pro">英文版</a></td><td align="left">早鸟 ¥59 / $9.9 一次买断</td></tr>
     <tr><td align="left"><a href="https://www.jackywxsz.club">Jacky 官网</a></td><td align="left">加入 AI 无限生长星球</td></tr>
     <tr><td align="left">微信 <strong>jackywxsz</strong></td><td align="left">备注 <strong>MotionCool</strong>，交流使用或咨询品牌专属 IP 与画风定制</td></tr>
