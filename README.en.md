@@ -20,59 +20,93 @@
 
 <p align="center"><code>npx skills add Jackywxsz/motioncool</code></p>
 
-**MotionCool** is an agent skill for animated explainers. Give your agent a voiceover script, pick a style, review key frames, then export a watermark-free MP4 locally.
+**MotionCool** is an agent skill for animated explainers. Give your agent a voiceover script, pick a style, review key frames, then export a watermark-free MP4 locally. **Start with 6 free open-source styles. Pro adds 7 exclusive styles for a total of 13.**
 
 It works with **Claude Code, Codex, Cursor and Antigravity**. You can start with an accessible model like DeepSeek. For best results, try Claude, Gemini or ChatGPT.
 
-## Free-3 · Three open-source styles
+## Free-6 · 6 free open-source styles
 
-**16:9 landscape · [MIT](LICENSE) · No watermark**. Click any frame to enlarge it. Yazai appears only in the demos. The templates offer a neutral guide for commercial use or a graphics-only mode.
+**16:9 landscape · Commercial use under the [MIT License](LICENSE) · No watermark**. Choose a neutral guide or graphics only. Yazai, Jacky’s character in the demos, is for display only and is excluded from the MIT License.
 
-<img src="./assets/readme/paper-blue-sketch.webp" width="100%" alt="01 Paper Blue Sketch · Yazai checks off the first task as the progress bar reaches 100%.">
-
-<p align="center">
-  <img src="./assets/readme/os-pop-collage.webp" width="410" alt="02 Modern OS Pop Collage · Yazai stands on a 3D keyboard under a file manager window.">
-  <img src="./assets/readme/pixel-rpg-quest.webp" width="410" alt="03 16-bit Pixel RPG · Yazai levels up and unlocks four habit quests.">
-</p>
-
-Use [Paper Blue Sketch](https://motioncool.dev/en/styles/paper-blue-sketch) ([design notes](library/styles/paper-blue-sketch/design.md)) to explain a concept, [Modern OS Pop Collage](https://motioncool.dev/en/styles/os-pop-collage) ([design notes](library/styles/os-pop-collage/design.md)) to demo a tool or [16-bit Pixel RPG](https://motioncool.dev/en/styles/pixel-rpg-quest) ([design notes](library/styles/pixel-rpg-quest/design.md)) to turn a tutorial into a quest.
-
-## Pro · All 13 art styles
-
-**Get the three open-source Free-3 styles, ten Pro styles and new releases at no extra cost.** In [Warm Plush Wool Felt](https://motioncool.dev/en/styles/plush-wool-felt), anxiety takes over the cockpit. With every alarm going off, who’s at the wheel?
-
-<img src="./assets/readme/plush-wool-felt.webp" width="100%" alt="04 Warm Plush Wool Felt · Yazai grips the wheel as red alarms light up the knitted cockpit.">
+<img src="./assets/readme/paper-blue-sketch.webp" width="100%" alt="Paper Blue Sketch · Yazai checks off the first task as the progress bar reaches 100%.">
 
 <p align="center">
-  <img src="./assets/readme/little-prince-watercolor.webp" width="410" alt="05 Little Prince Watercolor · A pocket watch, stardust and Yazai’s paper plane.">
-  <img src="./assets/readme/clay-miniature.webp" width="410" alt="06 Clay Miniature · Yazai turns a gear to send a marble down a track.">
+  <img src="./assets/readme/os-pop-collage.webp" width="410" alt="Modern OS Pop Collage · Yazai stands on a 3D keyboard under a file manager window.">
+  <img src="./assets/readme/pixel-rpg-quest.webp" width="410" alt="16-bit Pixel RPG · Yazai levels up and unlocks four habit quests.">
 </p>
+
+<img src="./assets/readme/neo-ink-editorial.webp" width="100%" alt="Neo Ink Editorial · Yazai uses red thread and dry brush strokes to highlight one priority.">
+
 <p align="center">
-  <img src="./assets/readme/manga-halftone.webp" width="410" alt="07 Manga Halftone · Speed lines and speech bubbles frame Yazai’s light bulb moment.">
-  <img src="./assets/readme/retro-papercut.webp" width="410" alt="08 Retro Papercut · Paper cranes fly past Yazai through layered arches.">
+  <img src="./assets/readme/manga-halftone.webp" width="410" alt="Manga Halftone · Speed lines and speech bubbles frame Yazai’s light bulb moment.">
+  <img src="./assets/readme/retro-papercut.webp" width="410" alt="Forest Paper Diorama Theater · Paper cranes fly past Yazai through layered arches.">
 </p>
+
+Select a style name to watch the demo with sound or its ID to read the design notes.
+
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="340" align="left">Style and demo</th>
+      <th width="330" align="left">Style ID · design notes</th>
+      <th width="550" align="left">When to use it</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td align="left"><a href="https://motioncool.dev/en/styles/paper-blue-sketch">Paper Blue Sketch</a></td><td align="left"><a href="library/styles/paper-blue-sketch/design.md"><code>paper-blue-sketch</code></a></td><td align="left">Sketch a concept or a cause-and-effect diagram</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/en/styles/os-pop-collage">Modern OS Pop Collage</a></td><td align="left"><a href="library/styles/os-pop-collage/design.md"><code>os-pop-collage</code></a></td><td align="left">Walk through a tool using windows and pop-ups</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/en/styles/pixel-rpg-quest">16-bit Pixel RPG</a></td><td align="left"><a href="library/styles/pixel-rpg-quest/design.md"><code>pixel-rpg-quest</code></a></td><td align="left">Turn a tutorial into a series of quests</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/en/styles/neo-ink-editorial">Neo Ink Editorial</a></td><td align="left"><a href="library/styles/neo-ink-editorial/design.md"><code>neo-ink-editorial</code></a></td><td align="left">Frame one key idea with ink and a red seal</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/en/styles/manga-halftone">Manga Halftone</a></td><td align="left"><a href="library/styles/manga-halftone/design.md"><code>manga-halftone</code></a></td><td align="left">Build up to a twist with panels and speed lines</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/en/styles/retro-papercut">Forest Paper Diorama Theater</a></td><td align="left"><a href="library/styles/retro-papercut/design.md"><code>retro-papercut</code></a></td><td align="left">Unfold a problem layer by layer</td></tr>
+  </tbody>
+</table>
+
+## Pro · 7 exclusive styles, 13 in total
+
+**Pro includes all 6 free styles, 7 exclusive styles and future releases at no extra cost.** In Warm Plush Wool Felt, anxiety takes over the cockpit. With every alarm going off, who’s at the wheel?
+
+<img src="./assets/readme/plush-wool-felt.webp" width="100%" alt="Warm Plush Wool Felt · Yazai grips the wheel as red alarms light up the knitted cockpit.">
+
 <p align="center">
-  <img src="./assets/readme/neo-ink-editorial.webp" width="410" alt="09 Neo Ink Editorial · Yazai uses red thread and dry brush strokes to highlight one priority.">
-  <img src="./assets/readme/surreal-collage.webp" width="410" alt="10 Surreal Collage · Yazai, a giant eye and a stopwatch track how long a gaze lingers.">
+  <img src="./assets/readme/clay-miniature.webp" width="410" alt="Clay Miniature · Yazai turns a gear to send a marble down a track.">
+  <img src="./assets/readme/little-prince-watercolor.webp" width="410" alt="Little Prince Watercolor · A pocket watch, stardust and Yazai’s paper plane.">
 </p>
 
-The frames above show [Little Prince Watercolor](https://motioncool.dev/en/styles/little-prince-watercolor), [Clay Miniature](https://motioncool.dev/en/styles/clay-miniature), [Manga Halftone](https://motioncool.dev/en/styles/manga-halftone), [Retro Papercut](https://motioncool.dev/en/styles/retro-papercut), [Neo Ink Editorial](https://motioncool.dev/en/styles/neo-ink-editorial), and [Surreal Collage](https://motioncool.dev/en/styles/surreal-collage).
+<img src="./assets/readme/surreal-collage.webp" width="100%" alt="Gallery Silkscreen Montage · Yazai, a giant eye and a stopwatch track how long a gaze lingers.">
 
-**New in v2.11** · The 13 curated art-style worlds combine 3 open-source Free-3 styles with 10 Pro styles: Style #11, [Museum Comic Grid](https://motioncool.dev/en/styles/museum-comic-grid), is designed for 9:16 vertical video; Style #12, [Studio Kinetic 3D](https://motioncool.dev/en/styles/studio-kinetic), and the brand-new Style #13, [Pop-Up Theater 3D](https://motioncool.dev/en/styles/popup-theater-3d), are native 16:9 3D flagships. Every style includes single-shot hot rerendering and our original sunlit curatorial review board—watch all 13 live with sound on the website.
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="340" align="left">Style and demo</th>
+      <th width="330" align="left">Style ID</th>
+      <th width="550" align="left">When to use it</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td align="left"><a href="https://motioncool.dev/en/styles/popup-theater-3d">Pop-Up Theater 3D</a></td><td align="left"><code>popup-theater-3d</code></td><td align="left">Reveal each chapter as a pop-up scene</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/en/styles/museum-comic-grid">9:16 Museum Comic Grid</a></td><td align="left"><code>museum-comic-grid</code></td><td align="left">Explore exhibits panel by panel in vertical video</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/en/styles/plush-wool-felt">Warm Plush Wool Felt</a></td><td align="left"><code>plush-wool-felt</code></td><td align="left">Tell an emotional story in a knitted world</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/en/styles/clay-miniature">Clay Miniature</a></td><td align="left"><code>clay-miniature</code></td><td align="left">Show how a product works with miniature props</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/en/styles/little-prince-watercolor">Little Prince Watercolor</a></td><td align="left"><code>little-prince-watercolor</code></td><td align="left">Illustrate a personal story in watercolor</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/en/styles/surreal-collage">Gallery Silkscreen Montage</a></td><td align="left"><code>surreal-collage</code></td><td align="left">Combine images into a visual metaphor</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/en/styles/studio-kinetic">Studio Kinetic 3D</a></td><td align="left"><code>studio-kinetic</code></td><td align="left">Compare data in a Swiss-style magazine spread</td></tr>
+  </tbody>
+</table>
 
-### Free-3 or Pro?
+### Free-6 or Pro?
 
 <table width="100%">
   <thead>
     <tr>
       <th width="220" align="left">Feature</th>
-      <th width="500" align="left">Free-3</th>
+      <th width="500" align="left">Free-6</th>
       <th width="500" align="left"><a href="https://motioncool.dev/en/pro">Pro</a></th>
     </tr>
   </thead>
   <tbody>
-    <tr><td align="left">Styles</td><td align="left">3 styles</td><td align="left">13 art styles (3 Free-3 + 10 Pro), plus new releases at no extra cost</td></tr>
-    <tr><td align="left">Formats</td><td align="left">16:9</td><td align="left">16:9, 4:3 and 3:4 for the first 10, 9:16 for Museum Comic Grid, native 16:9 for both 3D flagships</td></tr>
+    <tr><td align="left">Styles</td><td align="left">6 open-source styles</td><td align="left">13 styles (6 free + 7 Pro exclusives), plus new releases at no extra cost</td></tr>
+    <tr><td align="left">Formats</td><td align="left">16:9</td><td align="left">9:16 for Museum Comic Grid, native 16:9 for both 3D styles, and 16:9, 4:3 or 3:4 for the rest</td></tr>
     <tr><td align="left">Characters</td><td align="left">Neutral guide or graphics only</td><td align="left">Both modes, plus a guide to using your own character</td></tr>
     <tr><td align="left">Review & Rerender</td><td align="left">Sunlit curatorial review board, 480px check & hot rerender</td><td align="left">Per-shot hot rerender across all 13 styles (including 3D) & auto photo cutout</td></tr>
     <tr><td align="left">Price</td><td align="left">Free under MIT</td><td align="left">¥59 / $9.9 early bird, one-time payment</td></tr>
@@ -121,7 +155,7 @@ node "$run" "$page" \
   --check-determinism
 ```
 
-In `review/`, compare both sets of full-size stills and the 480px preview sheets. The terminal should report three passing frame comparisons. To test another style, set `style` to `os-pop-collage` or `pixel-rpg-quest` and rerun the block.
+In `review/`, compare both sets of full-size stills and the 480px preview sheets. The terminal should report three passing frame comparisons. To test another style, set `style` to any ID in the Free-6 table, such as `neo-ink-editorial`, and rerun the block.
 
 ## Character options
 
@@ -137,7 +171,7 @@ Both editions include a neutral guide for commercial use (`neutral`) and a graph
     </tr>
   </thead>
   <tbody>
-    <tr><td align="left"><a href="https://motioncool.dev">MotionCool</a></td><td align="left">Watch all 13 art styles with sound (including dual 3D flagships and the 9:16 vertical short).</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev">MotionCool</a></td><td align="left">Watch all 13 demos with sound to compare the 6 free styles and 7 Pro exclusives.</td></tr>
     <tr><td align="left"><a href="https://motioncool.dev/en/pro">Get Pro</a> · <a href="https://motioncool.dev/zh/pro">Chinese site</a></td><td align="left">Pay once at the early bird price of ¥59 / $9.9.</td></tr>
     <tr><td align="left"><a href="https://www.jackywxsz.club">Jacky’s website</a></td><td align="left">Join Jacky’s AI creator community.</td></tr>
     <tr><td align="left">WeChat: <strong>jackywxsz</strong></td><td align="left">Add the note <strong>MotionCool</strong> for help or custom characters and styles.</td></tr>
@@ -149,7 +183,7 @@ For installation, delivery or usage support, email [support@motioncool.dev](mail
 
 ## License and notices
 
-The [MIT License](LICENSE) covers only the repository source code, Free-3 templates, the built-in procedural neutral character (`character-slot.js`) and synthesized sound effects.
+The [MIT License](LICENSE) covers only the repository source code, Free-6 templates, the built-in procedural neutral character (`character-slot.js`) and synthesized sound effects.
 
 **Jacky exclusively owns Yazai, all showcase visuals and animations under `assets/readme/`, and the MotionCool brand marks and logos. All rights reserved.** These assets are excluded from the MIT License. You may not use them commercially, copy them as character assets or redistribute them.
 

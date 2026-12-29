@@ -8,7 +8,7 @@
 
 ## 1. 纯代码平面 8 套风格（¥0 无限扩展，零生图 API）
 
-适用风格：`paper-blue-sketch`、`os-pop-collage`、`pixel-rpg-quest`（免费开源 3 套），以及 `retro-papercut`、`surreal-collage`、`little-prince-watercolor`、`manga-halftone`、`neo-ink-editorial`（Pro 5 套）。
+开源免费 6 套覆盖 `paper-blue-sketch`、`os-pop-collage`、`pixel-rpg-quest`、`neo-ink-editorial`、`manga-halftone`、`retro-papercut`。另有 2 套 Pro 进阶平面风格 `surreal-collage` 和 `little-prince-watercolor`。
 
 这 8 套风格不依赖固定贴图库，Agent 按口播主题实时拆出**核心名词（道具/数据载体）**与**核心动词（物理变化）**，用 3 层共享积木直接用 Canvas 代码绘制，天然支持任意新主题且 100% 确定性：
 

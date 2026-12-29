@@ -14,8 +14,8 @@
 (function (root) {
   'use strict';
 
-  const IP_MODES = Object.freeze(['yazai', 'neutral', 'none', 'custom']);
-  const PUBLIC_IP_MODES = Object.freeze(['neutral', 'none', 'custom']);
+  const IP_MODES = Object.freeze(["none","neutral"]);
+  const PUBLIC_IP_MODES = Object.freeze(["none","neutral"]);
 
   const ENTER_MODES = Object.freeze([
     'slide-left',
@@ -94,13 +94,12 @@
   function resolveIpMode(input) {
     if (input && typeof input === 'object') {
       if (input.mode) return resolveIpMode(input.mode);
-      if (input.dir || input.customDir || input.poses || input.rig) return 'custom';
+      if (input.dir || input.customDir || input.poses || input.rig) return resolveIpMode('custom');
     }
     const raw = String(input ?? 'neutral').trim().toLowerCase();
     if (raw === 'none' || raw === 'off' || raw === 'empty' || raw === 'graphic') return 'none';
-    if (raw === 'yazai') return 'yazai';
-    if (raw === 'custom' || raw === 'user' || raw === 'own') return 'custom';
-    return 'neutral';
+    const mode = raw === 'user' || raw === 'own' ? 'custom' : raw;
+    return IP_MODES.includes(mode) ? mode : 'neutral';
   }
 
   /**

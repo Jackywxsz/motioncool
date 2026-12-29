@@ -1,0 +1,122 @@
+{
+  "_": "黑白网点漫画分镜全画布风格配置表（Phase 1 底座，site: false，严格 85% 黑白网点 + 15% 红黄撞色纪律）",
+  "palette": {
+    "paper": "#F6F3EB",
+    "paperBright": "#FFFFFF",
+    "paperEdge": "#E8E3D6",
+    "ink": "#111318",
+    "inkBlack": "#111318",
+    "charcoal": "#2C303A",
+    "charcoalDeep": "#1D2028",
+    "toneGray": "#D6D2C8",
+    "toneMid": "#7A7F8C",
+    "comicRed": "#E63946",
+    "comicRedDeep": "#B82532",
+    "comicYellow": "#FFD166",
+    "comicYellowDeep": "#D49B1A",
+    "accentA": "#E63946",
+    "accentB": "#FFD166",
+    "sub": "#FFFFFF",
+    "mutedInk": "#565B68",
+    "sprout": "#78B833",
+    "sproutDark": "#4A7D1E",
+    "visorDark": "#111318",
+    "shadow": "rgba(17, 19, 24, 0.90)"
+  },
+  "chrome": {
+    "fullCanvas": true,
+    "windowFrame": false,
+    "trafficLights": false,
+    "panelBorderWidth": 5,
+    "gutterWidth": 18,
+    "focusX": 960,
+    "focusY": 445,
+    "subtitleTop": 908,
+    "subtitleHeight": 172,
+    "brandBarHeight": 6,
+    "brandBarColor": "#E63946"
+  },
+  "formats": {
+    "h": {
+      "w": 1920,
+      "h": 1080,
+      "subTop": 908,
+      "subH": 172,
+      "safe": {"x": 80, "y": 56, "w": 1760, "h": 832},
+      "subtitleFontSize": 44
+    },
+    "h43": {
+      "w": 1440,
+      "h": 1080,
+      "subTop": 908,
+      "subH": 172,
+      "safe": {"x": 64, "y": 56, "w": 1312, "h": 832},
+      "subtitleFontSize": 41
+    },
+    "v34": {
+      "w": 1080,
+      "h": 1440,
+      "subTop": 1236,
+      "subH": 204,
+      "safe": {"x": 56, "y": 76, "w": 968, "h": 1132},
+      "subtitleFontSize": 42
+    }
+  },
+  "jitter": 0.9,
+  "font": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif",
+  "typography": {
+    "display": {
+      "family": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "weight": 900,
+      "size": 74
+    },
+    "heading": {
+      "family": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif",
+      "weight": 800,
+      "size": 44
+    },
+    "body": {
+      "family": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif",
+      "weight": 700,
+      "size": 30
+    },
+    "hand": {
+      "family": "\"Xiaolai\", \"Hannotate SC\", \"PingFang SC\", cursive",
+      "weight": 700,
+      "size": 30
+    },
+    "subtitle": {
+      "family": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif",
+      "weight": 900,
+      "size": 44
+    },
+    "minScaleRatio": 2.3
+  },
+  "highlights": {
+    "A": {
+      "bg": "#E63946",
+      "fg": "#FFFFFF",
+      "textColor": "#B82532"
+    },
+    "B": {
+      "bg": "#FFD166",
+      "fg": "#111318",
+      "textColor": "#9C6B00"
+    },
+    "emphasis": {
+      "bg": "#E8E3D8",
+      "fg": "#111318",
+      "stroke": "#E63946"
+    }
+  },
+  "motion": {
+    "fps": 30,
+    "maxTiltDeg": 3.0,
+    "uniformRigidScale": true,
+    "transitions": {
+      "rotation": ["manga-slash", "halftone-wipe", "speedline-burst", "page-flip"],
+      "maxConsecutive": 2,
+      "minBigShotSeconds": 1.6
+    }
+  }
+}

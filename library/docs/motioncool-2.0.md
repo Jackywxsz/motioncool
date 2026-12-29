@@ -269,21 +269,23 @@ node library/tools/render-papercut.mjs "http://127.0.0.1:8765/index.html" \
 
 ---
 
-## 6. 11 套风格的动效载体分级速查表（实际可用范围见本包 SKILL.md）
+## 6. 13 套风格的动效载体速查表（实际可用范围见本包 SKILL.md）
 
 | 分级 | 风格 ID | 中文名 | 免费开源 | 动效载体与主题扩展方式 |
 |---|---|---|---|---|
 | **纯代码平面（8 套，¥0 随主题无限绘制）** | `paper-blue-sketch` | 纸蓝手绘笔记 | 是 | Canvas 逐笔描线 + `mechanisms.js` + `puppet-2d.js`（斜排线） |
 | | `os-pop-collage` | 现代 OS 波普拼贴 | 是 | 窗口/通知/键盘组件 + `mechanisms.js` + 中性/自定义角色 |
 | | `pixel-rpg-quest` | 16-bit 像素 RPG | 是 | 像素格精灵/HUD/弹幕 + 拍二格栅物理 + `mechanisms.js` |
-| | `retro-papercut` | 深林纸雕剧场 | Pro | 叠层纸雕拱门 + 12fps 折纸/卡槽/火漆物理 + `mechanisms.js` |
+| | `retro-papercut` | 深林纸雕剧场 | 是 | 叠层纸雕拱门 + 12fps 折纸/卡槽/火漆物理 + `mechanisms.js` |
 | | `surreal-collage` | 画廊丝网蒙太奇 | Pro | 丝网错位套印 + 胶片框/和纸胶带 + `mechanisms.js` |
 | | `little-prince-watercolor` | 小王子水彩绘本 | Pro | 水彩星空/小星球弧线 + 柔性粒子 + `mechanisms.js` |
-| | `manga-halftone` | 黑白网点漫画分镜 | Pro | 单次网屏/斜切分格/速度线 + `puppet-2d.js` v2 橡皮管木偶 |
-| | `neo-ink-editorial` | 新中式留白水墨 | Pro | 宣纸枯笔/飞白笔刷/朱砂印 + `puppet-2d.js`（水墨线） |
+| | `manga-halftone` | 黑白网点漫画分镜 | 是 | 单次网屏/斜切分格/速度线 + `puppet-2d.js` v2 橡皮管木偶 |
+| | `neo-ink-editorial` | 新中式留白水墨 | 是 | 宣纸枯笔/飞白笔刷/朱砂印 + `puppet-2d.js`（水墨线） |
 | **实拍手作质感（2 套，内置通用件 + 按主题增补 + 代码物理）** | `plush-wool-felt` | 温暖毛绒羊毛毡 | Pro | 28 件实拍透明毛绒件 + `drawProceduralFeltText` + `drawPropWithWoolShadow` + `clip-actor.js` 12fps 序列帧 |
 | | `clay-miniature` | 软陶粘土微缩世界 | Pro | 内置软陶道具 + 按需增补 2–4 件实拍粘土件 + `evalClayLand` 弹性物理 |
 | **竖屏模块** | `museum-comic-grid` | 博物馆九宫格漫画 | Pro | 固定 `v916`，`index.html` + `art.mjs` + `timeline.mjs`，配齐底板、道具、词轴 |
+| **横版 3D** | `studio-kinetic` | 瑞士立体杂志 3D | Pro | 固定 `h`，用 `render-studio-3d.mjs` 渲染立体排印与仪表 |
+| | `popup-theater-3d` | 立体纸雕弹出书 3D | Pro | 固定 `h`，用 `render-popup-3d.mjs` 渲染立体纸雕与翻页 |
 
 - 新主题视觉元素怎么来？详见 [按主题动态元素扩展 SOP](topic-elements.md)。
 - 如何替换为自己的品牌/个人 IP？详见 [自定义 IP 接入与三态规范](ip-onboard.md)。

@@ -1,0 +1,104 @@
+{
+  "_": "深林纸雕剧场（Paper Diorama Theater · retro-papercut 原创重构色板与运动配置）",
+  "palette": {
+    "paper": "#F5EFE4",
+    "paperCard": "#E7DCCB",
+    "kraft": "#D8C3A5",
+    "paperHi": "#FBF7F0",
+    "window": "#F5EFE4",
+    "white": "#FBF7F0",
+    "edge": "#FBF7F0",
+    "forestDark": "#1B4332",
+    "forestMid": "#2D6A4F",
+    "accentA": "#C84B31",
+    "accentB": "#1F6F78",
+    "amber": "#E2A03F",
+    "ink": "#1C1917",
+    "muted": "#665B50",
+    "crease": "#B9AB99",
+    "leaf": "#52796F",
+    "shadow": "#2A2118"
+  },
+  "shadowRgba": "rgba(42,33,24,0.28)",
+  "chrome": {
+    "fullCanvas": true,
+    "windowFrame": false,
+    "trafficLights": false,
+    "subtitleSafeBottom": 172
+  },
+  "jitter": 1.1,
+  "font": "\"PingFang SC\", \"Hiragino Sans GB\", \"Songti SC\", \"Xiaolai\", sans-serif",
+  "typography": {
+    "display": {
+      "family": "\"Songti SC\", \"PingFang SC\", \"Xiaolai\", serif",
+      "weight": 900,
+      "size": 110
+    },
+    "heading": {
+      "family": "\"PingFang SC\", \"Hiragino Sans GB\", \"Xiaolai\", sans-serif",
+      "weight": 800,
+      "size": 74
+    },
+    "body": {
+      "family": "\"PingFang SC\", \"Hiragino Sans GB\", \"Xiaolai\", sans-serif",
+      "weight": 600,
+      "size": 44
+    },
+    "label": {
+      "family": "\"DIN Condensed\", \"Excalifont\", \"PingFang SC\", sans-serif",
+      "weight": 700,
+      "size": 32
+    },
+    "subtitle": {
+      "family": "\"PingFang SC\", \"Hiragino Sans GB\", \"Xiaolai\", sans-serif",
+      "weight": 700,
+      "size": 56
+    },
+    "minScaleRatio": 2.5
+  },
+  "highlights": {
+    "A": {
+      "bg": "#C84B31",
+      "fg": "#FBF7F0"
+    },
+    "B": {
+      "bg": "#1F6F78",
+      "fg": "#FBF7F0"
+    },
+    "emphasis": {
+      "bg": "#E2A03F",
+      "fg": "#1C1917"
+    }
+  },
+  "motion": {
+    "stepFps": 12,
+    "camRate": 0.008,
+    "camMax": 1.03,
+    "elev": {
+      "flat": {
+        "y": 4,
+        "blur": 8,
+        "a": 0.22
+      },
+      "float": {
+        "y": 11,
+        "blur": 18,
+        "a": 0.28
+      },
+      "front": {
+        "y": 20,
+        "blur": 28,
+        "a": 0.34
+      }
+    },
+    "ambient": {
+      "archParallax": 0.35,
+      "fanCount": 5,
+      "confettiCount": 12
+    },
+    "transitions": {
+      "rotation": ["arch-curtain", "fan-fold-sweep", "slot-slide-cut"],
+      "maxConsecutive": 2
+    }
+  }
+}

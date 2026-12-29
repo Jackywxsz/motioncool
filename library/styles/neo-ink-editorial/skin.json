@@ -1,0 +1,125 @@
+{
+  "_": "新中式留白水墨全画布风格配置表（已转正 site: true，宣纸 45%–55% 留白 + 水墨远山 + 朱砂印章 + 7 姿势枯笔水墨芽仔）",
+  "palette": {
+    "paper": "#F6F2E9",
+    "paperWarm": "#F2ECE0",
+    "paperCard": "#FAF7F0",
+    "paperEdge": "#E6DEC9",
+    "ink": "#1F1E1C",
+    "inkDeep": "#141311",
+    "inkCharcoal": "#2B2D2E",
+    "inkNight": "#1E2226",
+    "inkMist": "#5B5750",
+    "inkWash": "#9A9891",
+    "inkCeladon": "#7A8B8A",
+    "vermilion": "#B83227",
+    "vermilionBright": "#C4362B",
+    "vermilionDeep": "#93231A",
+    "mossJade": "#6B8568",
+    "mossDark": "#465C47",
+    "mossLight": "#93AA8C",
+    "goldMuted": "#B5945B",
+    "accentA": "#B83227",
+    "accentB": "#6B8568",
+    "sub": "#FAF7F0",
+    "mutedInk": "#5B5750",
+    "sprout": "#6B9B54",
+    "sproutDark": "#3F6632",
+    "visorDark": "#161514",
+    "shadow": "rgba(31, 30, 28, 0.16)"
+  },
+  "chrome": {
+    "fullCanvas": true,
+    "windowFrame": false,
+    "trafficLights": false,
+    "focusX": 960,
+    "focusY": 445,
+    "subtitleTop": 908,
+    "subtitleHeight": 172,
+    "brandBarHeight": 4,
+    "brandBarColor": "#B83227"
+  },
+  "formats": {
+    "h": {
+      "w": 1920,
+      "h": 1080,
+      "subTop": 908,
+      "subH": 172,
+      "safe": {"x": 80, "y": 56, "w": 1760, "h": 832},
+      "subtitleFontSize": 42
+    },
+    "h43": {
+      "w": 1440,
+      "h": 1080,
+      "subTop": 908,
+      "subH": 172,
+      "safe": {"x": 64, "y": 56, "w": 1312, "h": 832},
+      "subtitleFontSize": 40
+    },
+    "v34": {
+      "w": 1080,
+      "h": 1440,
+      "subTop": 1236,
+      "subH": 204,
+      "safe": {"x": 56, "y": 76, "w": 968, "h": 1132},
+      "subtitleFontSize": 41
+    }
+  },
+  "jitter": 0.65,
+  "font": "\"Songti SC\", \"STSong\", \"Noto Serif SC\", \"PingFang SC\", serif",
+  "typography": {
+    "display": {
+      "family": "\"Songti SC\", \"STSong\", \"Noto Serif SC\", \"Source Han Serif SC\", \"PingFang SC\", serif",
+      "weight": 700,
+      "size": 74
+    },
+    "heading": {
+      "family": "\"Songti SC\", \"STSong\", \"Noto Serif SC\", \"PingFang SC\", serif",
+      "weight": 700,
+      "size": 44
+    },
+    "body": {
+      "family": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "weight": 500,
+      "size": 30
+    },
+    "hand": {
+      "family": "\"Kaiti SC\", \"STKaiti\", \"Xiaolai\", \"PingFang SC\", cursive",
+      "weight": 500,
+      "size": 30
+    },
+    "subtitle": {
+      "family": "\"Songti SC\", \"STSong\", \"PingFang SC\", serif",
+      "weight": 700,
+      "size": 42
+    },
+    "minScaleRatio": 2.3
+  },
+  "highlights": {
+    "A": {
+      "bg": "#B83227",
+      "fg": "#FAF7F0",
+      "textColor": "#9E251B"
+    },
+    "B": {
+      "bg": "#5D7A62",
+      "fg": "#FAF7F0",
+      "textColor": "#3E5944"
+    },
+    "emphasis": {
+      "bg": "#EFE7D6",
+      "fg": "#1F1E1C",
+      "stroke": "#B83227"
+    }
+  },
+  "motion": {
+    "fps": 30,
+    "maxTiltDeg": 2.5,
+    "uniformRigidScale": true,
+    "transitions": {
+      "rotation": ["ink-wash", "scroll-unroll", "mist-drift", "seal-stamp"],
+      "maxConsecutive": 2,
+      "minBigShotSeconds": 1.6
+    }
+  }
+}
