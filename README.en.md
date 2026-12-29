@@ -1,8 +1,13 @@
-<p align="center">
-  <img src="./assets/readme/hero.png" width="100%" alt="MotionCool · Motion Skill with Good Taste. Plush Yazai with pixel art and paper cutouts.">
-</p>
+# MotionCool
 
-<p align="center"><a href="./README.md">简体中文</a> · <strong>English</strong></p>
+Turn a voiceover script into a polished animated explainer.<br>
+把口播稿做成高审美讲解动画。
+
+**English** | [简体中文](README.zh-CN.md)
+
+> **中文用户请看这里：[完整中文说明 README.zh-CN.md](README.zh-CN.md)**
+
+<a href="https://motioncool.dev/en"><img src="assets/readme/cover.webp" width="100%" alt="MotionCool · 13 animated style previews"></a>
 
 <p align="center">
   <a href="https://motioncool.dev/en"><strong>MotionCool Official Website</strong></a> ·
@@ -12,7 +17,6 @@
   <a href="#contact-and-links">WeChat: jackywxsz (note: MotionCool)</a>
 </p>
 
-<a href="https://motioncool.dev/en"><img src="./assets/readme/preview-reel.gif" width="100%" alt="Blocky flies through metal rings and paper arches, then jumps between clay gears, pop-art windows and a pixel platformer. Click for demos with sound."></a>
 
 <p align="center">
   <a href="https://motioncool.dev/en"><strong>▶ Watch all 13 art styles with sound</strong></a>
@@ -28,84 +32,101 @@ It works with **Claude Code, Codex, Cursor and Antigravity**. You can start with
 
 **16:9 landscape · Commercial use under the [MIT License](LICENSE) · No watermark**. Choose a neutral guide or graphics only. Yazai, Jacky’s character in the demos, is for display only and is excluded from the MIT License.
 
-<img src="./assets/readme/paper-blue-sketch.gif" width="100%" alt="Paper Blue Sketch · Yazai checks off the first task as the progress bar reaches 100%.">
-
-<p align="center">
-  <img src="./assets/readme/os-pop-collage.webp" width="410" alt="Modern OS Pop Collage · Yazai stands on a 3D keyboard under a file manager window.">
-  <img src="./assets/readme/pixel-rpg-quest.webp" width="410" alt="16-bit Pixel RPG · Yazai levels up and unlocks four habit quests.">
-</p>
-
-<img src="./assets/readme/retro-papercut.gif" width="100%" alt="Forest Paper Diorama Theater · Paper cranes fly through layers of arches as green curtains close.">
-
-<p align="center">
-  <img src="./assets/readme/neo-ink-editorial.webp" width="410" alt="Neo Ink Editorial · Yazai uses red thread and dry brush strokes to highlight one priority.">
-  <img src="./assets/readme/manga-halftone.webp" width="410" alt="Manga Halftone · Speed lines and speech bubbles frame Yazai’s light bulb moment.">
-</p>
-
-Select a style name to watch the demo with sound or its ID to read the design notes.
-
 <table width="100%">
-  <thead>
-    <tr>
-      <th width="340" align="left">Style and demo</th>
-      <th width="330" align="left">Style ID · design notes</th>
-      <th width="550" align="left">When to use it</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr><td align="left"><a href="https://motioncool.dev/en/styles/paper-blue-sketch">Paper Blue Sketch</a></td><td align="left"><a href="library/styles/paper-blue-sketch/design.md"><code>paper-blue-sketch</code></a></td><td align="left">Sketch a concept or a cause-and-effect diagram</td></tr>
-    <tr><td align="left"><a href="https://motioncool.dev/en/styles/os-pop-collage">Modern OS Pop Collage</a></td><td align="left"><a href="library/styles/os-pop-collage/design.md"><code>os-pop-collage</code></a></td><td align="left">Walk through a tool using windows and pop-ups</td></tr>
-    <tr><td align="left"><a href="https://motioncool.dev/en/styles/pixel-rpg-quest">16-bit Pixel RPG</a></td><td align="left"><a href="library/styles/pixel-rpg-quest/design.md"><code>pixel-rpg-quest</code></a></td><td align="left">Turn a tutorial into a series of quests</td></tr>
-    <tr><td align="left"><a href="https://motioncool.dev/en/styles/retro-papercut">Forest Paper Diorama Theater</a></td><td align="left"><a href="library/styles/retro-papercut/design.md"><code>retro-papercut</code></a></td><td align="left">Unfold a problem layer by layer</td></tr>
-    <tr><td align="left"><a href="https://motioncool.dev/en/styles/neo-ink-editorial">Neo Ink Editorial</a></td><td align="left"><a href="library/styles/neo-ink-editorial/design.md"><code>neo-ink-editorial</code></a></td><td align="left">Frame one key idea with ink and a red seal</td></tr>
-    <tr><td align="left"><a href="https://motioncool.dev/en/styles/manga-halftone">Manga Halftone</a></td><td align="left"><a href="library/styles/manga-halftone/design.md"><code>manga-halftone</code></a></td><td align="left">Build up to a twist with panels and speed lines</td></tr>
-  </tbody>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <a href="https://motioncool.dev/en/styles/paper-blue-sketch"><img src="assets/readme/paper-blue-sketch.webp" width="100%" alt="Paper Blue Sketch"></a><br>
+      <strong>Paper Blue Sketch</strong> <code>MIT</code><br>
+      Map cause and effect<br>
+      <a href="library/styles/paper-blue-sketch/design.md">Design notes</a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="https://motioncool.dev/en/styles/os-pop-collage"><img src="assets/readme/os-pop-collage.webp" width="100%" alt="Modern OS Pop Collage"></a><br>
+      <strong>Modern OS Pop Collage</strong> <code>MIT</code><br>
+      Demo an app<br>
+      <a href="library/styles/os-pop-collage/design.md">Design notes</a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="https://motioncool.dev/en/styles/pixel-rpg-quest"><img src="assets/readme/pixel-rpg-quest.webp" width="100%" alt="16-bit Pixel RPG"></a><br>
+      <strong>16-bit Pixel RPG</strong> <code>MIT</code><br>
+      Teach through quests<br>
+      <a href="library/styles/pixel-rpg-quest/design.md">Design notes</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <a href="https://motioncool.dev/en/styles/retro-papercut"><img src="assets/readme/retro-papercut.webp" width="100%" alt="Forest Paper Diorama Theater"></a><br>
+      <strong>Forest Paper Diorama Theater</strong> <code>MIT</code><br>
+      Reveal each layer<br>
+      <a href="library/styles/retro-papercut/design.md">Design notes</a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="https://motioncool.dev/en/styles/neo-ink-editorial"><img src="assets/readme/neo-ink-editorial.webp" width="100%" alt="Neo Ink Editorial"></a><br>
+      <strong>Neo Ink Editorial</strong> <code>MIT</code><br>
+      Highlight one idea<br>
+      <a href="library/styles/neo-ink-editorial/design.md">Design notes</a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="https://motioncool.dev/en/styles/manga-halftone"><img src="assets/readme/manga-halftone.webp" width="100%" alt="Manga Halftone"></a><br>
+      <strong>Manga Halftone</strong> <code>MIT</code><br>
+      Build a plot twist<br>
+      <a href="library/styles/manga-halftone/design.md">Design notes</a>
+    </td>
+  </tr>
 </table>
 
 ## Pro · 7 exclusive styles, 13 in total
 
 **Pro includes all 6 free styles, 7 exclusive styles and future releases at no extra cost.** In Studio Kinetic, the camera follows a blue line from raised lettering to a 3D camera model. Turn a page in Pop-Up Theater and watch arches and a clock tower rise from the paper.
 
-<img src="./assets/readme/studio-kinetic.gif" width="100%" alt="Studio Kinetic 3D · A window pops up beside blue lettering before the view swings to a silver camera.">
-
 <p align="center">
-  <img src="./assets/readme/popup-theater-3d.gif" width="410" alt="Pop-Up Theater 3D · A page turns and paper arches and a clock tower unfold.">
-  <img src="./assets/readme/plush-wool-felt.gif" width="410" alt="Warm Plush Wool Felt · Files pile up as Yazai grips the wheel in a knitted cockpit.">
-</p>
-
-<p align="center">
-  <img src="./assets/readme/clay-miniature.webp" width="270" alt="Clay Miniature · Yazai turns a gear to send a marble down a track.">
-  <img src="./assets/readme/little-prince-watercolor.webp" width="270" alt="Little Prince Watercolor · A pocket watch, stardust and Yazai’s paper plane.">
-  <img src="./assets/readme/surreal-collage.webp" width="270" alt="Gallery Silkscreen Montage · Yazai, a giant eye and a stopwatch track how long a gaze lingers.">
-</p>
-
-<p align="center">
-  <strong>9:16 Museum Comic Grid</strong><br>
-  <img src="./assets/readme/museum-comic-grid.gif" width="280" alt="Museum Comic Grid · Yazai checks off key points in red before the view widens to the full page.">
-</p>
-
-<p align="center">
-  Made for vertical screens. Follow the red check marks, then watch the camera pull back to reveal the full comic page.<br>
-  <a href="https://motioncool.dev/en/styles/museum-comic-grid">▶ Watch with sound</a>
+      <a href="https://motioncool.dev/en/styles/studio-kinetic"><img src="assets/readme/studio-kinetic.webp" width="480" alt="Studio Kinetic 3D"></a><br>
+      <strong>Studio Kinetic 3D</strong> <code>TOP</code><br>
+      Compare data in a 3D magazine spread<br>
+      <a href="https://motioncool.dev/en/pro">Get Pro</a>
 </p>
 
 <table width="100%">
-  <thead>
-    <tr>
-      <th width="340" align="left">Style and demo</th>
-      <th width="330" align="left">Style ID</th>
-      <th width="550" align="left">When to use it</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr><td align="left"><a href="https://motioncool.dev/en/styles/studio-kinetic">Studio Kinetic 3D</a></td><td align="left"><code>studio-kinetic</code></td><td align="left">Compare data in a Swiss-style magazine spread</td></tr>
-    <tr><td align="left"><a href="https://motioncool.dev/en/styles/popup-theater-3d">Pop-Up Theater 3D</a></td><td align="left"><code>popup-theater-3d</code></td><td align="left">Reveal each chapter as a pop-up scene</td></tr>
-    <tr><td align="left"><a href="https://motioncool.dev/en/styles/plush-wool-felt">Warm Plush Wool Felt</a></td><td align="left"><code>plush-wool-felt</code></td><td align="left">Tell an emotional story in a knitted world</td></tr>
-    <tr><td align="left"><a href="https://motioncool.dev/en/styles/clay-miniature">Clay Miniature</a></td><td align="left"><code>clay-miniature</code></td><td align="left">Show how a product works with miniature props</td></tr>
-    <tr><td align="left"><a href="https://motioncool.dev/en/styles/little-prince-watercolor">Little Prince Watercolor</a></td><td align="left"><code>little-prince-watercolor</code></td><td align="left">Illustrate a personal story in watercolor</td></tr>
-    <tr><td align="left"><a href="https://motioncool.dev/en/styles/surreal-collage">Gallery Silkscreen Montage</a></td><td align="left"><code>surreal-collage</code></td><td align="left">Combine images into a visual metaphor</td></tr>
-    <tr><td align="left"><a href="https://motioncool.dev/en/styles/museum-comic-grid">9:16 Museum Comic Grid</a></td><td align="left"><code>museum-comic-grid</code></td><td align="left">Explore exhibits panel by panel in vertical video</td></tr>
-  </tbody>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <a href="https://motioncool.dev/en/styles/popup-theater-3d"><img src="assets/readme/popup-theater-3d.webp" width="100%" alt="Pop-Up Theater 3D"></a><br>
+      <strong>Pop-Up Theater 3D</strong> <code>NEW</code><br>
+      Open a new chapter<br>
+      <a href="https://motioncool.dev/en/pro">Get Pro</a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="https://motioncool.dev/en/styles/plush-wool-felt"><img src="assets/readme/plush-wool-felt.webp" width="100%" alt="Warm Plush Wool Felt"></a><br>
+      <strong>Warm Plush Wool Felt</strong> <code>Pro</code><br>
+      Tell a warm story<br>
+      <a href="https://motioncool.dev/en/pro">Get Pro</a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="https://motioncool.dev/en/styles/clay-miniature"><img src="assets/readme/clay-miniature.webp" width="100%" alt="Clay Miniature"></a><br>
+      <strong>Clay Miniature</strong> <code>Pro</code><br>
+      Show how it works<br>
+      <a href="https://motioncool.dev/en/pro">Get Pro</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <a href="https://motioncool.dev/en/styles/little-prince-watercolor"><img src="assets/readme/little-prince-watercolor.webp" width="100%" alt="Little Prince Watercolor"></a><br>
+      <strong>Little Prince Watercolor</strong> <code>Pro</code><br>
+      Illustrate a memoir<br>
+      <a href="https://motioncool.dev/en/pro">Get Pro</a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="https://motioncool.dev/en/styles/surreal-collage"><img src="assets/readme/surreal-collage.webp" width="100%" alt="Gallery Silkscreen Montage"></a><br>
+      <strong>Gallery Silkscreen Montage</strong> <code>Pro</code><br>
+      Create a metaphor<br>
+      <a href="https://motioncool.dev/en/pro">Get Pro</a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="https://motioncool.dev/en/styles/museum-comic-grid"><img src="assets/readme/museum-comic-grid.webp" width="32%" alt="9:16 Museum Comic Grid"></a><br>
+      <strong>9:16 Museum Comic Grid</strong> <code>Pro</code><br>
+      Tour exhibits in 9:16<br>
+      <a href="https://motioncool.dev/en/pro">Get Pro</a>
+    </td>
+  </tr>
 </table>
 
 ### Free-6 or Pro?
@@ -136,7 +157,7 @@ After installation, send your agent this prompt along with your voiceover script
 
 > Use MotionCool to turn this script into a 16:9 Paper Blue Sketch animation with the neutral guide. Show me key frames and a 480px-wide mobile preview. Wait for me to approve the text size before exporting a watermark-free MP4.
 
-<img src="./assets/readme/workflow.svg" width="100%" alt="Break the script into shots, choose a style and aspect ratio, review key frames at 480px wide, then export a watermark-free MP4 locally.">
+<img src="./assets/readme/flow-en.webp" width="100%" alt="Break the script into shots, choose a style and aspect ratio, review key frames at 480px wide, then export a watermark-free MP4 locally.">
 
 ### Test the templates locally
 
@@ -169,7 +190,7 @@ node "$run" "$page" \
   --check-determinism
 ```
 
-In `review/`, compare both sets of full-size stills and the 480px preview sheets. The terminal should report three passing frame comparisons. To test another style, set `style` to any ID in the Free-6 table, such as `neo-ink-editorial`, and rerun the block.
+In `review/`, compare both sets of full-size stills and the 480px preview sheets. The terminal should report three passing frame comparisons. To test another style, set `style` to the folder name from any Free-6 design link, such as `neo-ink-editorial`, and rerun the block.
 
 ## Character options
 
@@ -192,6 +213,10 @@ Both editions include a neutral guide for commercial use (`neutral`) and a graph
     <tr><td align="left"><a href="https://x.com/Jackywxsz">X / Twitter</a></td><td align="left">Follow @Jackywxsz for new releases.</td></tr>
   </tbody>
 </table>
+
+<!-- wechat-qr-slot: assets/readme/wechat-qr.png -->
+
+微信 jackywxsz（备注 MotionCool）
 
 For installation, delivery or usage support, email [support@motioncool.dev](mailto:support@motioncool.dev).
 
