@@ -1,0 +1,48 @@
+{
+  "id": "manga-halftone",
+  "name": "黑白网点漫画分镜",
+  "desc": "高对比动态漫画分镜全画布舞台：暖白漫画纸底与粗黑斜切多格分镜、真实 45° Ben-Day 网点纸阴影、放射状与斜向集中速度线、硬边斜切漫画方签与经典白底非对称长短刺呐喊泡收放组合、无底大字印刷拟声词、手绘粗墨线漫画道具、底部经典黑框漫画旁白字幕条，以及支持破框演出与严格等比刚体动画的黑白网点漫画芽仔。",
+  "site": true,
+  "stageMode": "full-canvas",
+  "chrome": "none",
+  "formats": ["h", "h43", "v34"],
+  "swatches": ["paper", "ink", "charcoal", "comicRed", "comicYellow"],
+  "signature": [
+    {"id": "parallax", "label": "动态斜切多格漫画分镜", "why": "支持 three-slash 三连斜切反转、before-after-split 斜切二分对比、comic-grid-4 四格阶梯连环、hero-splash 跨页爆点四种漫画分镜版式，配 4–5px 纯黑边框与白纸留白槽。"},
+    {"id": "focus", "label": "真实 45° Ben-Day 网点纸与放射速度线", "why": "全画布采用固定种子程序化 45° 网点渐密阴影与放射/斜向集中速度线，85% 黑白网点衬托 15% 红黄撞色焦点，跨序逐像素确定一致。"},
+    {"id": "mark", "label": "斜切方签 × 经典白底呐喊泡与粗墨线道具", "why": "常规次级标签采用硬边斜切漫画方签稳层级，每镜核心高潮爆点以经典 Jump 白底非对称长短刺呐喊泡（宽距大黑字 + 超大朱红感叹号，零 strokeText）破框拉张力，配合黑墨菱形 VS 章、无底印刷拟声词与断裂铁链/粗闪电/清单/数据条。"},
+    {"id": "elev", "label": "粗黑框漫画旁白字幕条", "why": "底部经典粗黑框白底漫画旁白条配偏移网点硬影，关键词以朱红白字块或漫画黄底块高亮，480px 手机小屏依然极锐利清晰。"},
+    {"id": "transition", "label": "四转场漫画镜头轮换", "why": "manga-slash 斜切刀光、halftone-wipe 网点纸扫过、speedline-burst 速度线爆闪、page-flip 漫画翻页自动轮换，同种不连 3 次。"},
+    {"id": "actor", "label": "破框演出漫画刚体芽仔", "why": "严格等比刚体缩放（scaleX === scaleY）+ 漫画级干脆弹跳，支持 panel-break 破出分镜黑框立体演出与 panel-peek 探头，配高对比漫画白线锐利面罩表情。"}
+  ],
+  "mosaic": ["focus", "elev", "parallax"],
+  "fonts": {
+    "display": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+    "hand": "\"Xiaolai\", \"Hannotate SC\", \"PingFang SC\", cursive",
+    "ui": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+    "latin": "Impact, \"Arial Black\", \"Avenir Next Condensed\", sans-serif"
+  },
+  "highlights": {
+    "A": {"name": "漫画朱红高亮", "bg": "#E63946", "fg": "#FFFFFF", "textColor": "#B82532"},
+    "B": {"name": "闪电漫画黄高亮", "bg": "#FFD166", "fg": "#111318", "textColor": "#9C6B00"},
+    "emphasis": {"name": "炭黑网点下划线", "bg": "#E8E3D8", "fg": "#111318", "stroke": "#E63946"}
+  },
+  "transitions": {
+    "rotation": ["manga-slash", "halftone-wipe", "speedline-burst", "page-flip"],
+    "maxConsecutive": 2
+  },
+  "ip": {
+    "yazai": "styles/manga-halftone/ip/yazai/style-ip.json"
+  },
+  "assets": {
+    "css": "styles/manga-halftone/stage.css",
+    "engine": "styles/manga-halftone/engine.js",
+    "template": "styles/manga-halftone/template.html"
+  },
+  "music": "music/paper-blue/default.mp3",
+  "audio": {
+    "music": "music/paper-blue/default.mp3",
+    "musicGainDb": -34
+  },
+  "contrast": "gallery/site/skin-contrast.json"
+}

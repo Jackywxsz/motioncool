@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "style": "retro-papercut",
+  "mattingModel": "ZhengPeng7/BiRefNet-matting",
+  "mattingLicense": "MIT",
+  "decontamination": "neutral-gray-physical-unmix+nearest-fg-diffusion+premul-lanczos",
+  "propCount": 14,
+  "totalBytes": 625151,
+  "backdrop": "../textures/lightbox-backdrop.jpg",
+  "props": {
+    "rosette_clock": {
+      "src": "rosette_clock.png",
+      "category": "prop",
+      "width": 215,
+      "height": 218,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "bytes": 86848
+    },
+    "emerald_niche": {
+      "src": "emerald_niche.png",
+      "category": "prop",
+      "width": 161,
+      "height": 245,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92
+      },
+      "bytes": 48144
+    },
+    "gear_brain": {
+      "src": "gear_brain.png",
+      "category": "prop",
+      "width": 215,
+      "height": 193,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.52
+      },
+      "bytes": 70015
+    },
+    "switch_bezel": {
+      "src": "switch_bezel.png",
+      "category": "prop",
+      "width": 162,
+      "height": 233,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "bytes": 60553
+    },
+    "clock_hand_short": {
+      "src": "clock_hand_short.png",
+      "category": "part",
+      "width": 53,
+      "height": 137,
+      "anchor": {
+        "x": 0.494,
+        "y": 0.869
+      },
+      "bytes": 6694
+    },
+    "clock_hand_long": {
+      "src": "clock_hand_long.png",
+      "category": "part",
+      "width": 35,
+      "height": 179,
+      "anchor": {
+        "x": 0.498,
+        "y": 0.899
+      },
+      "bytes": 5656
+    },
+    "lever_pin": {
+      "src": "lever_pin.png",
+      "category": "part",
+      "width": 41,
+      "height": 83,
+      "anchor": {
+        "x": 0.225,
+        "y": 0.916
+      },
+      "bytes": 3530
+    },
+    "lantern_box_base": {
+      "src": "lantern_box_base.png",
+      "category": "prop",
+      "width": 200,
+      "height": 243,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "bytes": 77050
+    },
+    "gift_box_lid": {
+      "src": "gift_box_lid.png",
+      "category": "part",
+      "width": 210,
+      "height": 165,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.68
+      },
+      "bytes": 50462
+    },
+    "wax_seal": {
+      "src": "wax_seal.png",
+      "category": "prop",
+      "width": 196,
+      "height": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "bytes": 54830
+    },
+    "origami_crane": {
+      "src": "origami_crane.png",
+      "category": "prop",
+      "width": 217,
+      "height": 188,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "bytes": 28014
+    },
+    "origami_starburst": {
+      "src": "origami_starburst.png",
+      "category": "particle",
+      "width": 206,
+      "height": 207,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "bytes": 51625
+    },
+    "origami_cube": {
+      "src": "origami_cube.png",
+      "category": "prop",
+      "width": 182,
+      "height": 202,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.52
+      },
+      "bytes": 42534
+    },
+    "barometer_column": {
+      "src": "barometer_column.png",
+      "category": "prop",
+      "width": 120,
+      "height": 266,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92
+      },
+      "bytes": 39196
+    }
+  }
+}

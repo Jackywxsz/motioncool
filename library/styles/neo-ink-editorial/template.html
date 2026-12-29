@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>新中式留白水墨 · 全画布三画幅模板</title>
+  <link rel="stylesheet" href="../../public/fonts/fonts.css">
+  <link rel="stylesheet" href="stage.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #F6F2E9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage {
+      display: block;
+      width: var(--canvas-w, 1920px);
+      height: var(--canvas-h, 1080px);
+    }
+  </style>
+</head>
+<body class="style-neo-ink-editorial">
+  <canvas id="stage" width="1920" height="1080"></canvas>
+  <!--
+    复制到新项目后：
+    1) 保留 ../_shared/format.js、../_shared/hybrid-media.js 与 engine.js
+    2) 支持 ?ratio=h (1920×1080) | h43 (1440×1080) | v34 (1080×1440) 与 ?nosub=1
+    3) 静帧、跨序确定性与成片渲染：
+       node "$SK/library/tools/render-papercut.mjs" index.html --ratio h --stills 1.8,4.8,7.8 --outdir review/stills
+       node "$SK/library/tools/render-papercut.mjs" index.html --ratio v34 --stills 1.8,4.8,7.8 --outdir review/stills
+       node "$SK/library/tools/render-papercut.mjs" index.html --ratio h --check-determinism
+  -->
+  <script src="../_shared/format.js"></script>
+  <script src="../_shared/character-slot.js"></script>
+  <script src="../_shared/hybrid-media.js"></script>
+  <script src="../_shared/subject-frame.js"></script>
+  <script src="../_shared/t1-scenes.js"></script>
+  <script src="../_shared/camera-whip.js"></script>
+  <script src="engine.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    const NIE = window.NEO_INK_EDITORIAL;
+    if (!NIE) throw new Error('未加载 NEO_INK_EDITORIAL（请确认 engine.js 路径正确）');
+    const FMT = window.JACKY_FORMAT || NIE;
+    const HM = window.JACKY_HYBRID_MEDIA || null;
+
+    const STAGE_EL = document.getElementById('stage');
+    const PRESET = FMT.applyPageFormat(FMT.resolvePageFormat(), STAGE_EL);
+    const RATIO = PRESET.id;
+    const W = PRESET.w;
+    const H = PRESET.h;
+    const SUB_TOP = PRESET.subTop;
+    const SAFE_BOX = PRESET.safe;
+    const FOCAL = PRESET.focal;
+    const NOSUB = /[?&]nosub=1/.test(location.search);
+    const C = NIE.PALETTE;
+    const P = NIE.P;
+    const clamp = NIE.clamp;
+
+    const CONFIG = window.NEO_INK_EDITORIAL_CONFIG || {
+      characterMode: 'neutral',
+      customBase: 'ip/custom',
+      usedPoses: ['stand', 'P1_point_scroll', 'P2_step_rock', 'P3_ponder_ink', 'P4_idea_seal', 'P5_approve_zen', 'P6_peek_scroll'],
+      title: '大道至简 · 思维心法',
+    };
+    const CHAR_SLOT = window.JACKY_CHARACTER_SLOT || null;
+    const REQUESTED_CHAR_MODE = CHAR_SLOT
+      ? CHAR_SLOT.resolveCharacterMode({config: CONFIG, strict: false})
+      : (CONFIG.characterMode || 'neutral');
+
+    const TL = window.TL || {
+      style: 'neo-ink-editorial',
+      title: CONFIG.title || '大道至简 · 思维心法',
+      ratio: RATIO,
+      duration: 9.0,
+      fps: 30,
+      size: [W, H],
+      highlights: [
+        {text: '留白里', role: 'A'},
+        {text: '核心判断', role: 'A'},
+        {text: '长期复利', role: 'B'},
+      ],
+      emphasis: ['见真章', '观势、破局、复利'],
+      sfx: [
+        {at: 0.25, kind: 'whoosh'},
+        {at: 3.00, kind: 'swish'},
+        {at: 6.00, kind: 'ding'},
+      ],
+      shots: [
+        {id: 'S1', start: 0.0, end: 3.0, chapter: '卷壹', title: '大道至简 · 思维心法', transition: 'ink-wash'},
+        {id: 'S2', start: 3.0, end: 6.0, chapter: '卷贰', title: '左右对照 · 破立卷轴', transition: 'scroll-unroll'},
+        {id: 'S3', start: 6.0, end: 9.0, chapter: '卷叁', title: '东方书页 · 三步心法', transition: 'mist-drift'},
+      ],
+      cues: [
+        {id: 1, show: 0.00, hide: 3.00, text: '去繁就简，留白里 才 见真章'},
+        {id: 2, show: 3.00, hide: 6.00, text: '少即是多，一页宣纸只立一个 核心判断'},
+        {id: 3, show: 6.00, hide: 9.00, text: '沿着 观势、破局、复利，让好方法沉淀成 长期复利'},
+      ],
+    };
+
+    if (typeof TL.cueAt !== 'function') {
+      TL.cueAt = (t) => (TL.cues || []).find((c) => t >= c.show && t < c.hide) || null;
+    }
+
+    const V3 = TL.motionV3 && window.T1Scenes.prepare(TL);
+    if (V3) window.__renderCuts = TL.shots.slice(1).map(s => s.from);
+    window.TL = TL;
+    window.NOSUB = NOSUB;
+    window.DURATION = TL.duration;
+    window.RATIO = RATIO;
+    window.CANVAS_W = W;
+    window.CANVAS_H = H;
+    window.SUB_TOP = SUB_TOP;
+    window.SAFE_BOX = SAFE_BOX;
+    window.ready = false;
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('图片加载失败：' + src));
+        img.src = src;
+      });
+    }
+
+    async function init() {
+      const drawSlot = V3 && await window.T1Scenes.preload(TL, loadImage);
+      const cueTexts = (TL.cues || []).map((c) => c.text).join('');
+      const shotTexts = (TL.shots || []).map((s) => `${s.chapter || ''}${s.title || ''}`).join('');
+      await NIE.preloadFonts(
+        cueTexts + shotTexts + (TL.title || '')
+        + '大道至简思维心法观势破局复利去繁就简留白里才见真章卷壹贰叁破立对照繁杂堆砌留白破局一页一断实拍装裱知行合一',
+      );
+
+      const stage = NIE.createStage(STAGE_EL, {preset: PRESET});
+      const ctx = stage.ctx;
+      const cuts = NIE.planTransitions(TL.shots || []);
+
+      // 加载角色插槽资产（none / neutral 零图片请求；yazai 缺失时安全降级至 neutral）
+      const yazaiManifest = window.YAZAI_STYLE_IP || NIE.NEO_INK_YAZAI_MANIFEST || null;
+      const rawPoseNames = Array.isArray(CONFIG.usedPoses) ? CONFIG.usedPoses : Object.keys((yazaiManifest && yazaiManifest.poses) || {stand: {}});
+      const poseNames = rawPoseNames.map((p) => NIE.resolveYazaiPoseName(p));
+      const charBundle = CHAR_SLOT
+        ? await CHAR_SLOT.loadCharacterAssets({
+            mode: REQUESTED_CHAR_MODE,
+            baseDir: CONFIG.customBase || 'ip/custom',
+            customBaseDir: CONFIG.customBase || 'ip/custom',
+            usedPoses: poseNames,
+            manifest: yazaiManifest,
+            loadImage,
+          })
+        : {mode: REQUESTED_CHAR_MODE, effectiveMode: REQUESTED_CHAR_MODE, imgs: {}};
+      const ACTIVE_CHAR_MODE = charBundle.effectiveMode;
+      const yazaiImgs = charBundle.imgs;
+      window.CHARACTER_MODE = ACTIVE_CHAR_MODE;
+
+      const rawStageYazai = stage.yazai;
+      stage.yazai = (img, poseCfg, x, y, yOpts = {}, targetCtx) =>
+        rawStageYazai(img, poseCfg, x, y, {
+          pose: (poseCfg && poseCfg.poseId) || yOpts.pose,
+          ...yOpts,
+          characterMode: ACTIVE_CHAR_MODE,
+        }, targetCtx);
+
+      const IS_V34 = RATIO === 'v34';
+      const IS_H43 = RATIO === 'h43';
+
+      function getYazaiPose(poseId = 'stand') {
+        const resolved = NIE.resolveYazaiPoseName(poseId);
+        const img = yazaiImgs[resolved] || yazaiImgs.stand || null;
+        const baseCfg = (yazaiManifest && yazaiManifest.poses && (yazaiManifest.poses[resolved] || yazaiManifest.poses.stand)) || null;
+        const cfg = baseCfg ? {...baseCfg, poseId: resolved} : {poseId: resolved};
+        return {img, cfg, poseId: resolved};
+      }
+
+      // Shot 1: 「大道至简 · 思维心法」宣纸留白 + 左上松枝 + 淡墨远山 + 三枯笔禅圆（观势 → 破局 → 复利）+ 朱砂方印 + 芽仔立于青苔墨石
+      function drawShot1(t, localT) {
+        const {img, cfg} = getYazaiPose('P2_step_rock');
+
+        // 1) 远山层叠与云烟漂移（刻意保留 45%–55% 通透宣纸留白）
+        stage.drawInkMountains({
+          t,
+          baseY: IS_V34 ? Math.round(H * 0.44) : Math.round(H * 0.56),
+          amplitude: IS_V34 ? 190 : 210,
+          mode: 'split-flank',
+          seed: 311,
+        });
+
+        // 2) 左上角探角焦墨松枝
+        stage.drawPineBranch({
+          corner: 'tl',
+          x: -8,
+          y: IS_V34 ? 54 : 50,
+          scale: IS_V34 ? 0.84 : (IS_H43 ? 0.92 : 1.08),
+          t,
+          seed: 411,
+        });
+
+        // 3) 主标题「大道至简 · 思维心法」+ 朱砂方印「大道至简」+ 枯笔分隔横线
+        const titleText = '大道至简 · 思维心法';
+        const titleSize = IS_V34 ? 62 : (IS_H43 ? 64 : 74);
+        const contentCx = IS_V34 ? W * 0.50 : (IS_H43 ? W * 0.39 : W * 0.38);
+        const titleY = IS_V34 ? 238 : 226;
+        const titleP = P(localT, 0.05, 0.45);
+
+        ctx.save();
+        ctx.globalAlpha = NIE.outC(titleP);
+        ctx.font = NIE.disp(titleSize, 700);
+        ctx.fillStyle = C.ink;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const titleW = NIE.tw(ctx, titleText, ctx.font);
+        const titleCenterX = IS_V34 ? (contentCx - 30) : contentCx;
+        ctx.fillText(titleText, titleCenterX, titleY + (1 - NIE.outC(titleP)) * 10);
+        ctx.restore();
+
+        // 标题右侧朱砂篆刻方印
+        stage.drawVermilionSeal(
+          titleCenterX + titleW * 0.5 + (IS_V34 ? 42 : 52),
+          titleY,
+          '大道至简',
+          {size: IS_V34 ? 56 : 64, variant: 'yin', progress: P(localT, 0.24, 0.32), seed: 811},
+        );
+
+        // 标题下方枯笔渐细水墨横线
+        const divW = IS_V34 ? 640 : (IS_H43 ? 680 : 790);
+        stage.drawInkBrushDivider(
+          contentCx - divW * 0.5,
+          titleY + (IS_V34 ? 62 : 66),
+          divW,
+          {thickness: 5.5, progress: P(localT, 0.16, 0.42), seed: 611},
+        );
+
+        // 4) 三个枯笔飞白水墨禅圆（观势 → 破局 → 复利）+ 细墨连接箭头
+        const ensoY = IS_V34 ? 548 : 526;
+        const ensoR = IS_V34 ? 76 : (IS_H43 ? 74 : 88);
+        const ensoGap = IS_V34 ? 276 : (IS_H43 ? 256 : 308);
+        const nodes = [
+          {label: '观势', sub: '看清大局', delay: 0.28, seed: 701},
+          {label: '破局', sub: '切中要害', delay: 0.48, seed: 719},
+          {label: '复利', sub: '持续沉淀', delay: 0.68, seed: 733},
+        ];
+
+        nodes.forEach((nd, i) => {
+          const cx = contentCx + (i - 1) * ensoGap;
+          stage.drawInkEnso(cx, ensoY, ensoR, {
+            label: nd.label,
+            subLabel: nd.sub,
+            labelSize: IS_V34 ? 36 : (IS_H43 ? 34 : 40),
+            subLabelSize: IS_V34 ? 20 : 21,
+            labelGap: IS_V34 ? 26 : 30,
+            vermilionDot: true,
+            progress: P(localT, nd.delay, 0.55),
+            seed: nd.seed,
+          });
+          if (i < nodes.length - 1) {
+            const x1 = cx + ensoR + 20;
+            const x2 = cx + ensoGap - ensoR - 20;
+            stage.drawInkArrow(x1, ensoY, x2, ensoY, {
+              vermilionStart: true,
+              lineWidth: 2.2,
+              headSize: 11,
+              progress: P(localT, nd.delay + 0.22, 0.28),
+            });
+          }
+        });
+
+        // 5) 青苔墨石台座 + 水墨芽仔稳立其上
+        const rockCx = IS_V34 ? W * 0.52 : (IS_H43 ? W * 0.80 : W * 0.79);
+        const rockBaseY = IS_V34 ? 1148 : 836;
+        const rock = stage.drawInkRockPedestal(rockCx, rockBaseY, {
+          w: IS_V34 ? 370 : (IS_H43 ? 336 : 410),
+          h: IS_V34 ? 104 : 112,
+          seed: 523,
+        });
+
+        stage.yazai(img, cfg, rock.cx, rock.topY + 12, {
+          mode: 'rock-stand',
+          h: IS_V34 ? 350 : (IS_H43 ? 404 : 460),
+          face: 'happy',
+          shadow: true,
+          t,
+          reveal: P(localT, 0.20, 0.42),
+        });
+      }
+
+      // Shot 2: 左右宣纸对照卷轴页（4:3 黄金对比页：竖排题签 + 细墨双框对比卡片 + 朱砂批注 + 实拍宣纸画框）
+      function drawShot2(t, localT) {
+        const {img, cfg} = getYazaiPose('stand');
+
+        // 1) 轻淡远山与右上角写意墨竹
+        stage.drawInkMountains({
+          t,
+          baseY: IS_V34 ? Math.round(H * 0.84) : Math.round(H * 0.76),
+          amplitude: 165,
+          alpha: 0.82,
+          seed: 353,
+        });
+        stage.drawInkBamboo({
+          corner: 'tr',
+          x: W - 36,
+          y: -8,
+          scale: IS_V34 ? 0.82 : 0.96,
+          t,
+        });
+
+        // 2) 左侧宋明竖排题签「卷贰 · 破立对照」
+        const tagX = IS_V34 ? 54 : (IS_H43 ? 58 : 78);
+        const tagY = IS_V34 ? 76 : 66;
+        const vTag = stage.drawVerticalTag(tagX, tagY, '卷贰·破立对照', {
+          fontSize: IS_V34 ? 22 : 24,
+          progress: P(localT, 0.04, 0.36),
+        });
+
+        // 页眉副标题
+        const headX = tagX + (vTag ? vTag.w + 32 : 84);
+        ctx.save();
+        ctx.globalAlpha = NIE.outC(P(localT, 0.08, 0.35));
+        ctx.font = NIE.disp(IS_V34 ? 46 : (IS_H43 ? 48 : 54), 700);
+        ctx.fillStyle = C.ink;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('先做减法，再见锋芒', headX, tagY + 4);
+        ctx.font = NIE.ui(IS_V34 ? 22 : 23, 500);
+        ctx.fillStyle = C.inkMist;
+        ctx.fillText('以宣纸留白切开噪点，用一处朱砂锁定全屏焦点', headX, tagY + (IS_V34 ? 64 : 70));
+        ctx.restore();
+
+        stage.drawInkBrushDivider(headX, tagY + (IS_V34 ? 104 : 112), IS_V34 ? 520 : 620, {
+          thickness: 4.0,
+          progress: P(localT, 0.14, 0.36),
+          seed: 629,
+        });
+
+        if (IS_V34) {
+          // 竖版上下对照卡片 + 底部宣纸画框
+          stage.drawEditorialCard({x: 64, y: 394, w: W - 128, h: 256}, {
+            eyebrow: '旧法 · 繁杂堆砌',
+            accent: C.inkMist,
+            title: '满屏平铺，重点淹没',
+            titleSize: 32,
+            items: [
+              '元素塞满边角，观众 3 秒找不到落眼处',
+              '同权字号堆砌，信息越重记忆越浅',
+            ],
+            itemSize: 23,
+            progress: P(localT, 0.18, 0.38),
+            seed: 21,
+          });
+          stage.drawEditorialCard({x: 64, y: 678, w: W - 128, h: 278}, {
+            eyebrow: '新法 · 留白破局',
+            accent: C.vermilion,
+            title: '留白半壁，朱砂一印定调',
+            titleSize: 32,
+            items: [
+              {text: '45%–55% 宣纸呼吸区，主动托举主结论', accent: true, bold: true},
+              {text: '宋体大字配一方朱砂印，一眼建立辨识度'},
+            ],
+            itemSize: 23,
+            sealText: '破局',
+            sealSize: 46,
+            progress: P(localT, 0.34, 0.40),
+            seed: 29,
+          });
+          stage.yazai(img, cfg, W - 166, 1188, {
+            mode: 'rock-stand',
+            h: 248,
+            face: 'smile',
+            t,
+            reveal: P(localT, 0.42, 0.36),
+          });
+        } else {
+          // 4:3 与 16:9 左右宣纸对照卷轴卡 + 右下实拍/信息宣纸画框（直接展示 hybrid-media neo-ink-editorial 画框！）
+          const topCardY = 198;
+          const cardH = IS_H43 ? 334 : 352;
+          const leftCardX = headX;
+          const totalCardsW = W - headX - (IS_H43 ? 64 : 96);
+          const colGap = IS_H43 ? 32 : 42;
+          const leftCardW = Math.round(totalCardsW * 0.46);
+          const rightCardW = totalCardsW - leftCardW - colGap;
+          const rightCardX = leftCardX + leftCardW + colGap;
+
+          stage.drawEditorialCard({x: leftCardX, y: topCardY, w: leftCardW, h: cardH}, {
+            eyebrow: '对照 · 繁杂堆砌',
+            accent: C.inkMist,
+            title: '信息过载，无处呼吸',
+            titleSize: IS_H43 ? 30 : 34,
+            items: [
+              '卡片贴满四边，缺少主次纵深',
+              '高饱和杂色抢戏，文字失去克制感',
+              '观众视线游离，看完记不住一句话',
+            ],
+            itemSize: IS_H43 ? 22 : 24,
+            progress: P(localT, 0.16, 0.38),
+            seed: 31,
+          });
+
+          stage.drawEditorialCard({x: rightCardX, y: topCardY, w: rightCardW, h: cardH}, {
+            eyebrow: '对照 · 留白破局',
+            accent: C.vermilion,
+            title: '半壁留白，一印立意',
+            titleSize: IS_H43 ? 30 : 34,
+            items: [
+              {text: '45%–55% 宣纸呼吸区，主判断一眼入心', accent: true, bold: true},
+              {text: '细墨双线框配朱砂竖杠，宋明书页级秩序'},
+              {text: '枯笔禅圆 + 方印落章，自带长期信任感'},
+            ],
+            itemSize: IS_H43 ? 22 : 24,
+            sealText: '留白',
+            sealSize: 48,
+            progress: P(localT, 0.30, 0.40),
+            seed: 43,
+          });
+
+          // 底部左：宣纸装裱信息/实拍框位（调用 hybrid-media neo-ink-editorial 皮肤 + 内置水墨曲线图画布演示）
+          const frameRect = {
+            x: leftCardX + 12,
+            y: topCardY + cardH + 34,
+            w: Math.round(totalCardsW * 0.66),
+            h: SUB_TOP - (topCardY + cardH + 62),
+          };
+          if (HM && typeof HM.drawMediaFrame === 'function') {
+            const demoCv = document.createElement('canvas');
+            demoCv.width = 760;
+            demoCv.height = 240;
+            const dctx = demoCv.getContext('2d');
+            NIE.drawRicePaper(dctx, {width: 760, height: 240, theme: 'light', seed: 917});
+            NIE.drawInkMountains(dctx, {width: 760, height: 240, baseY: 205, amplitude: 56, alpha: 0.55, seed: 919});
+            // 简洁东方增长曲线与节点示意
+            dctx.strokeStyle = 'rgba(31,30,28,0.16)';
+            dctx.lineWidth = 1.2;
+            dctx.beginPath();
+            dctx.moveTo(46, 192);
+            dctx.lineTo(706, 192);
+            dctx.stroke();
+            dctx.strokeStyle = C.vermilion;
+            dctx.lineWidth = 3.2;
+            dctx.beginPath();
+            dctx.moveTo(64, 174);
+            dctx.quadraticCurveTo(280, 160, 440, 118);
+            dctx.quadraticCurveTo(560, 86, 672, 46);
+            dctx.stroke();
+            dctx.fillStyle = C.ink;
+            dctx.font = NIE.disp(22, 700);
+            dctx.fillText('留白与完播正相关曲线', 54, 42);
+            dctx.fillStyle = C.inkMist;
+            dctx.font = NIE.ui(16, 500);
+            dctx.fillText('信息减法 40% → 观众停留时长提升 2.4×', 54, 72);
+
+            HM.drawMediaFrame(ctx, frameRect, demoCv, 'neo-ink-editorial', {
+              title: '宣纸装裱实拍 / 案例视图',
+              sealText: '观',
+              sealPos: 'br',
+              fit: 'cover',
+              opacity: NIE.outC(P(localT, 0.42, 0.38)),
+              callouts: [
+                {x: 0.58, y: 0.14, w: 0.34, h: 0.46, kind: 'box', label: '复利拐点', labelPos: 'bottom', progress: P(localT, 0.58, 0.32)},
+              ],
+            });
+          } else {
+            stage.drawEditorialCard(frameRect, {
+              eyebrow: '案例位',
+              title: '宣纸装裱视图',
+              progress: P(localT, 0.42, 0.38),
+            });
+          }
+
+          // 底部右：青苔小石与芽仔
+          const rockCx = rightCardX + rightCardW * 0.62;
+          const rock = stage.drawInkRockPedestal(rockCx, SUB_TOP - 28, {
+            w: IS_H43 ? 250 : 284,
+            h: 74,
+            seed: 577,
+          });
+          stage.yazai(img, cfg, rock.cx, rock.topY + 10, {
+            mode: 'rock-stand',
+            h: IS_H43 ? 252 : 276,
+            face: 'smile',
+            t,
+            reveal: P(localT, 0.44, 0.36),
+          });
+        }
+      }
+
+      // Shot 3: 竖版东方书页认知拆解卡（3:4 黄金竖页：顶部竖排章回签 + 卷轴三步递进 + 底部留白远山与水墨芽仔）
+      function drawShot3(t, localT) {
+        const {img, cfg} = getYazaiPose('stand');
+
+        // 1) 底部大片留白远山云烟 + 左上探角松枝
+        stage.drawInkMountains({
+          t,
+          baseY: IS_V34 ? Math.round(H * 0.78) : Math.round(H * 0.72),
+          amplitude: IS_V34 ? 190 : 175,
+          seed: 389,
+        });
+        stage.drawPineBranch({
+          corner: 'tl',
+          x: -16,
+          y: 22,
+          scale: IS_V34 ? 0.60 : 0.78,
+          alpha: 0.80,
+          t,
+          seed: 443,
+        });
+
+        // 2) 顶部章回竖签与页首标题 + 朱砂闲章（精测字宽，零碰撞留足呼吸边距）
+        const vTagX = IS_V34 ? W - 122 : W - 140;
+        const vTagY = IS_V34 ? 72 : 58;
+        stage.drawVerticalTag(vTagX, vTagY, '卷叁·复利心法', {
+          fontSize: 22,
+          progress: P(localT, 0.04, 0.34),
+        });
+
+        const titleX = IS_V34 ? 86 : 112;
+        const titleY = IS_V34 ? 128 : 82;
+        const titleText = '东方书页 · 三步认知模型';
+        const titleFont = NIE.disp(IS_V34 ? 50 : 56, 700);
+        const titleW = NIE.tw(ctx, titleText, titleFont);
+        ctx.save();
+        ctx.globalAlpha = NIE.outC(P(localT, 0.06, 0.36));
+        ctx.font = titleFont;
+        ctx.fillStyle = C.ink;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(titleText, titleX, titleY);
+        ctx.font = NIE.ui(23, 500);
+        ctx.fillStyle = C.inkMist;
+        ctx.fillText('将复杂经验沉淀为可复用的三步心法', titleX, titleY + 66);
+        ctx.restore();
+
+        stage.drawVermilionSeal(
+          titleX + titleW + 40,
+          titleY + 26,
+          '知行',
+          {size: 48, variant: 'yang', progress: P(localT, 0.22, 0.30), seed: 863},
+        );
+
+        // 3) 卷轴框承载三步递进
+        const scrollRect = IS_V34
+          ? {x: 82, y: 256, w: W - 228, h: 590}
+          : {x: 112, y: 204, w: Math.round(W * 0.56), h: 624};
+        const sc = stage.drawInkScrollFrame(scrollRect, {
+          orientation: 'vertical',
+          columns: 1,
+          progress: P(localT, 0.12, 0.42),
+        });
+
+        const steps = [
+          {no: '壹', title: '观势 · 看清底层格局', desc: '先退一步辨清结构与趋势，不在噪音里急于出手。', delay: 0.26},
+          {no: '贰', title: '破局 · 抓准唯一支点', desc: '砍掉九成枝节，把全部心力押在最关键的一处落子。', delay: 0.42},
+          {no: '叁', title: '复利 · 沉淀长期系统', desc: '把一次偶然成功写成可重复的方法，让时间站在你这边。', delay: 0.58},
+        ];
+
+        if (sc && sc.inner) {
+          const rowH = Math.floor((sc.inner.h - 24) / 3);
+          steps.forEach((st, idx) => {
+            const rp = P(localT, st.delay, 0.38);
+            if (rp <= 0.01) return;
+            const ry = sc.inner.y + 18 + idx * rowH;
+            const ensoCx = sc.inner.x + 66;
+            const ensoCy = ry + rowH * 0.44;
+            stage.drawInkEnso(ensoCx, ensoCy, 42, {
+              centerText: st.no,
+              centerSize: 30,
+              vermilionDot: idx === 1,
+              progress: rp,
+              seed: 751 + idx * 17,
+            });
+
+            ctx.save();
+            ctx.globalAlpha = NIE.outC(rp);
+            const tx = ensoCx + 66;
+            const maxTextW = sc.inner.x + sc.inner.w - tx - 22;
+            ctx.font = NIE.disp(IS_V34 ? 32 : 31, 700);
+            ctx.fillStyle = idx === 1 ? C.vermilionDeep : C.ink;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            ctx.fillText(st.title, tx, ry + 20);
+
+            const bodyFont = NIE.ui(IS_V34 ? 22 : 21, 500);
+            ctx.font = bodyFont;
+            ctx.fillStyle = C.inkMist;
+            const lines = NIE.wrapText(ctx, st.desc, maxTextW, bodyFont, 2);
+            lines.forEach((ln, li) => {
+              ctx.fillText(ln, tx, ry + 68 + li * 32);
+            });
+
+            if (idx < 2) {
+              ctx.strokeStyle = 'rgba(31, 30, 28, 0.12)';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(sc.inner.x + 26, ry + rowH - 8);
+              ctx.lineTo(sc.inner.x + sc.inner.w - 26, ry + rowH - 8);
+              ctx.stroke();
+            }
+            ctx.restore();
+          });
+        }
+
+        // 4) 底部/右侧大片留白远山与水墨芽仔立于青苔墨石
+        const rockCx = IS_V34 ? W * 0.52 : W * 0.81;
+        const rockBaseY = IS_V34 ? 1172 : 832;
+        const rock = stage.drawInkRockPedestal(rockCx, rockBaseY, {
+          w: IS_V34 ? 350 : 340,
+          h: IS_V34 ? 92 : 102,
+          seed: 599,
+        });
+        const {img: img3, cfg: cfg3} = getYazaiPose('P4_idea_seal');
+        stage.yazai(img3, cfg3, rock.cx, rock.topY + 12, {
+          mode: 'rock-stand',
+          h: IS_V34 ? 302 : 412,
+          face: 'star',
+          t,
+          reveal: P(localT, 0.34, 0.40),
+        });
+      }
+
+      const apiHelpers = {
+        stage, ctx, C, NIE, HM, TL, PRESET, RATIO, W, H, SUB_TOP, SAFE_BOX, FOCAL, cuts, yazaiImgs, getYazaiPose, drawSlot,
+      };
+
+      window.seek = async function seek(rawT) {
+        const t = clamp(Number(rawT) || 0, 0, TL.duration);
+        stage.resetCtx();
+
+        const shotIdx = V3 ? window.T1Scenes.index(TL, t) : NIE.activeShotIndex(t, TL.shots || []);
+        const shot = (TL.shots && TL.shots[shotIdx]) || {start: 0};
+        const localT = Math.max(0, t - (shot.start || 0));
+        const tx = NIE.getTransitionTransform(t, cuts, W);
+
+        // 1) 温润宣纸底材（细纤维纹理 + 柔和边角墨气）
+        stage.renderRicePaper({theme: 'light', seed: 108 + shotIdx * 19});
+
+        // 2) 前景水墨山水与宋明书页构图
+        ctx.save();
+        if (tx.tx || tx.ty || tx.alpha !== 1) {
+          ctx.globalAlpha = tx.alpha;
+          ctx.translate(tx.tx, tx.ty);
+        }
+        if (typeof window.NEO_INK_EDITORIAL_RENDER_SCENE === 'function') {
+          await window.NEO_INK_EDITORIAL_RENDER_SCENE(ctx, t, apiHelpers);
+        } else if (!V3 || !shot.subject) {
+          [drawShot1, drawShot2, drawShot3][Math.min(shotIdx, 2)](t, localT);
+        }
+        if (V3 && shot.subject && !shot.subject.manual) drawSlot(ctx, shot, 'neo-ink-editorial', W, SUB_TOP);
+        ctx.restore();
+
+        // 3) 四种东方水墨专属转场
+        stage.renderTransitions(t, cuts);
+
+        // 4) 底部清雅宣纸细墨框旁白字幕条（零 strokeText）
+        stage.renderSubtitle(t, TL, {nosub: NOSUB});
+      };
+
+      window.ready = true;
+      await window.seek(0);
+    }
+
+    init().catch((err) => {
+      console.error('[neo-ink-editorial-template] init failed:', err);
+      throw err;
+    });
+  })();
+  </script>
+</body>
+</html>

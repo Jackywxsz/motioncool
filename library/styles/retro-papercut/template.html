@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>深林纸雕剧场（Paper Diorama Theater） · 全画布三画幅模板</title>
+  <link rel="stylesheet" href="../../public/fonts/fonts.css">
+  <link rel="stylesheet" href="stage.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #F5EFE4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #stage {
+      display: block;
+      width: var(--canvas-w, 1920px);
+      height: var(--canvas-h, 1080px);
+    }
+  </style>
+</head>
+<body class="style-retro-papercut">
+  <canvas id="stage" width="1920" height="1080"></canvas>
+  <!--
+    深林纸雕剧场全画布模板（retro-papercut 原创重构版）：
+    支持 ?ratio=h (1920×1080) | h43 (1440×1080) | v34 (1080×1440)、?nosub=1、?character=yazai|neutral|custom|none
+  -->
+  <script src="../_shared/format.js"></script>
+  <script src="../_shared/character-slot.js"></script>
+  <script src="../_shared/character-acting.js"></script>
+  <script src="../_shared/mechanisms.js"></script>
+  <script src="../_shared/hybrid-media.js"></script>
+  <script src="../_shared/subject-frame.js"></script>
+  <script src="../_shared/t1-scenes.js"></script>
+  <script src="../_shared/camera-whip.js"></script>
+  <script src="engine.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    const RP = window.RETRO_PAPERCUT;
+    if (!RP) throw new Error('未加载 RETRO_PAPERCUT');
+    const FMT = window.JACKY_FORMAT || RP;
+    const CHAR_SLOT = window.JACKY_CHARACTER_SLOT || null;
+    const ACT = window.JACKY_CHARACTER_ACTING || null;
+    const MECH = window.JACKY_MECHANISMS || null;
+
+    const STAGE_EL = document.getElementById('stage');
+    const PRESET = FMT.applyPageFormat(FMT.resolvePageFormat(), STAGE_EL);
+    const RATIO = PRESET.id;
+    const W = PRESET.w;
+    const H = PRESET.h;
+    const SUB_TOP = PRESET.subTop;
+    const SAFE_BOX = PRESET.safe;
+    const NOSUB = /[?&]nosub=1/.test(location.search);
+    const C = RP.PALETTE;
+
+    const CONFIG = window.RETRO_PAPERCUT_CONFIG || {
+      characterMode: 'neutral',
+      customBase: 'ip/custom',
+      usedPoses: ['stand', 'P1_present_toss', 'P2_overwhelmed', 'P3_pull_switch', 'P4_command_align', 'P5_chill_wave', 'P6_peek_approve'],
+      title: '深林纸雕剧场 · 立体演示',
+    };
+
+    const REQUESTED_CHAR_MODE = CHAR_SLOT
+      ? CHAR_SLOT.resolveCharacterMode({config: CONFIG, strict: false})
+      : (CONFIG.characterMode || 'neutral');
+
+    const TL = window.TL || {
+      style: 'retro-papercut',
+      title: CONFIG.title,
+      ratio: RATIO,
+      duration: 9.0,
+      fps: 30,
+      size: [W, H],
+      highlights: {
+        A: ['纸雕剧场', '火漆印章'],
+        B: ['立体折纸', '卡槽抽拉'],
+        emphasis: ['12fps 手工定格'],
+      },
+      shots: [
+        {id: 'S1', start: 0.0, end: 3.0, transition: 'arch-curtain'},
+        {id: 'S2', start: 3.0, end: 6.0, transition: 'fan-fold-sweep'},
+        {id: 'S3', start: 6.0, end: 9.0, transition: 'slot-slide-cut'},
+      ],
+      cues: [
+        {show: 0.00, hide: 3.00, text: '走进深松绿 纸雕剧场 ，看 立体折纸 按 12fps 手工定格 展开'},
+        {show: 3.00, hide: 6.00, text: '牛皮厚纸 卡槽抽拉 滑出机制原理，因果连锁一眼看懂'},
+        {show: 6.00, hide: 9.00, text: '火漆印章 珊瑚红落锤定调，三画幅跨序渲染逐像素一致'},
+      ],
+    };
+
+    const V3 = TL.motionV3 && window.T1Scenes.prepare(TL);
+    if (V3) window.__renderCuts = TL.shots.slice(1).map(s => s.from);
+    window.TL = TL;
+    window.NOSUB = NOSUB;
+    window.DURATION = TL.duration;
+    window.RATIO = RATIO;
+    window.CANVAS_W = W;
+    window.CANVAS_H = H;
+    window.SUB_TOP = SUB_TOP;
+    window.SAFE_BOX = SAFE_BOX;
+    window.ready = false;
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('load failed: ' + src));
+        img.src = src;
+      });
+    }
+
+    async function init() {
+      const drawSlot = V3 && await window.T1Scenes.preload(TL, loadImage);
+      const stage = RP.createStage(STAGE_EL, {preset: PRESET});
+      const ctx = stage.ctx;
+      const cuts = RP.planTransitions(V3 ? TL.shots.slice(1).map(s => ({at: s.start, kind: s.transition || 'arch-curtain'})) : [
+        {at: 3.0, kind: 'arch-curtain'},
+        {at: 6.0, kind: 'fan-fold-sweep'},
+      ]);
+
+      const manifest = window.YAZAI_STYLE_IP || {
+        poses: Object.fromEntries((CONFIG.usedPoses || ['stand']).map((p) => [p, {src: `${p}.png`}])),
+      };
+      const charBundle = CHAR_SLOT
+        ? await CHAR_SLOT.loadCharacterAssets({
+            mode: REQUESTED_CHAR_MODE,
+            baseDir: CONFIG.customBase || 'ip/custom',
+            customBaseDir: CONFIG.customBase || 'ip/custom',
+            usedPoses: CONFIG.usedPoses || ['stand'],
+            manifest,
+            loadImage,
+          })
+        : {mode: REQUESTED_CHAR_MODE, effectiveMode: REQUESTED_CHAR_MODE, imgs: {}};
+
+      const ACTIVE_CHAR_MODE = charBundle.effectiveMode;
+      const charImgs = charBundle.imgs;
+      window.CHARACTER_MODE = ACTIVE_CHAR_MODE;
+
+      const IS_V34 = RATIO === 'v34';
+      const HAS_CHAR = ACTIVE_CHAR_MODE !== 'none';
+
+      function drawShot1(t, lt) {
+        const titleX = IS_V34 ? W * 0.5 : SAFE_BOX.x + 86;
+        const titleY = IS_V34 ? 170 : 162;
+        ctx.save();
+        ctx.font = `900 ${IS_V34 ? 58 : 74}px ${RP.FONTS.display}`;
+        ctx.fillStyle = C.forestDark;
+        ctx.textAlign = IS_V34 ? 'center' : 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('深林纸雕剧场', titleX, titleY);
+        ctx.font = `700 ${IS_V34 ? 22 : 26}px ${RP.FONTS.body}`;
+        ctx.fillStyle = C.muted;
+        ctx.fillText('PAPER DIORAMA THEATER · 12FPS 手工定格', titleX, titleY + (IS_V34 ? 52 : 58));
+        ctx.restore();
+
+        const foldRect = IS_V34
+          ? {x: 110, y: 280, w: W - 220, h: 360}
+          : {x: SAFE_BOX.x + 86, y: 274, w: W * 0.48, h: 420};
+        stage.drawOrigamiFoldCard(foldRect, {
+          t,
+          t0: 0.12,
+          dur: 0.65,
+          variant: 'ivory',
+          tag: '立体折纸原语',
+          title: '告别平面卡片墙',
+          body: '以深松绿纸雕拱门、刀刻折痕光影与火漆珊瑚红落印重塑手工剧场质感。',
+        });
+
+        stage.drawWaxSealBadge(foldRect.x + foldRect.w - 34, foldRect.y + 30, '原创重构', {
+          t,
+          t0: 0.9,
+          dur: 0.3,
+          radius: IS_V34 ? 50 : 58,
+        });
+
+        if (HAS_CHAR) {
+          const cx = IS_V34 ? W * 0.5 : W * 0.77;
+          const cy = IS_V34 ? 1080 : SUB_TOP - 44;
+          const actorH = IS_V34 ? 310 : 350;
+          if (ACT) {
+            const link = ACT.evalActorStageLink({
+              action: 'pull_reveal',
+              t0: 0.35,
+              dur: 1.8,
+              actorStart: {x: cx, y: cy},
+              targetRect: foldRect,
+              styleId: 'retro-papercut',
+              actorHeight: actorH,
+            }, lt);
+            if (ACTIVE_CHAR_MODE === 'neutral') {
+              ACT.drawActingCharacter(ctx, link, {h: actorH, styleId: 'retro-papercut'});
+            } else {
+              ACT.drawActingSprite(ctx, {
+                pull_reveal: {img: charImgs.P3_pull_switch || charImgs.P1_present_toss || charImgs.stand, cfg: manifest.poses.P3_pull_switch || manifest.poses.P1_present_toss || manifest.poses.stand || null},
+                stand: {img: charImgs.stand, cfg: manifest.poses.stand || null},
+              }, null, link.actorState, {
+                h: actorH,
+                styleId: 'retro-papercut',
+                face: 'happy',
+                drawFace: (c2, box, faceName) => RP.drawYazaiFace(c2, box, faceName),
+              });
+            }
+          } else {
+            stage.character(charImgs.P1_present_toss || charImgs.stand, manifest.poses.P1_present_toss || null, cx, cy, {
+              characterMode: ACTIVE_CHAR_MODE,
+              pose: 'P1_present_toss',
+              face: 'happy',
+              h: actorH,
+              t,
+            });
+          }
+        }
+      }
+
+      function drawShot2(t, lt) {
+        const slotRect = IS_V34
+          ? {x: 110, y: 140, w: W - 220, h: 360}
+          : {x: SAFE_BOX.x + 86, y: 170, w: W * 0.37, h: 560};
+        stage.drawPaperSlotReveal(slotRect, {
+          t,
+          t0: 3.15,
+          dur: 0.65,
+          accent: C.accentB,
+          title: '纸雕卡槽抽拉',
+          detail: '信息卡沿牛皮纸槽口干脆抽拉弹出，与右侧物理连锁机制同频联动。',
+          pocketLabel: 'PAPER SLOT REVEAL',
+        });
+
+        const mechRect = IS_V34
+          ? {x: 96, y: 556, w: W - 192, h: 540}
+          : {x: slotRect.x + slotRect.w + 48, y: 170, w: W - (slotRect.x + slotRect.w + 48) - SAFE_BOX.x - 86, h: 560};
+        if (MECH) {
+          MECH.drawDominoChain(ctx, mechRect, lt, {theme: 'retro-papercut', t0: 0.3, count: 7, stepDelay: 0.18});
+        }
+      }
+
+      function drawShot3(t, lt) {
+        const cardW = IS_V34 ? W - 220 : (W - SAFE_BOX.x * 2 - 220) * 0.48;
+        const leftRect = IS_V34
+          ? {x: 110, y: 150, w: cardW, h: 300}
+          : {x: SAFE_BOX.x + 86, y: 196, w: cardW, h: 480};
+        const rightRect = IS_V34
+          ? {x: 110, y: 492, w: cardW, h: 300}
+          : {x: leftRect.x + cardW + 44, y: 196, w: cardW, h: 480};
+
+        stage.drawOrigamiFoldCard(leftRect, {
+          t,
+          t0: 6.1,
+          dur: 0.5,
+          variant: 'coral',
+          tag: '火漆珊瑚红',
+          title: '强调核心判断',
+          body: '高识别珊瑚红 #C84B31 与画纸高光字搭配，保持舒适阅读反差。',
+        });
+        stage.drawOrigamiFoldCard(rightRect, {
+          t,
+          t0: 6.35,
+          dur: 0.5,
+          variant: 'teal',
+          tag: '孔雀钴青',
+          title: '对照拆解维度',
+          body: '孔雀钴青 #1F6F78 与深松绿拱门呼应，彻底建立原创深林纸雕剧场识别。',
+        });
+        stage.drawWaxSealBadge(rightRect.x + rightRect.w - 44, rightRect.y + rightRect.h - 26, '三画幅', {
+          t,
+          t0: 7.0,
+          dur: 0.32,
+          radius: 52,
+          fill: C.amber,
+          rim: C.forestDark,
+          fg: C.ink,
+        });
+
+        if (HAS_CHAR && IS_V34) {
+          stage.character(charImgs.P6_peek_approve || charImgs.stand, manifest.poses.P6_peek_approve || null, W * 0.5, 1140, {
+            characterMode: ACTIVE_CHAR_MODE,
+            pose: 'P6_peek_approve',
+            face: 'star',
+            h: 280,
+            t,
+          });
+        }
+      }
+
+      const apiHelpers = {
+        stage, ctx, C, RP, TL, PRESET, RATIO, W, H, SUB_TOP, SAFE_BOX, cuts,
+        charImgs, manifest, ACTIVE_CHAR_MODE, HAS_CHAR, ACT, MECH, drawSlot,
+      };
+
+      window.seek = function seek(tSec) {
+        const t = RP.clamp(Number(tSec) || 0, 0, TL.duration);
+        stage.resetCtx();
+        const shk = V3?.steady ? {dx: 0, dy: 0} : RP.transitionShake(t, cuts);
+        ctx.save();
+        ctx.translate(shk.dx, shk.dy);
+        stage.renderBackground(t);
+        if (typeof window.RETRO_PAPERCUT_RENDER_SCENE === 'function') {
+          window.RETRO_PAPERCUT_RENDER_SCENE(ctx, t, apiHelpers);
+          const idx = V3 ? window.T1Scenes.index(TL, t) : 0;
+          const shot = V3 && TL.shots[idx];
+          if (shot?.subject && !shot.subject.manual) drawSlot(ctx, shot, 'retro-papercut', W, SUB_TOP);
+        } else if (V3) {
+          const idx = window.T1Scenes.index(TL, t);
+          const shot = TL.shots[idx];
+          const local = t - shot.start;
+          if (shot.subject) {
+            if (!shot.subject.manual) drawSlot(ctx, shot, 'retro-papercut', W, SUB_TOP);
+          } else {
+            const scene = idx % 3;
+            [drawShot1, drawShot2, drawShot3][scene](scene * 3 + local, local);
+          }
+        } else if (t < 3.0) drawShot1(t, t);
+        else if (t < 6.0) drawShot2(t, t - 3.0);
+        else drawShot3(t, t - 6.0);
+        ctx.restore();
+
+        stage.renderTransitions(t, cuts);
+
+        if (!NOSUB) {
+          const cue = (TL.cues || []).find((c) => t >= c.show && t < c.hide);
+          if (cue) stage.renderSubtitle(cue.text, TL.highlights, {nosub: NOSUB});
+        }
+      };
+
+      window.seek(0);
+      window.ready = true;
+    }
+
+    init().catch((err) => {
+      console.error(err);
+      window.__INIT_ERROR__ = String(err && err.stack || err);
+    });
+  })();
+  </script>
+</body>
+</html>

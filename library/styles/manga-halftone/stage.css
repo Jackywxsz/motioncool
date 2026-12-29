@@ -1,0 +1,141 @@
+/* 黑白网点漫画分镜全画布样式（仅在 body.style-manga-halftone 下生效，零侵入既有 6 套风格） */
+:root {
+  --mh-paper: #F6F3EB;
+  --mh-paper-bright: #FFFFFF;
+  --mh-ink: #111318;
+  --mh-charcoal: #2C303A;
+  --mh-tone-gray: #D6D2C8;
+  --mh-red: #E63946;
+  --mh-red-deep: #B82532;
+  --mh-yellow: #FFD166;
+  --mh-font-display: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --mh-font-hand: "Xiaolai", "Hannotate SC", "PingFang SC", cursive;
+  --mh-font-ui: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --mh-font-latin: Impact, "Arial Black", "Avenir Next Condensed", sans-serif;
+  --canvas-w: 1920px;
+  --canvas-h: 1080px;
+  --sub-top: 908px;
+  --sub-h: 172px;
+  --safe-w: 1760px;
+}
+
+body.style-manga-halftone[data-ratio="h"] {
+  --canvas-w: 1920px;
+  --canvas-h: 1080px;
+  --sub-top: 908px;
+  --sub-h: 172px;
+  --safe-w: 1760px;
+}
+
+body.style-manga-halftone[data-ratio="h43"] {
+  --canvas-w: 1440px;
+  --canvas-h: 1080px;
+  --sub-top: 908px;
+  --sub-h: 172px;
+  --safe-w: 1312px;
+}
+
+body.style-manga-halftone[data-ratio="v34"] {
+  --canvas-w: 1080px;
+  --canvas-h: 1440px;
+  --sub-top: 1236px;
+  --sub-h: 204px;
+  --safe-w: 968px;
+}
+
+body.style-manga-halftone,
+html:has(body.style-manga-halftone) {
+  background: var(--mh-paper);
+  color: var(--mh-ink);
+}
+
+body.style-manga-halftone #root {
+  background: var(--mh-paper);
+}
+
+body.style-manga-halftone #cam-bg,
+body.style-manga-halftone .dots,
+body.style-manga-halftone .divider,
+body.style-manga-halftone .column,
+body.style-manga-halftone .grain {
+  display: none !important;
+}
+
+body.style-manga-halftone .window {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body.style-manga-halftone #stage {
+  display: block;
+  width: var(--canvas-w, 1920px);
+  height: var(--canvas-h, 1080px);
+}
+
+.mh-title {
+  font-family: var(--mh-font-display);
+  font-weight: 900;
+  font-size: 74px;
+  line-height: 1.12;
+  color: var(--mh-ink);
+  letter-spacing: -0.02em;
+}
+
+.mh-heading {
+  font-family: var(--mh-font-ui);
+  font-weight: 800;
+  font-size: 44px;
+  color: var(--mh-ink);
+}
+
+.mh-sfx {
+  font-family: var(--mh-font-latin);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--mh-red);
+  -webkit-text-stroke: 2px var(--mh-ink);
+}
+
+/* 底部经典粗黑框白底漫画旁白字幕条（DOM 兜底样式，Canvas 引擎同步渲染） */
+body.style-manga-halftone .caption-layer {
+  top: var(--sub-top, 908px);
+  height: var(--sub-h, 172px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 44px;
+  background: transparent;
+}
+
+body.style-manga-halftone .cap-pill {
+  max-width: var(--safe-w, 1760px);
+  padding: 16px 34px;
+  border-radius: 0;
+  background: var(--mh-paper-bright);
+  border: 4.5px solid var(--mh-ink);
+  color: var(--mh-ink);
+  font-family: var(--mh-font-ui);
+  font-weight: 900;
+  font-size: 44px;
+  line-height: 1.28;
+  box-shadow: 8px 8px 0 var(--mh-ink);
+}
+
+body.style-manga-halftone .cap-pill .kw-a {
+  background: var(--mh-red);
+  color: #FFFFFF;
+  padding: 2px 10px;
+  border: 2.5px solid var(--mh-ink);
+}
+
+body.style-manga-halftone .cap-pill .kw-b {
+  background: var(--mh-yellow);
+  color: var(--mh-ink);
+  padding: 2px 10px;
+  border: 2.5px solid var(--mh-ink);
+}

@@ -1,0 +1,44 @@
+{
+  "id": "retro-papercut",
+  "name": "复古剪纸",
+  "desc": "深林纸雕剧场（Paper Diorama Theater）全画布：棉白暖纸底叠加深松绿纸雕拱门与折扇层次、火漆珊瑚红与孔雀钴青高亮、12fps 手工定格折纸展开、卡槽抽拉与火漆印章。",
+  "stageMode": "full-canvas",
+  "chrome": "none",
+  "swatches": ["paper", "forestDark", "accentA", "accentB", "amber"],
+  "signature": [
+    {"id": "parallax", "label": "深林纸雕拱门剧场", "why": "多层深松绿 #1B4332 与森林翠绿 #2D6A4F 拱门折扇带刀刻压痕高光与视差深度。"},
+    {"id": "paper-stack", "label": "立体折纸翻折展开", "why": "drawOrigamiFoldCard 以真实折痕线与双面光影按 12fps 手工定格逐页展开结论。"},
+    {"id": "tear", "label": "纸雕卡槽抽拉滑出", "why": "drawPaperSlotReveal 从牛皮纸模切卡槽中抽拉滑出信息卡页，呈现手工立体机关感。"},
+    {"id": "stamp", "label": "火漆印章定格压落", "why": "drawWaxSealBadge 以火漆珊瑚红 #C84B31 花边蜡印定格落锤，配轻微阻尼微震。"},
+    {"id": "transition", "label": "三转场纸雕轮换", "why": "拱门合幕、折扇横扫、卡槽抽切按切点自动轮换，同种绝不连用 3 次。"},
+    {"id": "actor", "label": "舞台互动与机理皮肤", "why": "原生接入 character-acting.js 动作联动与 mechanisms.js 纸雕科普组件，支持四态角色插槽。"}
+  ],
+  "mosaic": ["paper-stack", "tear", "stamp"],
+  "fonts": {
+    "display": "\"Songti SC\", \"PingFang SC\", \"Xiaolai\", serif",
+    "heading": "\"PingFang SC\", \"Hiragino Sans GB\", \"Xiaolai\", sans-serif",
+    "body": "\"PingFang SC\", \"Hiragino Sans GB\", \"Xiaolai\", sans-serif",
+    "label": "\"DIN Condensed\", \"Excalifont\", \"PingFang SC\", sans-serif",
+    "hand": "Xiaolai",
+    "latin": "Excalifont"
+  },
+  "highlights": {
+    "A": {"name": "火漆珊瑚红", "bg": "#C84B31", "fg": "#FBF7F0"},
+    "B": {"name": "孔雀钴青", "bg": "#1F6F78", "fg": "#FBF7F0"},
+    "emphasis": {"name": "琥珀金黄", "bg": "#E2A03F", "fg": "#1C1917"}
+  },
+  "transitions": {
+    "rotation": ["arch-curtain", "fan-fold-sweep", "slot-slide-cut"],
+    "maxConsecutive": 2
+  },
+  "ip": {
+    "yazai": "styles/retro-papercut/ip/yazai/style-ip.json"
+  },
+  "assets": {
+    "css": "styles/retro-papercut/stage.css",
+    "engine": "styles/retro-papercut/engine.js",
+    "template": "styles/retro-papercut/template.html"
+  },
+  "music": "music/paper-blue/default.mp3",
+  "contrast": "gallery/site/skin-contrast.json"
+}

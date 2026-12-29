@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>黑白网点漫画分镜 · MotionCool 2.0 最小动效样板</title>
+  <link rel="stylesheet" href="../../public/fonts/fonts.css">
+  <link rel="stylesheet" href="stage.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #F6F3EB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage {
+      display: block;
+      width: var(--canvas-w, 1920px);
+      height: var(--canvas-h, 1080px);
+    }
+  </style>
+</head>
+<body class="style-manga-halftone">
+  <canvas id="stage" width="1920" height="1080"></canvas>
+  <!--
+    MotionCool 2.0 最小可运行样板（漫画网点风格）：
+      1) 内置 motion-core.js + puppet-2d.js + actor-v2.js + mechanisms.js + engine.js
+      2) 支持 ?ratio=h、?character=none|neutral、?nosub=1
+      3) 暴露 window.__exportMotionLog()，渲染时传 --motion-log 自动落盘供 motion-audit.mjs 审计：
+         node "$SK/library/tools/render-papercut.mjs" index.html --ratio h --fps 24 --character neutral --no-audio --motion-log out/motion-log.json -o out/video.mp4
+  -->
+  <script src="../_shared/format.js"></script>
+  <script src="../_shared/motion-core.js"></script>
+  <script src="../_shared/puppet-2d.js"></script>
+  <script src="../_shared/actor-v2.js"></script>
+  <script src="../_shared/mechanisms.js"></script>
+  <script src="engine.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    const MH = window.MANGA_HALFTONE;
+    const FMT = window.JACKY_FORMAT || MH;
+    const MC = window.JACKY_MOTION_CORE;
+    const ACTOR = window.JACKY_ACTOR_V2;
+    const MECH = window.JACKY_MECHANISMS;
+    if (!MH || !MC || !ACTOR || !MECH) {
+      throw new Error('缺少 MotionCool 2.0 共享脚本（请确认 ../_shared/{motion-core,puppet-2d,actor-v2,mechanisms}.js 与 engine.js 路径）');
+    }
+
+    const STAGE_EL = document.getElementById('stage');
+    const PRESET = FMT.applyPageFormat(FMT.resolvePageFormat(), STAGE_EL);
+    const RATIO = PRESET.id;
+    const W = PRESET.w;
+    const H = PRESET.h;
+    const SUB_TOP = PRESET.subTop;
+    const SAFE_BOX = PRESET.safe;
+    const NOSUB = /[?&]nosub=1/.test(location.search);
+    const C = MH.PALETTE;
+    const clamp = MH.clamp;
+
+    const CONFIG = window.MANGA_V2_CONFIG || {
+      characterMode: 'neutral',
+      fps: 24,
+      duration: 6.0,
+    };
+
+    const queryChar = new URLSearchParams(location.search).get('character');
+    const ACTIVE_CHAR_MODE = ACTOR.resolveIpMode(queryChar || CONFIG.characterMode || 'neutral');
+
+    const WORDS = [
+      {w: '阻断', s: 0.45, e: 0.85},
+      {w: '分流', s: 1.35, e: 1.75},
+      {w: '引爆', s: 2.15, e: 2.55},
+      {w: '反转', s: 3.30, e: 3.70},
+      {w: '拉满', s: 4.25, e: 4.65},
+      {w: '锁死', s: 5.15, e: 5.55},
+    ];
+
+    const TL = window.TL || {
+      style: 'manga-halftone',
+      title: 'MotionCool 2.0 漫画动效样板',
+      ratio: RATIO,
+      duration: CONFIG.duration || 6.0,
+      fps: CONFIG.fps || 24,
+      size: [W, H],
+      words: WORDS,
+      highlights: [
+        {text: '阻断', role: 'A'},
+        {text: '反转', role: 'B'},
+      ],
+      sfx: [
+        {at: 0.45, kind: 'pop'},
+        {at: 2.15, kind: 'thud'},
+        {at: 3.30, kind: 'swish'},
+        {at: 5.15, kind: 'ding'},
+      ],
+      shots: [
+        {id: 'S01', start: 0.0, end: 3.0, chapter: 'CH.01', title: '机制拆解'},
+        {id: 'S02', start: 3.0, end: 6.0, chapter: 'CH.02', title: '失衡反转'},
+      ],
+      cues: [
+        {id: 1, show: 0.00, hide: 3.00, text: '先看信号如何被 阻断，再把噪声直接分流引爆'},
+        {id: 2, show: 3.00, hide: 6.00, text: '天平瞬间 反转，核心结论一秒拉满并锁死'},
+      ],
+    };
+    if (typeof TL.cueAt !== 'function') {
+      TL.cueAt = (t) => (TL.cues || []).find((c) => t >= c.show && t < c.hide) || null;
+    }
+
+    const sg = MC.createSceneGraph({
+      fps: TL.fps,
+      duration: TL.duration,
+      words: WORDS,
+      style: 'manga-halftone',
+      shots: TL.shots,
+    });
+    sg.registerActor({id: 'hero', role: 'character'});
+    sg.registerActor({id: 'mechanism', role: 'prop'});
+    sg.registerActor({id: 'headline', role: 'type'});
+    sg.registerActor({id: 'counter', role: 'data'});
+
+    sg.addCue({
+      at: 'word:阻断',
+      target: 'mechanism',
+      action: 'gate-pulse',
+      duration: 0.32,
+      priority: 'primary',
+      stateChange: true,
+      easing: 'outBack',
+      causes: [{
+        delay: 0.08,
+        target: 'counter',
+        action: 'digit-bump',
+        duration: 0.25,
+        causes: [{delay: 0.10, target: 'headline', action: 'slam', duration: 0.30}],
+      }],
+    });
+    sg.addCue({at: 'word:分流', target: 'hero', action: 'point', duration: 0.30, priority: 'primary', stateChange: true});
+    sg.addCue({
+      at: 'word:引爆',
+      target: 'hero',
+      action: 'cheer',
+      duration: 0.34,
+      priority: 'primary',
+      stateChange: true,
+      causes: [{
+        delay: 0.08,
+        target: 'mechanism',
+        action: 'surge',
+        duration: 0.24,
+        causes: [{delay: 0.10, target: 'headline', action: 'rocket-pop', duration: 0.30}],
+      }],
+    });
+    sg.addCue({at: 'word:反转', target: 'mechanism', action: 'scale-tip', duration: 0.35, priority: 'primary', stateChange: true});
+    sg.addCue({at: 'word:拉满', target: 'counter', action: 'roll-up', duration: 0.35, priority: 'primary', stateChange: true});
+    sg.addCue({at: 'word:锁死', target: 'headline', action: 'lock', duration: 0.30, priority: 'primary', stateChange: true});
+    sg.addTransition({at: 3.0, type: 'whip-pan', duration: 0.28, fromShot: 'S01', toShot: 'S02'});
+
+    const cam = MC.createWorldCamera([
+      {t: 0.0, x: W * 0.5, y: H * 0.5, zoom: 1.0, shot: 'S01'},
+      {t: 3.0, x: W * 1.5, y: H * 0.5, zoom: 1.03, ease: 'inOutCubic', shot: 'S02'},
+      {t: 6.0, x: W * 1.5, y: H * 0.49, zoom: 1.0, ease: 'outCubic', shot: 'S02'},
+    ]);
+
+    window.TL = TL;
+    window.NOSUB = NOSUB;
+    window.DURATION = TL.duration;
+    window.RATIO = RATIO;
+    window.CANVAS_W = W;
+    window.CANVAS_H = H;
+    window.SUB_TOP = SUB_TOP;
+    window.SAFE_BOX = SAFE_BOX;
+    window.CHARACTER_MODE = ACTIVE_CHAR_MODE;
+    window.MOTION_SCENE_GRAPH = sg;
+    window.__exportMotionLog = () => sg.exportMotionLog();
+    window.ready = false;
+
+    async function init() {
+      await MH.preloadFonts('机制拆解失衡反转阻断分流引爆拉满锁死核心结论信号流过滤闸有效输出噪声分流');
+      const stage = MH.createStage(STAGE_EL, {preset: PRESET});
+      const ctx = stage.ctx;
+      const actor = ACTOR.createActor({
+        style: 'manga-halftone',
+        ip: ACTIVE_CHAR_MODE,
+      });
+
+      const panelArea = RATIO === 'v34'
+        ? {x: 48, y: 92, w: W - 96, h: SUB_TOP - 122}
+        : {x: 56, y: 78, w: W - 112, h: SUB_TOP - 106};
+
+      window.seek = async function seek(rawT) {
+        const t = clamp(Number(rawT) || 0, 0, TL.duration);
+        const frameIndex = Math.round(t * TL.fps);
+        const isShot2 = t >= 3.0;
+        const shotIdx = isShot2 ? 1 : 0;
+        const localT = isShot2 ? t - 3.0 : t;
+        const camPose = MC.evalWorldCamera(cam, t);
+
+        stage.resetCtx();
+        stage.renderMangaPage({seed: 109 + shotIdx * 17});
+        stage.drawChapterStamp({
+          x: panelArea.x,
+          y: 22,
+          chapter: TL.shots[shotIdx].chapter,
+          title: TL.shots[shotIdx].title,
+          accent: isShot2 ? C.comicYellow : C.comicRed,
+        });
+
+        // 1) 主物理机制组件（直接传 style: 'manga-halftone' 自动换肤）
+        const mechRect = RATIO === 'v34'
+          ? {x: panelArea.x + 24, y: panelArea.y + 132, w: panelArea.w - 48, h: Math.round(panelArea.h * 0.44)}
+          : {x: panelArea.x + 36, y: panelArea.y + 144, w: Math.round(panelArea.w * 0.56), h: panelArea.h - 196};
+
+        const spring = MC.evalDampedSpring(Math.max(0, localT - 0.35), {k: 240, c: 16, from: 0, to: 1});
+        const wordFx = MC.evalKineticWord(t, {style: isShot2 ? 'rocket-pop' : 'slam', at: isShot2 ? 3.3 : 0.45, duration: 0.32});
+        const counterVal = MC.evalDigitRoll(t, {from: 12, to: 96, start: 0.45, duration: 4.5}).display;
+
+        if (!isShot2) {
+          MECH.drawFlowPipeline(ctx, mechRect, t, {
+            style: 'manga-halftone',
+            inputLabel: '输入信号',
+            gateLabel: '拦截闸',
+            passLabel: '核心通道',
+            dropLabel: '噪声分流',
+          });
+        } else {
+          MECH.drawBalanceScale(ctx, mechRect, localT, {
+            style: 'manga-halftone',
+            leftWeight: 1,
+            rightWeight: 5,
+            leftLabel: '旧惯性',
+            rightLabel: '新结论',
+          });
+        }
+
+        // 2) 顶部动态主标题（严格纯 fillText，零 strokeText）
+        const headX = panelArea.x + panelArea.w * 0.5 + Math.cos(t * 2.8) * 10;
+        const headY = panelArea.y + 56 + wordFx.dy + Math.sin(t * 3.4) * 6;
+        ctx.save();
+        ctx.translate(headX, headY);
+        ctx.scale(wordFx.scaleX, wordFx.scaleY);
+        ctx.font = MH.disp(RATIO === 'v34' ? 54 : 68, 900);
+        ctx.fillStyle = C.ink;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(isShot2 ? '天平反转 · 结论锁死' : '信号阻断 · 分流引爆', 0, 0);
+        ctx.restore();
+
+        // 3) 独立滚动数字卡
+        const cntX = (RATIO === 'v34' ? panelArea.x + 170 : mechRect.x + mechRect.w + 180) + Math.cos(t * 3.5) * 10;
+        const cntY = (RATIO === 'v34' ? mechRect.y + mechRect.h + 112 : panelArea.y + 230) + Math.sin(t * 4.1) * 12;
+        ctx.save();
+        ctx.fillStyle = C.comicYellow;
+        ctx.fillRect(cntX - 110, cntY - 56, 220, 112);
+        ctx.strokeStyle = C.ink;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(cntX - 110, cntY - 56, 220, 112);
+        ctx.font = MH.disp(56, 900);
+        ctx.fillStyle = C.ink;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${counterVal}%`, cntX, cntY + 2);
+        ctx.restore();
+
+        // 4) Actor v2 角色演出（neutral / none）
+        const heroX = (RATIO === 'v34' ? panelArea.x + panelArea.w - 190 : panelArea.x + panelArea.w - 220) + spring.value * 18 + Math.sin(t * 3.6) * 12;
+        const heroY = panelArea.y + panelArea.h - 24 + Math.cos(t * 4.2) * 8;
+        const heroAct = isShot2 ? (t >= 4.25 ? 'thumbs_up' : 'point') : (t >= 2.15 ? 'cheer' : 'talk');
+        actor.render(ctx, t, {
+          action: heroAct,
+          x: heroX,
+          y: heroY,
+          height: RATIO === 'v34' ? 320 : 380,
+          expr: isShot2 ? 'star' : 'determined',
+        });
+
+        // 5) 写入场景图运动日志
+        sg.recordFrame(frameIndex, t, {
+          camera: {x: camPose.x, y: camPose.y, zoom: camPose.zoom, rot: camPose.rot},
+          hero: {x: heroX, y: heroY, state: heroAct, phase: isShot2 ? 's2' : 's1'},
+          mechanism: {x: mechRect.x + Math.sin(t * 3.2) * 14, y: mechRect.y + Math.cos(t * 3.9) * 10, state: isShot2 ? 'scale' : 'pipe', phase: t >= 2.15 ? 'surge' : 'flow'},
+          headline: {x: headX, y: headY, scaleX: wordFx.scaleX, scaleY: wordFx.scaleY, phase: t >= 5.15 ? 'locked' : wordFx.phase},
+          counter: {x: cntX, y: cntY, value: counterVal, state: t >= 4.25 ? 'peak' : 'rising'},
+        });
+
+        stage.renderSubtitle(t, TL, {nosub: NOSUB});
+      };
+
+      window.ready = true;
+      await window.seek(0);
+    }
+
+    init().catch((err) => {
+      console.error('[manga-halftone-template-v2] init failed:', err);
+      throw err;
+    });
+  })();
+  </script>
+</body>
+</html>

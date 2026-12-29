@@ -1,0 +1,48 @@
+{
+  "id": "neo-ink-editorial",
+  "name": "新中式留白水墨",
+  "desc": "东方留白与宋明书页级编辑排版全画布舞台：温润米白生宣纸底（45%–55% 大片呼吸留白）、层叠青灰远山与流动云雾、探角焦墨松枝与写意墨竹、青苔墨石台座、枯笔飞白水墨禅圆与朱砂篆刻方印、细墨双线宣纸卡片与竖排题签、宣纸细墨框旁白字幕条（零 strokeText），以及等比刚体新中式水墨芽仔。",
+  "site": true,
+  "stageMode": "full-canvas",
+  "chrome": "none",
+  "formats": ["h", "h43", "v34"],
+  "swatches": ["paper", "ink", "inkMist", "vermilion", "mossJade"],
+  "signature": [
+    {"id": "parallax", "label": "宣纸大片留白与远山云雾", "why": "程序化温润生宣纤维纸纹保持 45%–55% 东方留白，搭配多层次淡墨青灰远山、缓慢漂移云烟与探角微风松枝/墨竹，跨序逐像素确定一致。"},
+    {"id": "focus", "label": "宋明编排双线卡片与竖排题签", "why": "极细双层墨线宣纸框、竖排章回题签与克制朱砂竖杠，配合衬线宋体大标题与深墨锐利正文，零 strokeText 糊字。"},
+    {"id": "mark", "label": "枯笔飞白禅圆与朱砂篆刻方印", "why": "有机毛笔粗细过渡 + 干笔飞白水墨禅圆承载观势/破局/复利等认知模型，配手工石刻残边朱砂方印盖章定调与细墨箭头连接。"},
+    {"id": "elev", "label": "宣纸细墨框旁白字幕条", "why": "底部清雅宣纸底细墨框条配左右极细朱砂饰线，关键词用朱砂红下划线或淡朱砂半透明高亮条，横竖画幅手机小屏依然锐利雅致。"},
+    {"id": "transition", "label": "四转场东方水墨轮换", "why": "ink-wash 水墨晕染、scroll-unroll 画卷舒展、mist-drift 云烟轻拂、seal-stamp 朱砂定章自动轮换，同种不连 3 次。"},
+    {"id": "actor", "label": "立石水墨刚体芽仔", "why": "严格等比刚体缩放（scaleX === scaleY）与轻缓东方呼吸律动，稳立于手绘青苔墨石台座或卷轴边沿，配纯黑面罩温润米白笑眼表情。"}
+  ],
+  "mosaic": ["focus", "elev", "parallax"],
+  "fonts": {
+    "display": "\"Songti SC\", \"STSong\", \"Noto Serif SC\", \"Source Han Serif SC\", \"PingFang SC\", serif",
+    "hand": "\"Kaiti SC\", \"STKaiti\", \"Xiaolai\", \"PingFang SC\", cursive",
+    "ui": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+    "latin": "Georgia, \"Times New Roman\", serif"
+  },
+  "highlights": {
+    "A": {"name": "朱砂印泥高亮", "bg": "#B83227", "fg": "#FAF7F0", "textColor": "#9E251B"},
+    "B": {"name": "石绿青苔高亮", "bg": "#5D7A62", "fg": "#FAF7F0", "textColor": "#3E5944"},
+    "emphasis": {"name": "朱砂细笔下划线", "bg": "#EFE7D6", "fg": "#1F1E1C", "stroke": "#B83227"}
+  },
+  "transitions": {
+    "rotation": ["ink-wash", "scroll-unroll", "mist-drift", "seal-stamp"],
+    "maxConsecutive": 2
+  },
+  "ip": {
+    "yazai": "styles/neo-ink-editorial/ip/yazai/style-ip.json"
+  },
+  "assets": {
+    "css": "styles/neo-ink-editorial/stage.css",
+    "engine": "styles/neo-ink-editorial/engine.js",
+    "template": "styles/neo-ink-editorial/template.html"
+  },
+  "music": "music/paper-blue/default.mp3",
+  "audio": {
+    "music": "music/paper-blue/default.mp3",
+    "musicGainDb": -34
+  },
+  "contrast": "gallery/site/skin-contrast.json"
+}

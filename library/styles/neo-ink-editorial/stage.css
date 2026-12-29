@@ -1,0 +1,146 @@
+/* 新中式留白水墨全画布样式（仅在 body.style-neo-ink-editorial 下生效，零侵入既有风格） */
+:root {
+  --nie-paper: #F6F2E9;
+  --nie-paper-warm: #F2ECE0;
+  --nie-paper-card: #FAF7F0;
+  --nie-paper-edge: #E6DEC9;
+  --nie-ink: #1F1E1C;
+  --nie-ink-mist: #5B5750;
+  --nie-ink-wash: #9A9891;
+  --nie-vermilion: #B83227;
+  --nie-vermilion-bright: #C4362B;
+  --nie-moss: #6B8568;
+  --nie-gold: #B5945B;
+  --nie-font-display: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "PingFang SC", serif;
+  --nie-font-hand: "Kaiti SC", "STKaiti", "Xiaolai", "PingFang SC", cursive;
+  --nie-font-ui: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --nie-font-latin: Georgia, "Times New Roman", serif;
+  --canvas-w: 1920px;
+  --canvas-h: 1080px;
+  --sub-top: 908px;
+  --sub-h: 172px;
+  --safe-w: 1760px;
+}
+
+body.style-neo-ink-editorial[data-ratio="h"] {
+  --canvas-w: 1920px;
+  --canvas-h: 1080px;
+  --sub-top: 908px;
+  --sub-h: 172px;
+  --safe-w: 1760px;
+}
+
+body.style-neo-ink-editorial[data-ratio="h43"] {
+  --canvas-w: 1440px;
+  --canvas-h: 1080px;
+  --sub-top: 908px;
+  --sub-h: 172px;
+  --safe-w: 1312px;
+}
+
+body.style-neo-ink-editorial[data-ratio="v34"] {
+  --canvas-w: 1080px;
+  --canvas-h: 1440px;
+  --sub-top: 1236px;
+  --sub-h: 204px;
+  --safe-w: 968px;
+}
+
+body.style-neo-ink-editorial,
+html:has(body.style-neo-ink-editorial) {
+  background: var(--nie-paper);
+  color: var(--nie-ink);
+}
+
+body.style-neo-ink-editorial #root {
+  background: var(--nie-paper);
+}
+
+body.style-neo-ink-editorial #cam-bg,
+body.style-neo-ink-editorial .dots,
+body.style-neo-ink-editorial .divider,
+body.style-neo-ink-editorial .column,
+body.style-neo-ink-editorial .grain {
+  display: none !important;
+}
+
+body.style-neo-ink-editorial .window {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body.style-neo-ink-editorial #stage {
+  display: block;
+  width: var(--canvas-w, 1920px);
+  height: var(--canvas-h, 1080px);
+}
+
+.nie-title {
+  font-family: var(--nie-font-display);
+  font-weight: 700;
+  font-size: 74px;
+  line-height: 1.18;
+  color: var(--nie-ink);
+  letter-spacing: 0.06em;
+}
+
+.nie-heading {
+  font-family: var(--nie-font-display);
+  font-weight: 700;
+  font-size: 44px;
+  color: var(--nie-ink);
+}
+
+.nie-hand {
+  font-family: var(--nie-font-hand);
+  font-weight: 500;
+  font-size: 30px;
+  color: var(--nie-ink-mist);
+}
+
+/* 底部清雅宣纸细墨框旁白字幕条（DOM 兜底样式，Canvas 引擎同款渲染） */
+body.style-neo-ink-editorial .caption-layer {
+  top: var(--sub-top, 908px);
+  height: var(--sub-h, 172px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 48px;
+  background: transparent;
+}
+
+body.style-neo-ink-editorial .cap-pill {
+  max-width: var(--safe-w, 1760px);
+  padding: 15px 38px;
+  border-radius: 2px;
+  background: rgba(250, 247, 240, 0.94);
+  border: 1.5px solid rgba(31, 30, 28, 0.36);
+  border-left: 3.5px solid var(--nie-vermilion);
+  border-right: 3.5px solid var(--nie-vermilion);
+  color: var(--nie-ink);
+  font-family: var(--nie-font-display);
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 1.32;
+  letter-spacing: 0.03em;
+  box-shadow: 0 6px 20px rgba(31, 30, 28, 0.08);
+}
+
+body.style-neo-ink-editorial .cap-pill .kw-a {
+  background: rgba(184, 50, 39, 0.13);
+  color: #9E251B;
+  border-bottom: 2.5px solid var(--nie-vermilion);
+  padding: 0 6px 2px;
+}
+
+body.style-neo-ink-editorial .cap-pill .kw-b {
+  background: rgba(107, 133, 104, 0.16);
+  color: #3E5944;
+  border-bottom: 2.5px solid var(--nie-moss);
+  padding: 0 6px 2px;
+}

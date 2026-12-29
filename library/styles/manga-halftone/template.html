@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>黑白网点漫画分镜 · 全画布三画幅模板</title>
+  <link rel="stylesheet" href="../../public/fonts/fonts.css">
+  <link rel="stylesheet" href="stage.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #F6F3EB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage {
+      display: block;
+      width: var(--canvas-w, 1920px);
+      height: var(--canvas-h, 1080px);
+    }
+  </style>
+</head>
+<body class="style-manga-halftone">
+  <canvas id="stage" width="1920" height="1080"></canvas>
+  <!--
+    复制到新项目后：
+    1) 保留 ../_shared/format.js、../_shared/hybrid-media.js 与 engine.js
+    2) 支持 ?ratio=h (1920×1080) | h43 (1440×1080) | v34 (1080×1440) 与 ?nosub=1
+    3) 分镜版式支持：three-slash（三连斜切反转）/ before-after-split（斜切二分对比）/ comic-grid-4（四格阶梯连环）/ hero-splash（大跨页爆点）
+    4) 静帧、跨序确定性与成片渲染：
+       node "$SK/library/tools/render-papercut.mjs" index.html --ratio h --stills 1.8,4.8,7.8 --outdir review/stills
+       node "$SK/library/tools/render-papercut.mjs" index.html --ratio v34 --stills 1.8,4.8,7.8 --outdir review/stills
+       node "$SK/library/tools/render-papercut.mjs" index.html --ratio h --check-determinism
+  -->
+  <script src="../_shared/format.js"></script>
+  <script src="../_shared/character-slot.js"></script>
+  <script src="../_shared/hybrid-media.js"></script>
+  <script src="../_shared/motion-core.js"></script>
+  <script src="../_shared/puppet-2d.js"></script>
+  <script src="../_shared/actor-v2.js"></script>
+  <script src="../_shared/mechanisms.js"></script>
+  <script src="../_shared/subject-frame.js"></script>
+  <script src="../_shared/t1-scenes.js"></script>
+  <script src="../_shared/camera-whip.js"></script>
+  <script src="engine.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    const MH = window.MANGA_HALFTONE;
+    if (!MH) throw new Error('未加载 MANGA_HALFTONE（请确认 engine.js 路径正确）');
+    const FMT = window.JACKY_FORMAT || MH;
+    const HM = window.JACKY_HYBRID_MEDIA || null;
+
+    const STAGE_EL = document.getElementById('stage');
+    const PRESET = FMT.applyPageFormat(FMT.resolvePageFormat(), STAGE_EL);
+    const RATIO = PRESET.id;
+    const W = PRESET.w;
+    const H = PRESET.h;
+    const SUB_TOP = PRESET.subTop;
+    const SAFE_BOX = PRESET.safe;
+    const FOCAL = PRESET.focal;
+    const NOSUB = /[?&]nosub=1/.test(location.search);
+    const C = MH.PALETTE;
+    const P = MH.P;
+    const clamp = MH.clamp;
+
+    const CONFIG = window.MANGA_HALFTONE_CONFIG || {
+      characterMode: 'neutral',
+      customBase: 'ip/custom',
+      usedPoses: [
+        'stand',
+        'P1_point_panel',
+        'P2_burst_step',
+        'P3_thinking_hmm',
+        'P4_idea_flash',
+        'P5_approve_bang',
+        'P6_peek_frame',
+      ],
+      title: '反常识拆解，节奏一秒拉满',
+    };
+    const CHAR_SLOT = window.JACKY_CHARACTER_SLOT || null;
+    const REQUESTED_CHAR_MODE = CHAR_SLOT
+      ? CHAR_SLOT.resolveCharacterMode({config: CONFIG, strict: false})
+      : (CONFIG.characterMode || 'neutral');
+
+    const TL = window.TL || {
+      style: 'manga-halftone',
+      title: CONFIG.title || '反常识拆解，节奏一秒拉满',
+      ratio: RATIO,
+      duration: 9.0,
+      fps: 30,
+      size: [W, H],
+      highlights: [
+        {text: '反常识拆解', role: 'A'},
+        {text: '一招反转', role: 'B'},
+        {text: '四格节奏', role: 'A'},
+      ],
+      emphasis: ['3 秒爆点', '破框记住'],
+      sfx: [
+        {at: 0.25, kind: 'pop'},
+        {at: 3.00, kind: 'swish'},
+        {at: 6.00, kind: 'ding'},
+      ],
+      shots: [
+        {id: 'S1', start: 0.0, end: 3.0, layout: 'three-slash', chapter: 'CH.01', title: '三连斜切反转', transition: 'manga-slash'},
+        {id: 'S2', start: 3.0, end: 6.0, layout: 'before-after-split', chapter: 'CH.02', title: '避坑前后对照', transition: 'halftone-wipe'},
+        {id: 'S3', start: 6.0, end: 9.0, layout: 'comic-grid-4', chapter: 'CH.03', title: '四格连环拆解', transition: 'speedline-burst'},
+      ],
+      cues: [
+        {id: 1, show: 0.00, hide: 3.00, text: '用 反常识拆解 拉开第一幕，一招反转 把节奏一秒拉满'},
+        {id: 2, show: 3.00, hide: 6.00, text: '别再盲目堆时长，抓准 3 秒爆点 才是一招反转的关键'},
+        {id: 3, show: 6.00, hide: 9.00, text: '把复杂干货拆进 四格节奏，观众看完直接 破框记住'},
+      ],
+    };
+
+    if (typeof TL.cueAt !== 'function') {
+      TL.cueAt = (t) => (TL.cues || []).find((c) => t >= c.show && t < c.hide) || null;
+    }
+
+    const V3 = TL.motionV3 && window.T1Scenes.prepare(TL);
+    if (V3) window.__renderCuts = TL.shots.slice(1).map(s => s.from);
+    window.TL = TL;
+    window.NOSUB = NOSUB;
+    window.DURATION = TL.duration;
+    window.RATIO = RATIO;
+    window.CANVAS_W = W;
+    window.CANVAS_H = H;
+    window.SUB_TOP = SUB_TOP;
+    window.SAFE_BOX = SAFE_BOX;
+    window.ready = false;
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('图片加载失败：' + src));
+        img.src = src;
+      });
+    }
+
+    async function init() {
+      const drawSlot = V3 && await window.T1Scenes.preload(TL, loadImage);
+      const cueTexts = (TL.cues || []).map((c) => c.text).join('');
+      const shotTexts = (TL.shots || []).map((s) => `${s.chapter || ''}${s.title || ''}`).join('');
+      await MH.preloadFonts(
+        cueTexts + shotTexts + (TL.title || '')
+        + '避坑拆解一招反转反常识拆解节奏一秒拉满盲目堆时长抓准三秒爆点旧套路新打法完播对比四格连环破框记住',
+      );
+
+      const stage = MH.createStage(STAGE_EL, {preset: PRESET});
+      const ctx = stage.ctx;
+      const cuts = MH.planTransitions(TL.shots || []);
+
+      // 加载角色插槽资产（none / neutral 零图片请求；yazai 缺失时安全降级至 neutral）
+      const yazaiManifest = window.YAZAI_STYLE_IP || MH.MANGA_YAZAI_MANIFEST || null;
+      const rawPoseNames = Array.isArray(CONFIG.usedPoses) ? CONFIG.usedPoses : Object.keys((yazaiManifest && yazaiManifest.poses) || {stand: {}});
+      const poseNames = rawPoseNames.map((p) => (MH.resolveYazaiPoseName ? MH.resolveYazaiPoseName(p) : p));
+      const charBundle = CHAR_SLOT
+        ? await CHAR_SLOT.loadCharacterAssets({
+            mode: REQUESTED_CHAR_MODE,
+            baseDir: CONFIG.customBase || 'ip/custom',
+            customBaseDir: CONFIG.customBase || 'ip/custom',
+            usedPoses: poseNames,
+            manifest: yazaiManifest,
+            loadImage,
+          })
+        : {mode: REQUESTED_CHAR_MODE, effectiveMode: REQUESTED_CHAR_MODE, imgs: {}};
+      const ACTIVE_CHAR_MODE = charBundle.effectiveMode;
+      const yazaiImgs = charBundle.imgs;
+      window.CHARACTER_MODE = ACTIVE_CHAR_MODE;
+
+      const rawStageYazai = stage.yazai;
+      stage.yazai = (img, poseCfg, x, y, yOpts = {}, targetCtx) =>
+        rawStageYazai(img, poseCfg, x, y, {
+          pose: (poseCfg && poseCfg.poseId) || yOpts.pose,
+          ...yOpts,
+          characterMode: ACTIVE_CHAR_MODE,
+        }, targetCtx);
+
+      const IS_V34 = RATIO === 'v34';
+      const IS_H43 = RATIO === 'h43';
+
+      function getYazaiPose(poseId = 'stand') {
+        const resolved = MH.resolveYazaiPoseName ? MH.resolveYazaiPoseName(poseId) : poseId;
+        const img = yazaiImgs[resolved] || yazaiImgs.stand || null;
+        const baseCfg = (yazaiManifest && yazaiManifest.poses && (yazaiManifest.poses[resolved] || yazaiManifest.poses.stand)) || null;
+        const cfg = baseCfg ? {...baseCfg, poseId: resolved} : {poseId: resolved};
+        return {img, cfg, poseId: resolved};
+      }
+
+      const PANEL_AREA = IS_V34
+        ? {x: 44, y: 84, w: W - 88, h: SUB_TOP - 114}
+        : {x: IS_H43 ? 44 : 56, y: 74, w: W - (IS_H43 ? 88 : 112), h: SUB_TOP - 102};
+
+      // Shot 1: three-slash 三连斜切反转页（接入 P2_burst_step 真实漫画芽仔破框出场！）
+      function drawShot1(t, localT) {
+        const {img, cfg} = getYazaiPose('P2_burst_step');
+        const panelsInfo = stage.drawMangaPanels(PANEL_AREA, {
+          layout: 'three-slash',
+          gutter: IS_V34 ? 18 : 22,
+          t,
+          progress: P(localT, 0.02, 0.45),
+          panels: [
+            {
+              theme: 'dark',
+              render: (c, panel, lp) => {
+                const b = panel.bbox;
+                // 左暗痛点格：粗墨线断裂重铁链 + 顶部小闪电 + 痛点短签
+                const chainRect = IS_V34
+                  ? {x: b.x + 56, y: b.y + 38, w: b.w * 0.48, h: b.h - 76}
+                  : {x: b.x + b.w * 0.08, y: b.y + b.h * 0.14, w: b.w * 0.72, h: b.h * 0.56};
+                stage.drawBrokenChain(chainRect, {progress: lp, t, bg: C.charcoal});
+
+                // 顶部小电闪
+                stage.drawComicLightning({
+                  x: IS_V34 ? b.x + b.w * 0.50 : b.x + b.w * 0.36,
+                  y: b.y + 20,
+                  w: IS_V34 ? 54 : 62,
+                  h: IS_V34 ? 78 : 96,
+                }, {fill: C.paperBright, lineWidth: 4, progress: P(localT, 0.12, 0.3)});
+
+                // 顶部暗格标签
+                c.save();
+                c.fillStyle = C.ink;
+                c.fillRect(b.x + 18, b.y + 18, 178, 36);
+                c.strokeStyle = C.paperBright;
+                c.lineWidth = 2.4;
+                c.strokeRect(b.x + 18, b.y + 18, 178, 36);
+                c.font = MH.ui(19, 900);
+                c.fillStyle = C.comicYellow;
+                c.textAlign = 'center';
+                c.textBaseline = 'middle';
+                c.fillText('痛点 · 惯性锁死', b.x + 107, b.y + 37);
+                c.restore();
+              },
+            },
+            {
+              theme: 'tone',
+              render: (c, panel, lp) => {
+                const b = panel.bbox;
+                const inn = panel.inner;
+                // 中亮破局格：倾斜打勾清单卡 + 右上粗大漫画黄闪电直劈而下（零遮字！）
+                const cardW = IS_V34 ? 370 : (IS_H43 ? 260 : 316);
+                const cardH = IS_V34 ? 228 : (IS_H43 ? 274 : 306);
+                const cardX = IS_V34 ? b.x + 68 : inn.x + 26;
+                const cardY = IS_V34 ? b.y + 56 : b.y + 92;
+                stage.drawComicChecklist({x: cardX, y: cardY, w: cardW, h: cardH}, {
+                  tiltDeg: -7,
+                  header: '3 步破局清单',
+                  items: ['砍掉铺垫', '3 秒反差', '一步钉牢'],
+                  progress: P(localT, 0.14, 0.38),
+                });
+                stage.drawComicLightning({
+                  x: IS_V34 ? b.x + b.w - 220 : cardX + cardW - 10,
+                  y: b.y - 6,
+                  w: IS_V34 ? 142 : (IS_H43 ? 124 : 154),
+                  h: IS_V34 ? 250 : (IS_H43 ? 320 : 374),
+                }, {fill: C.comicYellow, lineWidth: 5, t, progress: P(localT, 0.24, 0.36)});
+              },
+            },
+            {
+              theme: 'speedline',
+              focusX: IS_V34 ? PANEL_AREA.x + PANEL_AREA.w * 0.52 : PANEL_AREA.x + PANEL_AREA.w * 0.84,
+              focusY: IS_V34 ? PANEL_AREA.y + PANEL_AREA.h * 0.80 : PANEL_AREA.y + PANEL_AREA.h * 0.50,
+              speedCount: 92,
+              render: (c, panel) => {
+                const b = panel.bbox;
+                stage.drawMangaSfxStamp(
+                  IS_V34 ? b.x + 152 : b.x + b.w - 122,
+                  b.y + 66,
+                  'BANG!',
+                  {size: IS_V34 ? 48 : 54, fill: C.ink, shadowColor: C.comicRed, onDark: false, tiltDeg: 7, streaks: true, t, progress: P(localT, 0.28, 0.28)},
+                );
+              },
+            },
+          ],
+        });
+
+        // 越过分镜黑框的顶层立体演出：日漫硬边斜切漫画方签 + 破框漫画芽仔！
+        const p1 = panelsInfo.panels[0].bbox;
+        const p2 = panelsInfo.panels[1].bbox;
+        const p3 = panelsInfo.panels[2].bbox;
+
+        stage.drawMangaTag(
+          IS_V34 ? p1.x + p1.w - 196 : p1.x + p1.w * 0.45,
+          IS_V34 ? p1.y + p1.h * 0.56 : p1.y + p1.h - 118,
+          '避坑拆解!',
+          {variant: 'red', onDark: true, fontSize: IS_H43 ? 32 : 36, progress: P(localT, 0.16, 0.36)},
+        );
+
+        stage.drawMangaShoutBurst(
+          IS_V34 ? p2.x + p2.w - 224 : p2.cx - 8,
+          IS_V34 ? p2.y + p2.h - 98 : p2.y + p2.h - 122,
+          '一招反转!',
+          {fontSize: IS_V34 ? 34 : (IS_H43 ? 31 : 36), seed: 101, progress: P(localT, 0.30, 0.36)},
+        );
+
+        // 破框漫画角色（none 模式改为纯图形漫画爆发主视觉，不留突兀空白）
+        if (ACTIVE_CHAR_MODE === 'none') {
+          stage.drawMangaShoutBurst(
+            IS_V34 ? p3.cx : p3.cx + 12,
+            IS_V34 ? p3.cy + 20 : p3.cy + 14,
+            '核心破局!',
+            {fontSize: IS_V34 ? 46 : (IS_H43 ? 44 : 52), seed: 303, progress: P(localT, 0.24, 0.36)},
+          );
+          stage.drawComicSparkles(p3.cx - 88, p3.cy - 118, 22, {color: C.comicYellow, t, progress: P(localT, 0.30, 0.3)});
+          stage.drawComicSparkles(p3.cx + 106, p3.cy + 114, 18, {color: C.comicRed, t, progress: P(localT, 0.34, 0.3)});
+        } else {
+          const yzX = IS_V34 ? p3.cx + 120 : (IS_H43 ? p3.cx + 18 : p3.cx + 22);
+          const yzY = IS_V34 ? p3.y + p3.h - 24 : p3.y + p3.h - 10;
+          stage.yazai(img, cfg, yzX, yzY, {
+            mode: 'panel-break',
+            h: IS_V34 ? 380 : (IS_H43 ? 430 : 480),
+            face: 'determined',
+            motionArcs: true,
+            t,
+            reveal: P(localT, 0.24, 0.38),
+          });
+        }
+
+        if (IS_V34) {
+          stage.drawSpeechBubble({x: p3.x + 36, y: p3.y + 132, w: 356, h: 124}, {
+            eyebrow: '要点直击',
+            text: '三格斜切推进，重点一眼炸出来',
+            highlight: '一眼炸出来',
+            tailDir: 'right',
+            fontSize: 23,
+            progress: P(localT, 0.40, 0.35),
+          });
+        }
+      }
+
+      // Shot 2: before-after-split 斜切二分对比避坑页（4:3 黄金对比页，P6_peek_frame 扒框探头！）
+      function drawShot2(t, localT) {
+        const {img, cfg} = getYazaiPose('P6_peek_frame');
+        const info = stage.drawMangaPanels(PANEL_AREA, {
+          layout: 'before-after-split',
+          gutter: 24,
+          t,
+          progress: P(localT, 0.02, 0.42),
+          panels: [
+            {
+              theme: 'dark',
+              render: (c, panel, lp) => {
+                const b = panel.bbox;
+                const padX = 34;
+                const cardW = IS_V34 ? b.w - 68 : b.w - 116;
+
+                // 左格顶部红黑警示条
+                c.save();
+                c.fillStyle = C.comicRed;
+                c.fillRect(b.x + padX, b.y + 30, 212, 42);
+                c.strokeStyle = C.ink;
+                c.lineWidth = 3.5;
+                c.strokeRect(b.x + padX, b.y + 30, 212, 42);
+                c.font = MH.ui(22, 900);
+                c.fillStyle = C.paperBright;
+                c.textAlign = 'center';
+                c.textBaseline = 'middle';
+                c.fillText('BEFORE · 踩坑旧法', b.x + padX + 106, b.y + 52);
+                c.restore();
+
+                // 痛点大标题
+                c.save();
+                c.font = MH.disp(IS_H43 ? 44 : 50, 900);
+                c.fillStyle = C.paperBright;
+                c.textAlign = 'left';
+                c.textBaseline = 'top';
+                c.fillText('平铺直叙堆干货', b.x + padX, b.y + 94);
+                c.restore();
+
+                // 踩坑清单
+                stage.drawComicChecklist({
+                  x: b.x + padX,
+                  y: b.y + 174,
+                  w: Math.min(cardW, 500),
+                  h: IS_V34 ? 228 : 262,
+                }, {
+                  tiltDeg: -2,
+                  items: [
+                    {text: '前 10 秒还在铺垫背景', checked: false},
+                    {text: '满屏同色字找不到焦点', checked: false},
+                    {text: '观众滑走率飙升 72%', checked: false, accent: true},
+                  ],
+                  progress: P(localT, 0.14, 0.36),
+                });
+
+                if (!IS_V34) {
+                  stage.drawBrokenChain({
+                    x: b.x + padX + 12,
+                    y: b.y + b.h - 246,
+                    w: 290,
+                    h: 210,
+                  }, {progress: lp, bg: C.charcoal});
+                }
+              },
+            },
+            {
+              theme: 'speedline',
+              speedAlpha: 0.36,
+              speedCount: 74,
+              render: (c, panel) => {
+                const b = panel.bbox;
+                const inn = panel.inner;
+                const startX = IS_V34 ? inn.x + 12 : inn.x + 22;
+                const contentW = Math.max(240, (inn.x + inn.w) - startX - 10);
+
+                // 右格顶部漫画黄突破条（严格落在斜切内安全区，零遮挡）
+                c.save();
+                c.fillStyle = C.comicYellow;
+                c.fillRect(startX, b.y + 30, 224, 42);
+                c.strokeStyle = C.ink;
+                c.lineWidth = 3.5;
+                c.strokeRect(startX, b.y + 30, 224, 42);
+                c.font = MH.ui(22, 900);
+                c.fillStyle = C.ink;
+                c.textAlign = 'center';
+                c.textBaseline = 'middle';
+                c.fillText('AFTER · 漫画破局法', startX + 112, b.y + 52);
+                c.restore();
+
+                c.save();
+                c.font = MH.disp(IS_H43 ? 36 : 50, 900);
+                c.fillStyle = C.ink;
+                c.textAlign = 'left';
+                c.textBaseline = 'top';
+                c.fillText('3 秒斜切甩结论', startX, b.y + (IS_H43 ? 98 : 92));
+                c.restore();
+
+                // 高对比数据条
+                stage.drawMangaContrastBars({
+                  x: startX,
+                  y: b.y + 172,
+                  w: Math.min(contentW, 560),
+                  h: IS_V34 ? 248 : 268,
+                }, {
+                  title: '完播留存实测对比',
+                  items: [
+                    {label: '传统白板顺叙', value: 28, text: '28%', tone: 'gray'},
+                    {label: '漫画分镜强反转', value: 89, text: '89% (+3.1x)', tone: 'red'},
+                  ],
+                  progress: P(localT, 0.22, 0.55),
+                });
+
+                // 底部行动步骤卡（避开左下 VS 与右下探头芽仔）
+                if (!IS_V34) {
+                  stage.drawMangaStepCard({
+                    x: startX,
+                    y: b.y + 474,
+                    w: Math.min(contentW, 520),
+                    h: 146,
+                  }, {
+                    num: 'TIP',
+                    accent: C.comicYellow,
+                    title: '85% 黑白 + 15% 红黄撞色',
+                    titleSize: IS_H43 ? 25 : 29,
+                    desc: '视线一秒锁住结论，手机小屏同样极锐利。',
+                    descSize: IS_H43 ? 20 : 22,
+                    progress: P(localT, 0.34, 0.36),
+                  });
+                }
+              },
+            },
+          ],
+        });
+
+        // 中央斜切缝紧凑大闪电 + 黑墨菱形 VS 对决章（精准压在斜切白槽中央，零遮字！）
+        const midX = PANEL_AREA.x + PANEL_AREA.w * 0.485;
+        const midY = PANEL_AREA.y + PANEL_AREA.h * 0.52;
+        if (!IS_V34) {
+          stage.drawComicLightning({x: midX - 28, y: PANEL_AREA.y + 12, w: 84, h: 196}, {
+            fill: C.comicYellow, lineWidth: 4.5, progress: P(localT, 0.16, 0.32),
+          });
+          stage.drawMangaVsBadge(midX - 26, midY + 42, {
+            shape: 'diamond', size: 50, fontSize: 36, fg: C.comicYellow, progress: P(localT, 0.24, 0.34),
+          });
+          const p2r = info.panels[1].bbox;
+          stage.drawMangaShoutBurst(
+            p2r.x + p2r.w - (IS_H43 ? 136 : 196),
+            p2r.y + (IS_H43 ? 76 : 92),
+            '一招反转!',
+            {fontSize: IS_H43 ? 24 : 34, seed: 202, progress: P(localT, 0.30, 0.34)},
+          );
+        } else {
+          stage.drawMangaShoutBurst(PANEL_AREA.x + PANEL_AREA.w - 196, PANEL_AREA.y + PANEL_AREA.h * 0.49, '一招反转!', {
+            fontSize: 32, seed: 203, progress: P(localT, 0.24, 0.34),
+          });
+        }
+
+        // 右下分镜角破框探头芽仔（双小手稳扒分镜底框！）
+        const p2 = info.panels[1].bbox;
+        stage.yazai(img, cfg, p2.x + p2.w - (IS_V34 ? 140 : 122), p2.y + p2.h - 2, {
+          mode: 'panel-peek',
+          h: IS_V34 ? 260 : 258,
+          face: 'star',
+          pointing: false,
+          t,
+          reveal: P(localT, 0.32, 0.35),
+        });
+      }
+
+      // Shot 3: comic-grid-4 四格阶梯连环漫画页（3:4 竖版黄金连环页，接入 P4_idea_flash！）
+      function drawShot3(t, localT) {
+        const {img, cfg} = getYazaiPose('P4_idea_flash');
+        const info = stage.drawMangaPanels(PANEL_AREA, {
+          layout: 'comic-grid-4',
+          gutter: IS_V34 ? 18 : 20,
+          t,
+          progress: P(localT, 0.02, 0.48),
+          panels: [
+            {
+              theme: 'dark',
+              render: (c, panel) => {
+                const b = panel.bbox;
+                stage.drawMangaStepCard({
+                  x: b.x + 24,
+                  y: b.y + 24,
+                  w: b.w - (IS_V34 ? 220 : 140),
+                  h: Math.min(b.h - 56, 178),
+                }, {
+                  num: '01',
+                  accent: C.comicRed,
+                  dark: true,
+                  title: '先抛反常识钩子',
+                  desc: '一开场直接打碎惯性认知，绝不在前 3 秒寒暄铺垫。',
+                  progress: P(localT, 0.05, 0.32),
+                });
+                stage.drawComicImpactMark(b.x + b.w - 78, b.y + b.h * 0.46, 'exclamation', {
+                  size: IS_V34 ? 76 : 64, fill: C.comicYellow,
+                });
+              },
+            },
+            {
+              theme: 'tone',
+              render: (c, panel) => {
+                const inn = panel.inner;
+                stage.drawMangaStepCard({
+                  x: inn.x,
+                  y: inn.y + 6,
+                  w: inn.w - 6,
+                  h: Math.min(inn.h - 10, IS_V34 ? 190 : 210),
+                }, {
+                  num: '02',
+                  accent: C.comicYellow,
+                  title: '斜切拆步骤',
+                  desc: '把长流程压成 3 步动作，清单打勾逐条核对。',
+                  progress: P(localT, 0.16, 0.34),
+                });
+                if (IS_V34) {
+                  stage.drawComicChecklist({
+                    x: inn.x + 12,
+                    y: inn.y + 214,
+                    w: Math.min(inn.w - 106, 252),
+                    h: 112,
+                  }, {
+                    tiltDeg: -3,
+                    items: ['先抛反差', '步步打勾'],
+                    progress: P(localT, 0.22, 0.34),
+                  });
+                  stage.drawComicLightning({
+                    x: inn.x + inn.w - 86,
+                    y: inn.y + 206,
+                    w: 76,
+                    h: 118,
+                  }, {fill: C.comicYellow, lineWidth: 4});
+                }
+              },
+            },
+            {
+              theme: 'light',
+              render: (c, panel) => {
+                const inn = panel.inner;
+                stage.drawMangaContrastBars({
+                  x: inn.x + 4,
+                  y: inn.y + 8,
+                  w: inn.w - 10,
+                  h: Math.min(inn.h - 16, 274),
+                }, {
+                  title: '03 · 数据当场证伪',
+                  items: [
+                    {label: '平淡讲解', value: 31, text: '31%', tone: 'gray'},
+                    {label: '分镜反转', value: 92, text: '92%', tone: 'red'},
+                  ],
+                  progress: P(localT, 0.28, 0.42),
+                });
+              },
+            },
+            {
+              theme: 'speedline',
+              speedCount: 84,
+              speedAlpha: 0.72,
+              render: (c, panel) => {
+                const b = panel.bbox;
+                stage.drawSpeechBubble({
+                  x: b.x + 28,
+                  y: b.y + (IS_V34 ? 46 : 36),
+                  w: IS_V34 ? 488 : Math.min(430, b.w * 0.56),
+                  h: IS_V34 ? 148 : 136,
+                }, {
+                  eyebrow: '04 · 破框收官',
+                  text: '四格漫画节奏一走完，核心方法直接钉进脑子！',
+                  highlight: '钉进脑子',
+                  tailDir: 'right',
+                  fontSize: IS_V34 ? 26 : 22,
+                  progress: P(localT, 0.42, 0.34),
+                });
+              },
+            },
+          ],
+        });
+
+        const p4 = info.panels[3].bbox;
+        stage.drawMangaShoutBurst(
+          p4.x + (IS_V34 ? 268 : 228),
+          p4.y + p4.h - (IS_V34 ? 102 : 86),
+          '一招反转!',
+          {fontSize: IS_V34 ? 38 : 32, seed: 303, progress: P(localT, 0.46, 0.34)},
+        );
+
+        stage.yazai(img, cfg, p4.x + p4.w - (IS_V34 ? 186 : 158), p4.y + p4.h - 10, {
+          mode: 'panel-break',
+          h: IS_V34 ? 388 : 318,
+          face: 'happy',
+          pointing: true,
+          t,
+          reveal: P(localT, 0.38, 0.36),
+        });
+      }
+
+      const apiHelpers = {
+        stage, ctx, C, MH, HM, TL, PRESET, RATIO, W, H, SUB_TOP, SAFE_BOX, FOCAL, cuts, yazaiImgs, getYazaiPose, drawSlot,
+      };
+
+      window.seek = async function seek(rawT) {
+        const t = clamp(Number(rawT) || 0, 0, TL.duration);
+        stage.resetCtx();
+
+        const shotIdx = V3 ? window.T1Scenes.index(TL, t) : MH.activeShotIndex(t, TL.shots || []);
+        const shot = (TL.shots && TL.shots[shotIdx]) || {start: 0, layout: 'three-slash'};
+        const localT = Math.max(0, t - (shot.start || 0));
+        const tx = MH.getTransitionTransform(t, cuts, W);
+
+        // 1) 暖白漫画纸页底
+        stage.renderMangaPage({seed: 107 + shotIdx * 19});
+
+        // 2) 左上角漫画章节编号签
+        stage.drawChapterStamp({
+          x: IS_V34 ? 44 : (IS_H43 ? 44 : 56),
+          y: IS_V34 ? 28 : 22,
+          chapter: shot.chapter || `CH.0${shotIdx + 1}`,
+          title: shot.title || '黑白网点漫画分镜',
+          accent: shotIdx === 1 ? C.comicYellow : C.comicRed,
+        });
+
+        // 3) 前景分镜与破框演出
+        ctx.save();
+        if (tx.tx || tx.ty || tx.alpha !== 1) {
+          ctx.globalAlpha = tx.alpha;
+          ctx.translate(tx.tx, tx.ty);
+        }
+        if (typeof window.MANGA_HALFTONE_RENDER_SCENE === 'function') {
+          await window.MANGA_HALFTONE_RENDER_SCENE(ctx, t, apiHelpers);
+        } else if (!V3 || !shot.subject) {
+          [drawShot1, drawShot2, drawShot3][Math.min(shotIdx, 2)](t, localT);
+        }
+        if (V3 && shot.subject && !shot.subject.manual) drawSlot(ctx, shot, 'manga-halftone', W, SUB_TOP);
+        ctx.restore();
+
+        // 4) 四种漫画专属转场
+        stage.renderTransitions(t, cuts);
+
+        // 5) 底部经典粗黑框白底漫画旁白字幕条
+        stage.renderSubtitle(t, TL, {nosub: NOSUB});
+      };
+
+      window.ready = true;
+      await window.seek(0);
+    }
+
+    init().catch((err) => {
+      console.error('[manga-halftone-template] init failed:', err);
+      throw err;
+    });
+  })();
+  </script>
+</body>
+</html>

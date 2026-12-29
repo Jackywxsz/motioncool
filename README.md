@@ -20,59 +20,93 @@
 
 <p align="center"><code>npx skills add Jackywxsz/motioncool</code></p>
 
-**MotionCool** 是一款讲解动画 Agent Skill。给它一段口播稿，选好画风，先看关键帧，再在本地导出无水印 MP4。
+**MotionCool** 是一款讲解动画 Agent Skill。给它一段口播稿，选好画风，先看关键帧，再在本地导出无水印 MP4。**6 款画风开源免费，Pro 在此基础上增加 7 款，共 13 套。**
 
 支持 **Claude Code / Codex / Cursor / Antigravity**。兼容 DeepSeek 等低门槛模型，搭配 Claude、Gemini 或 ChatGPT 效果更佳。
 
-## Free-3 · 开源免费 3 套
+## Free-6 · 6 款开源免费画风
 
-**16:9 横屏 · [MIT](LICENSE) · 零水印**。以下是官网芽仔样片的完整画面，点击可放大。芽仔仅供展示，安装后可选商用基础角色或纯图形。
+**16:9 横屏 · [MIT 许可](LICENSE)可商用 · 零水印**。安装后可选中性导览员或纯图形。样片中的芽仔是 Jacky 的个人 IP，仅供展示，不在 MIT 授权范围内。
 
-<img src="./assets/readme/paper-blue-sketch.webp" width="100%" alt="01 纸蓝手绘笔记 · 芽仔拿起蓝笔，划掉清单上的第一件事，进度条升至 100%">
-
-<p align="center">
-  <img src="./assets/readme/os-pop-collage.webp" width="410" alt="02 现代 OS 波普拼贴 · 芽仔站在立体键盘上，弹窗显示文件整理任务">
-  <img src="./assets/readme/pixel-rpg-quest.webp" width="410" alt="03 16-bit 像素 RPG · 芽仔跳进升级光柱，解锁四项习惯任务">
-</p>
-
-讲概念选[纸蓝手绘笔记](https://motioncool.dev/zh/styles/paper-blue-sketch)（[设计文档](library/styles/paper-blue-sketch/design.md)），演示工具选[现代 OS 波普拼贴](https://motioncool.dev/zh/styles/os-pop-collage)（[设计文档](library/styles/os-pop-collage/design.md)），把教程做成闯关任务选 [16-bit 像素 RPG](https://motioncool.dev/zh/styles/pixel-rpg-quest)（[设计文档](library/styles/pixel-rpg-quest/design.md)）。
-
-## Pro · 解锁全部 13 套画风
-
-**含上面 3 套开源画风和 10 套 Pro 画风，后续上新免费同步。** 旗舰画风「[温暖毛绒羊毛毡](https://motioncool.dev/zh/styles/plush-wool-felt)」把焦虑时的心理活动搬进驾驶舱。警报拉满，谁在掌舵？
-
-<img src="./assets/readme/plush-wool-felt.webp" width="100%" alt="04 温暖毛绒羊毛毡 · 芽仔紧握方向盘，针织座舱里亮起红色警报">
+<img src="./assets/readme/paper-blue-sketch.webp" width="100%" alt="纸蓝手绘笔记 · 芽仔拿起蓝笔，划掉清单上的第一件事，进度条升至 100%">
 
 <p align="center">
-  <img src="./assets/readme/little-prince-watercolor.webp" width="410" alt="05 小王子水彩绘本 · 怀表、星尘和芽仔的纸飞机">
-  <img src="./assets/readme/clay-miniature.webp" width="410" alt="06 软陶粘土微缩世界 · 芽仔转动齿轮，滚珠沿轨道前进">
+  <img src="./assets/readme/os-pop-collage.webp" width="410" alt="现代 OS 波普拼贴 · 芽仔站在立体键盘上，弹窗显示文件整理任务">
+  <img src="./assets/readme/pixel-rpg-quest.webp" width="410" alt="16-bit 像素 RPG · 芽仔跳进升级光柱，解锁四项习惯任务">
 </p>
+
+<img src="./assets/readme/neo-ink-editorial.webp" width="100%" alt="新中式留白水墨 · 芽仔用朱线和飞白标出唯一要事">
+
 <p align="center">
-  <img src="./assets/readme/manga-halftone.webp" width="410" alt="07 黑白网点漫画分镜 · 放射线和对白气泡衬托芽仔亮起的灯泡">
-  <img src="./assets/readme/retro-papercut.webp" width="410" alt="08 复古剪纸 · 纸鹤飞出层叠纸景，芽仔站在拱门前">
+  <img src="./assets/readme/manga-halftone.webp" width="410" alt="黑白网点漫画 · 放射线和对白气泡衬托芽仔亮起的灯泡">
+  <img src="./assets/readme/retro-papercut.webp" width="410" alt="深林纸雕剧场 · 纸鹤飞出层叠纸景，芽仔站在拱门前">
 </p>
+
+点击画风名称看有声样片，点击风格 ID 查看设计文档。
+
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="340" align="left">画风与有声样片</th>
+      <th width="330" align="left">风格 ID · 设计文档</th>
+      <th width="550" align="left">适用场景</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td align="left"><a href="https://motioncool.dev/zh/styles/paper-blue-sketch">纸蓝手绘笔记</a></td><td align="left"><a href="library/styles/paper-blue-sketch/design.md"><code>paper-blue-sketch</code></a></td><td align="left">逐笔画出概念和因果关系</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/zh/styles/os-pop-collage">现代 OS 波普拼贴</a></td><td align="left"><a href="library/styles/os-pop-collage/design.md"><code>os-pop-collage</code></a></td><td align="left">用窗口和弹窗演示软件操作</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/zh/styles/pixel-rpg-quest">16-bit 像素 RPG</a></td><td align="left"><a href="library/styles/pixel-rpg-quest/design.md"><code>pixel-rpg-quest</code></a></td><td align="left">把分步教程做成闯关任务</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/zh/styles/neo-ink-editorial">新中式留白水墨</a></td><td align="left"><a href="library/styles/neo-ink-editorial/design.md"><code>neo-ink-editorial</code></a></td><td align="left">用留白和朱印突出一句核心观点</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/zh/styles/manga-halftone">黑白网点漫画</a></td><td align="left"><a href="library/styles/manga-halftone/design.md"><code>manga-halftone</code></a></td><td align="left">用分镜和速度线讲反转</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/zh/styles/retro-papercut">深林纸雕剧场</a></td><td align="left"><a href="library/styles/retro-papercut/design.md"><code>retro-papercut</code></a></td><td align="left">逐层展开纸景，拆解一个难题</td></tr>
+  </tbody>
+</table>
+
+## Pro · 新增 7 款进阶画风，解锁全部 13 套
+
+**含 6 款开源免费画风和 7 款 Pro 进阶画风，后续上新免费同步。** 在「温暖毛绒羊毛毡」里，焦虑变成了驾驶舱里闪烁的红灯。警报拉满，谁在掌舵？
+
+<img src="./assets/readme/plush-wool-felt.webp" width="100%" alt="温暖毛绒羊毛毡 · 芽仔紧握方向盘，针织座舱里亮起红色警报">
+
 <p align="center">
-  <img src="./assets/readme/neo-ink-editorial.webp" width="410" alt="09 新中式留白水墨 · 芽仔用朱线和飞白标出唯一要事">
-  <img src="./assets/readme/surreal-collage.webp" width="410" alt="10 超现实拼贴 · 芽仔、巨大眼睛与秒表记录视线停留时间">
+  <img src="./assets/readme/clay-miniature.webp" width="410" alt="软陶微缩 · 芽仔转动齿轮，滚珠沿轨道前进">
+  <img src="./assets/readme/little-prince-watercolor.webp" width="410" alt="小王子水彩绘本 · 怀表、星尘和芽仔的纸飞机">
 </p>
 
-上图依次为[小王子水彩绘本](https://motioncool.dev/zh/styles/little-prince-watercolor)、[软陶粘土微缩世界](https://motioncool.dev/zh/styles/clay-miniature)、[黑白网点漫画分镜](https://motioncool.dev/zh/styles/manga-halftone)、[复古剪纸](https://motioncool.dev/zh/styles/retro-papercut)、[新中式留白水墨](https://motioncool.dev/zh/styles/neo-ink-editorial)、[超现实拼贴](https://motioncool.dev/zh/styles/surreal-collage)。
+<img src="./assets/readme/surreal-collage.webp" width="100%" alt="画廊丝网蒙太奇 · 芽仔、巨大眼睛与秒表记录视线停留时间">
 
-**v2.11 上新** · 13 套精选艺术风格世界由 Free-3 开源的 3 套与 Pro 专属的 10 套组成：第 11 套 [博物馆九宫格漫画](https://motioncool.dev/zh/styles/museum-comic-grid) 专为 9:16 竖屏制作；第 12 套 [瑞士立体杂志 3D](https://motioncool.dev/zh/styles/studio-kinetic) 与全新第 13 套 [立体纸雕弹出书 3D](https://motioncool.dev/zh/styles/popup-theater-3d) 为原生 16:9 3D 旗舰风格，全系支持单段热重渲与原创日光策展审片台。官网可观看全部 13 套画风的完整有声样片。
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="340" align="left">画风与有声样片</th>
+      <th width="330" align="left">风格 ID</th>
+      <th width="550" align="left">适用场景</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td align="left"><a href="https://motioncool.dev/zh/styles/popup-theater-3d">立体纸雕弹出书 3D</a></td><td align="left"><code>popup-theater-3d</code></td><td align="left">翻开立体书讲解章节和故事</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/zh/styles/museum-comic-grid">9:16 博物馆九宫格漫画</a></td><td align="left"><code>museum-comic-grid</code></td><td align="left">竖屏科普，逐格看展品细节</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/zh/styles/plush-wool-felt">温暖毛绒羊毛毡</a></td><td align="left"><code>plush-wool-felt</code></td><td align="left">用柔软的针织场景讲情绪故事</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/zh/styles/clay-miniature">软陶微缩</a></td><td align="left"><code>clay-miniature</code></td><td align="left">用微缩道具演示产品原理</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/zh/styles/little-prince-watercolor">小王子水彩绘本</a></td><td align="left"><code>little-prince-watercolor</code></td><td align="left">用水彩插画讲个人经历</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/zh/styles/surreal-collage">画廊丝网蒙太奇</a></td><td align="left"><code>surreal-collage</code></td><td align="left">拼接意象，表达抽象观点</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev/zh/styles/studio-kinetic">瑞士立体杂志 3D</a></td><td align="left"><code>studio-kinetic</code></td><td align="left">用立体杂志版式对比数据</td></tr>
+  </tbody>
+</table>
 
-### Free-3 与 Pro 怎么选
+### Free-6 与 Pro 怎么选
 
 <table width="100%">
   <thead>
     <tr>
       <th width="220" align="left">对比项目</th>
-      <th width="500" align="left">Free-3</th>
+      <th width="500" align="left">Free-6</th>
       <th width="500" align="left"><a href="https://motioncool.dev/zh/pro">Pro</a></th>
     </tr>
   </thead>
   <tbody>
-    <tr><td align="left">画风</td><td align="left">3 套</td><td align="left">13 套画风（Free-3 3 套 + Pro 10 套），后续上新免费同步</td></tr>
-    <tr><td align="left">画幅</td><td align="left">16:9</td><td align="left">前 10 套支持 16:9 / 4:3 / 3:4，博物馆九宫格漫画支持 9:16，双 3D 旗舰为原生 16:9</td></tr>
+    <tr><td align="left">画风</td><td align="left">6 款开源免费</td><td align="left">13 套（6 款开源免费 + 7 款 Pro 进阶），后续上新免费同步</td></tr>
+    <tr><td align="left">画幅</td><td align="left">16:9</td><td align="left">博物馆九宫格漫画为 9:16，两款 3D 画风为原生 16:9，其余支持 16:9 / 4:3 / 3:4</td></tr>
     <tr><td align="left">角色</td><td align="left">中性导览员或纯图形</td><td align="left">两种模式，另附自有 IP 替换指南</td></tr>
     <tr><td align="left">审片与重渲</td><td align="left">原创日光策展审片台、480px 字号检查与单段热重渲</td><td align="left">全系（含双 3D）单段热重渲、多画幅策展审片与实景自动抠图</td></tr>
     <tr><td align="left">价格</td><td align="left">MIT 免费</td><td align="left">早鸟 ¥59 / $9.9，一次买断</td></tr>
@@ -121,7 +155,7 @@ node "$run" "$page" \
   --check-determinism
 ```
 
-打开 `review/` 下两组图片，查看原帧和 `*_480宽检查.png`。终端应显示三个时刻全部通过。换画风时，把 `style` 改为 `os-pop-collage` 或 `pixel-rpg-quest` 后重跑整段。
+打开 `review/` 下两组图片，查看原帧和 `*_480宽检查.png`。终端应显示三个时刻全部通过。换画风时，把 `style` 改为上表中任一免费风格 ID，例如 `neo-ink-editorial`，再重跑整段。
 
 ## 角色使用
 
@@ -137,7 +171,7 @@ node "$run" "$page" \
     </tr>
   </thead>
   <tbody>
-    <tr><td align="left"><a href="https://motioncool.dev">MotionCool 官网</a></td><td align="left">试看全部 13 套画风有声样片（含双 3D 旗舰与 9:16 竖屏新作）</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev">MotionCool 官网</a></td><td align="left">观看全部 13 套有声样片，比较 6 款免费画风与 7 款 Pro 进阶画风</td></tr>
     <tr><td align="left"><a href="https://motioncool.dev/zh/pro">解锁 Pro</a> · <a href="https://motioncool.dev/en/pro">英文版</a></td><td align="left">早鸟 ¥59 / $9.9 一次买断</td></tr>
     <tr><td align="left"><a href="https://www.jackywxsz.club">Jacky 官网</a></td><td align="left">加入 AI 无限生长星球</td></tr>
     <tr><td align="left">微信 <strong>jackywxsz</strong></td><td align="left">备注 <strong>MotionCool</strong>，交流使用或咨询品牌专属 IP 与画风定制</td></tr>
@@ -149,7 +183,7 @@ node "$run" "$page" \
 
 ## 许可与声明
 
-[MIT 许可](LICENSE) 仅适用于仓库源代码、Free-3 模板、内置程序绘制的中性角色（`character-slot.js`）及合成音效。
+[MIT 许可](LICENSE) 仅适用于仓库源代码、Free-6 模板、内置程序绘制的中性角色（`character-slot.js`）及合成音效。
 
 **芽仔、`assets/readme/` 下的全部展示图片和动画，以及 MotionCool 品牌标识和徽标均归 Jacky 独家所有，保留所有权利。** 这些内容不在 MIT 许可范围内，不得商用、复制为角色素材或再分发。
 

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "style": "manga-halftone",
+  "mattingModel": "ZhengPeng7/BiRefNet-matting",
+  "mattingLicense": "MIT",
+  "decontamination": "neutral-gray-physical-unmix+ink-edge-tighten+zero-dirty-rgb",
+  "propCount": 8,
+  "totalBytes": 556293,
+  "props": {
+    "monitor": {
+      "src": "monitor.png",
+      "category": "prop",
+      "width": 272,
+      "height": 279,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9677
+      },
+      "bytes": 94700
+    },
+    "shower_steam": {
+      "src": "shower_steam.png",
+      "category": "prop",
+      "width": 266,
+      "height": 286,
+      "anchor": {
+        "x": 0.22,
+        "y": 0.12
+      },
+      "bytes": 87270
+    },
+    "breaker_box": {
+      "src": "breaker_box.png",
+      "category": "prop",
+      "width": 195,
+      "height": 300,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "bytes": 94312
+    },
+    "breaker_lever": {
+      "src": "breaker_lever.png",
+      "category": "part",
+      "width": 213,
+      "height": 254,
+      "anchor": {
+        "x": 0.2142,
+        "y": 0.8103
+      },
+      "bytes": 46261
+    },
+    "lightbulb": {
+      "src": "lightbulb.png",
+      "category": "prop",
+      "width": 268,
+      "height": 307,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "bytes": 65751
+    },
+    "puzzle_a": {
+      "src": "puzzle_a.png",
+      "category": "prop",
+      "width": 258,
+      "height": 222,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "bytes": 57842
+    },
+    "puzzle_b": {
+      "src": "puzzle_b.png",
+      "category": "prop",
+      "width": 228,
+      "height": 248,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "bytes": 53961
+    },
+    "studio_desk": {
+      "src": "studio_desk.png",
+      "category": "prop",
+      "width": 307,
+      "height": 221,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9593
+      },
+      "bytes": 56196
+    }
+  }
+}

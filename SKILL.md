@@ -1,17 +1,17 @@
 ---
 name: motioncool
-description: 开源全画布讲解动画 Skill：内置 paper-blue-sketch（纸蓝手绘笔记）、os-pop-collage（现代 OS 波普拼贴）与 pixel-rpg-quest（16-bit 像素 RPG）3 套一等全画布风格，支持 16:9 横版成片与 none（纯图形）/ neutral（原创可商用中性小导览员）角色模式。开箱跑通静帧确认、确定性校验与渲染质检。
+description: 开源全画布讲解动画 Skill，内置纸蓝手绘笔记、现代 OS 波普拼贴、16-bit 像素 RPG、新中式留白水墨、黑白网点漫画分镜与深林纸雕剧场 6 套风格。支持 16:9 横版、none（纯图形）与 neutral（中性导览员），可做静帧确认、确定性校验与渲染质检。
 metadata:
   version: "0.5.0"
   tier: "free"
-  styles: ["paper-blue-sketch","os-pop-collage","pixel-rpg-quest"]
+  styles: ["paper-blue-sketch","os-pop-collage","pixel-rpg-quest","neo-ink-editorial","manga-halftone","retro-papercut"]
   formats: ["h"]
   characterModes: ["none","neutral"]
 ---
 
 # MotionCool（开源免费版）
 
-全画布讲解动画 Skill（版本 `0.5.0`）：内置 **3 套一等全画布风格**，支持 `h`（16:9 横版，1920×1080），默认采用无版权风险的 `neutral` 中性导览角色，并可随时切换纯图形模式。
+全画布讲解动画 Skill（版本 `0.5.0`）：内置 **6 套一等全画布风格**，支持 `h`（16:9 横版，1920×1080），默认采用无版权风险的 `neutral` 中性导览角色，并可随时切换纯图形模式。
 
 ## 首次使用：1 分钟环境自检（可选）
 
@@ -23,13 +23,16 @@ node "$SK/library/tools/env-check.mjs"
 
 检查 Node.js 22+、`ffmpeg`/`ffprobe` 与本地 Chrome / Chromium；缺失项会直接给出安装命令，全部通过后即可开工。
 
-## 可用风格清单（共 3 套）
+## 可用风格清单（共 6 套）
 
 | 风格 | 气质与适用题材 | 核心资产 |
 |---|---|---|
 | `paper-blue-sketch`（纸蓝手绘笔记） | 暖纸白、逐笔描线、纸蓝/亮橙；适合概念拆解与复盘 | [说明](library/styles/paper-blue-sketch/design.md)、`template.html`、`engine.js` |
 | `os-pop-collage`（现代 OS 波普拼贴） | 点阵桌面、Mac 交通灯窗、3D 键盘；适合产品与 AI 工具拆解 | [说明](library/styles/os-pop-collage/design.md)、`template.html`、`engine.js` |
 | `pixel-rpg-quest`（16-bit 像素 RPG） | 暮蓝 Bayer、QUEST HUD、JRPG 对话字幕；适合步骤闯关教程 | [说明](library/styles/pixel-rpg-quest/design.md)、`template.html`、`engine.js` |
+| `neo-ink-editorial`（新中式留白水墨） | 宣纸留白、枯笔禅圆、朱砂方印；适合思维心法与方法论 | [说明](library/styles/neo-ink-editorial/design.md)、`template.html`、`engine.js` |
+| `manga-halftone`（黑白网点漫画分镜） | 斜切多格、45° 网点、速度线；适合反常识与快节奏拆解 | [说明](library/styles/manga-halftone/design.md)、`template.html`、`engine.js` |
+| `retro-papercut`（深林纸雕剧场） | 棉白暖纸、深松绿纸雕拱门、12fps 折纸/卡槽/火漆；适合知识口播与痛点剖析 | [说明](library/styles/retro-papercut/design.md)、`template.html`、`engine.js` |
 
 ## 轻量两拍确认工作流（从需求到成片只停两次）
 
@@ -37,7 +40,7 @@ node "$SK/library/tools/env-check.mjs"
 
 附本地主物缩略图和署名，**把用户没说清的选项合并在一条简短消息里一次问清**（用户开场已说明的项直接带入，不重复追问；无人值守/自动模式按合理默认推进并记录）：
 
-1. **风格**：上方 3 选 1；
+1. **风格**：上方 6 选 1；
 2. **画幅**：`h`（16:9 横版，1920×1080）；
 3. **角色模式**：`neutral` 默认导览员 / `none` 纯图形；
 4. **声音与字幕**：自有口播音频 / 无声演示 / AI 配音；字幕烧进画面还是导出一版无字幕（`--nosub`）给剪映用。若需调用付费 TTS API，**在此直接一并报出预估费用**，后续不再单独停顿问费用。
@@ -78,8 +81,8 @@ node "$T/director-board.mjs" "$P/index.html" --final
 
 ## 升级 MotionCool Pro
 
-免费版开放 **3 套全画布风格** 与 **16:9 横版**。MotionCool Pro 包含：
-- 全套 **13 套全画布风格**；
+免费版开放 **6 套全画布风格** 与 **16:9 横版**，MIT 开源许可，可商用。MotionCool Pro 包含：
+- 全套 **13 套全画布风格**（6 款开源免费 + 7 款 Pro 进阶）；
 - 完整 **四画幅输出**（`h` 16:9 横版 / `h43` 4:3 图文横版 / `v34` 3:4 竖版 / `v916` 9:16 竖屏短视频）；
 - **`custom` 自有角色插槽** 与 2 分钟拖图 / 一句话换 IP 指南。
 - 官网：<https://motioncool.dev>
