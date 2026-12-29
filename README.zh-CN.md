@@ -33,19 +33,19 @@ Turn a voiceover script into a polished animated explainer.
 <table width="100%">
   <tr>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/zh/styles/paper-blue-sketch"><img src="assets/readme/paper-blue-sketch.webp" width="100%" alt="纸蓝手绘笔记"></a><br>
+      <a href="https://motioncool.dev/zh/styles/paper-blue-sketch"><img src="assets/readme/loops/paper-blue-sketch.webp" width="100%" alt="纸蓝手绘笔记"></a><br>
       <strong>纸蓝手绘笔记</strong> <code>MIT</code><br>
       逐笔画出概念和因果关系<br>
       <a href="library/styles/paper-blue-sketch/design.md">设计文档</a>
     </td>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/zh/styles/os-pop-collage"><img src="assets/readme/os-pop-collage.webp" width="100%" alt="现代 OS 波普拼贴"></a><br>
+      <a href="https://motioncool.dev/zh/styles/os-pop-collage"><img src="assets/readme/loops/os-pop-collage.webp" width="100%" alt="现代 OS 波普拼贴"></a><br>
       <strong>现代 OS 波普拼贴</strong> <code>MIT</code><br>
       用窗口和弹窗演示软件操作<br>
       <a href="library/styles/os-pop-collage/design.md">设计文档</a>
     </td>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/zh/styles/pixel-rpg-quest"><img src="assets/readme/pixel-rpg-quest.webp" width="100%" alt="16-bit 像素 RPG"></a><br>
+      <a href="https://motioncool.dev/zh/styles/pixel-rpg-quest"><img src="assets/readme/loops/pixel-rpg-quest.webp" width="100%" alt="16-bit 像素 RPG"></a><br>
       <strong>16-bit 像素 RPG</strong> <code>MIT</code><br>
       把分步教程做成闯关任务<br>
       <a href="library/styles/pixel-rpg-quest/design.md">设计文档</a>
@@ -53,19 +53,19 @@ Turn a voiceover script into a polished animated explainer.
   </tr>
   <tr>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/zh/styles/retro-papercut"><img src="assets/readme/retro-papercut.webp" width="100%" alt="深林纸雕剧场"></a><br>
+      <a href="https://motioncool.dev/zh/styles/retro-papercut"><img src="assets/readme/loops/retro-papercut.webp" width="100%" alt="深林纸雕剧场"></a><br>
       <strong>深林纸雕剧场</strong> <code>MIT</code><br>
       逐层展开纸景，拆解一个难题<br>
       <a href="library/styles/retro-papercut/design.md">设计文档</a>
     </td>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/zh/styles/neo-ink-editorial"><img src="assets/readme/neo-ink-editorial.webp" width="100%" alt="新中式留白水墨"></a><br>
+      <a href="https://motioncool.dev/zh/styles/neo-ink-editorial"><img src="assets/readme/loops/neo-ink-editorial.webp" width="100%" alt="新中式留白水墨"></a><br>
       <strong>新中式留白水墨</strong> <code>MIT</code><br>
       用留白和朱印突出一句核心观点<br>
       <a href="library/styles/neo-ink-editorial/design.md">设计文档</a>
     </td>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/zh/styles/manga-halftone"><img src="assets/readme/manga-halftone.webp" width="100%" alt="黑白网点漫画"></a><br>
+      <a href="https://motioncool.dev/zh/styles/manga-halftone"><img src="assets/readme/loops/manga-halftone.webp" width="100%" alt="黑白网点漫画"></a><br>
       <strong>黑白网点漫画</strong> <code>MIT</code><br>
       用分镜和速度线讲反转<br>
       <a href="library/styles/manga-halftone/design.md">设计文档</a>
@@ -78,7 +78,7 @@ Turn a voiceover script into a polished animated explainer.
 **含 6 款开源免费画风和 7 款 Pro 进阶画风，后续上新免费同步。** 在瑞士立体杂志里，镜头沿着蓝线从立体字移向相机。翻开纸雕书，拱廊和钟楼从书页上立起来。
 
 <p align="center">
-      <a href="https://motioncool.dev/zh/styles/studio-kinetic"><img src="assets/readme/studio-kinetic.webp" width="480" alt="瑞士立体杂志 3D"></a><br>
+      <a href="https://motioncool.dev/zh/styles/studio-kinetic"><img src="assets/readme/loops/studio-kinetic.webp" width="480" alt="瑞士立体杂志 3D"></a><br>
       <strong>瑞士立体杂志 3D</strong> <code>主推</code><br>
       用立体杂志版式对比数据<br>
       <a href="https://motioncool.dev/zh/pro">获取 Pro</a>
@@ -87,19 +87,19 @@ Turn a voiceover script into a polished animated explainer.
 <table width="100%">
   <tr>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/zh/styles/popup-theater-3d"><img src="assets/readme/popup-theater-3d.webp" width="100%" alt="立体纸雕弹出书 3D"></a><br>
+      <a href="https://motioncool.dev/zh/styles/popup-theater-3d"><img src="assets/readme/loops/popup-theater-3d.webp" width="100%" alt="立体纸雕弹出书 3D"></a><br>
       <strong>立体纸雕弹出书 3D</strong> <code>NEW</code><br>
       翻开立体书讲解章节和故事<br>
       <a href="https://motioncool.dev/zh/pro">获取 Pro</a>
     </td>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/zh/styles/plush-wool-felt"><img src="assets/readme/plush-wool-felt.webp" width="100%" alt="温暖毛绒羊毛毡"></a><br>
+      <a href="https://motioncool.dev/zh/styles/plush-wool-felt"><img src="assets/readme/loops/plush-wool-felt.webp" width="100%" alt="温暖毛绒羊毛毡"></a><br>
       <strong>温暖毛绒羊毛毡</strong> <code>Pro</code><br>
       用柔软的针织场景讲情绪故事<br>
       <a href="https://motioncool.dev/zh/pro">获取 Pro</a>
     </td>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/zh/styles/clay-miniature"><img src="assets/readme/clay-miniature.webp" width="100%" alt="软陶微缩"></a><br>
+      <a href="https://motioncool.dev/zh/styles/clay-miniature"><img src="assets/readme/loops/clay-miniature.webp" width="100%" alt="软陶微缩"></a><br>
       <strong>软陶微缩</strong> <code>Pro</code><br>
       用微缩道具演示产品原理<br>
       <a href="https://motioncool.dev/zh/pro">获取 Pro</a>
@@ -107,19 +107,19 @@ Turn a voiceover script into a polished animated explainer.
   </tr>
   <tr>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/zh/styles/little-prince-watercolor"><img src="assets/readme/little-prince-watercolor.webp" width="100%" alt="小王子水彩绘本"></a><br>
+      <a href="https://motioncool.dev/zh/styles/little-prince-watercolor"><img src="assets/readme/loops/little-prince-watercolor.webp" width="100%" alt="小王子水彩绘本"></a><br>
       <strong>小王子水彩绘本</strong> <code>Pro</code><br>
       用水彩插画讲个人经历<br>
       <a href="https://motioncool.dev/zh/pro">获取 Pro</a>
     </td>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/zh/styles/surreal-collage"><img src="assets/readme/surreal-collage.webp" width="100%" alt="画廊丝网蒙太奇"></a><br>
+      <a href="https://motioncool.dev/zh/styles/surreal-collage"><img src="assets/readme/loops/surreal-collage.webp" width="100%" alt="画廊丝网蒙太奇"></a><br>
       <strong>画廊丝网蒙太奇</strong> <code>Pro</code><br>
       拼接意象，表达抽象观点<br>
       <a href="https://motioncool.dev/zh/pro">获取 Pro</a>
     </td>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/zh/styles/museum-comic-grid"><img src="assets/readme/museum-comic-grid.webp" width="32%" alt="9:16 博物馆九宫格漫画"></a><br>
+      <a href="https://motioncool.dev/zh/styles/museum-comic-grid"><img src="assets/readme/loops/museum-comic-grid.webp" width="32%" alt="9:16 博物馆九宫格漫画"></a><br>
       <strong>9:16 博物馆九宫格漫画</strong> <code>Pro</code><br>
       竖屏科普，逐格看展品细节<br>
       <a href="https://motioncool.dev/zh/pro">获取 Pro</a>
@@ -212,9 +212,10 @@ node "$run" "$page" \
   </tbody>
 </table>
 
-微信 jackywxsz（备注 MotionCool）
-
-<!-- wechat-qr-slot: assets/readme/wechat-qr.png -->
+<p align="center">
+  <img src="assets/readme/wechat-qr.png" width="180" alt="Jacky 的微信二维码"><br>
+  扫码加微信 <code>jackywxsz</code>（备注 <strong>MotionCool</strong>，交流使用或咨询品牌专属 IP 与画风定制）
+</p>
 
 安装、交付与使用支持请联系 [support@motioncool.dev](mailto:support@motioncool.dev)。
 
