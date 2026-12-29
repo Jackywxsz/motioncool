@@ -35,19 +35,19 @@ It works with **Claude Code, Codex, Cursor and Antigravity**. You can start with
 <table width="100%">
   <tr>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/en/styles/paper-blue-sketch"><img src="assets/readme/paper-blue-sketch.webp" width="100%" alt="Paper Blue Sketch"></a><br>
+      <a href="https://motioncool.dev/en/styles/paper-blue-sketch"><img src="assets/readme/loops/paper-blue-sketch.webp" width="100%" alt="Paper Blue Sketch"></a><br>
       <strong>Paper Blue Sketch</strong> <code>MIT</code><br>
       Map cause and effect<br>
       <a href="library/styles/paper-blue-sketch/design.md">Design notes</a>
     </td>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/en/styles/os-pop-collage"><img src="assets/readme/os-pop-collage.webp" width="100%" alt="Modern OS Pop Collage"></a><br>
+      <a href="https://motioncool.dev/en/styles/os-pop-collage"><img src="assets/readme/loops/os-pop-collage.webp" width="100%" alt="Modern OS Pop Collage"></a><br>
       <strong>Modern OS Pop Collage</strong> <code>MIT</code><br>
       Demo an app<br>
       <a href="library/styles/os-pop-collage/design.md">Design notes</a>
     </td>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/en/styles/pixel-rpg-quest"><img src="assets/readme/pixel-rpg-quest.webp" width="100%" alt="16-bit Pixel RPG"></a><br>
+      <a href="https://motioncool.dev/en/styles/pixel-rpg-quest"><img src="assets/readme/loops/pixel-rpg-quest.webp" width="100%" alt="16-bit Pixel RPG"></a><br>
       <strong>16-bit Pixel RPG</strong> <code>MIT</code><br>
       Teach through quests<br>
       <a href="library/styles/pixel-rpg-quest/design.md">Design notes</a>
@@ -55,19 +55,19 @@ It works with **Claude Code, Codex, Cursor and Antigravity**. You can start with
   </tr>
   <tr>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/en/styles/retro-papercut"><img src="assets/readme/retro-papercut.webp" width="100%" alt="Forest Paper Diorama Theater"></a><br>
+      <a href="https://motioncool.dev/en/styles/retro-papercut"><img src="assets/readme/loops/retro-papercut.webp" width="100%" alt="Forest Paper Diorama Theater"></a><br>
       <strong>Forest Paper Diorama Theater</strong> <code>MIT</code><br>
       Reveal each layer<br>
       <a href="library/styles/retro-papercut/design.md">Design notes</a>
     </td>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/en/styles/neo-ink-editorial"><img src="assets/readme/neo-ink-editorial.webp" width="100%" alt="Neo Ink Editorial"></a><br>
+      <a href="https://motioncool.dev/en/styles/neo-ink-editorial"><img src="assets/readme/loops/neo-ink-editorial.webp" width="100%" alt="Neo Ink Editorial"></a><br>
       <strong>Neo Ink Editorial</strong> <code>MIT</code><br>
       Highlight one idea<br>
       <a href="library/styles/neo-ink-editorial/design.md">Design notes</a>
     </td>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/en/styles/manga-halftone"><img src="assets/readme/manga-halftone.webp" width="100%" alt="Manga Halftone"></a><br>
+      <a href="https://motioncool.dev/en/styles/manga-halftone"><img src="assets/readme/loops/manga-halftone.webp" width="100%" alt="Manga Halftone"></a><br>
       <strong>Manga Halftone</strong> <code>MIT</code><br>
       Build a plot twist<br>
       <a href="library/styles/manga-halftone/design.md">Design notes</a>
@@ -80,7 +80,7 @@ It works with **Claude Code, Codex, Cursor and Antigravity**. You can start with
 **Pro includes all 6 free styles, 7 exclusive styles and future releases at no extra cost.** In Studio Kinetic, the camera follows a blue line from raised lettering to a 3D camera model. Turn a page in Pop-Up Theater and watch arches and a clock tower rise from the paper.
 
 <p align="center">
-      <a href="https://motioncool.dev/en/styles/studio-kinetic"><img src="assets/readme/studio-kinetic.webp" width="480" alt="Studio Kinetic 3D"></a><br>
+      <a href="https://motioncool.dev/en/styles/studio-kinetic"><img src="assets/readme/loops/studio-kinetic.webp" width="480" alt="Studio Kinetic 3D"></a><br>
       <strong>Studio Kinetic 3D</strong> <code>TOP</code><br>
       Compare data in a 3D magazine spread<br>
       <a href="https://motioncool.dev/en/pro">Get Pro</a>
@@ -89,19 +89,19 @@ It works with **Claude Code, Codex, Cursor and Antigravity**. You can start with
 <table width="100%">
   <tr>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/en/styles/popup-theater-3d"><img src="assets/readme/popup-theater-3d.webp" width="100%" alt="Pop-Up Theater 3D"></a><br>
+      <a href="https://motioncool.dev/en/styles/popup-theater-3d"><img src="assets/readme/loops/popup-theater-3d.webp" width="100%" alt="Pop-Up Theater 3D"></a><br>
       <strong>Pop-Up Theater 3D</strong> <code>NEW</code><br>
       Open a new chapter<br>
       <a href="https://motioncool.dev/en/pro">Get Pro</a>
     </td>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/en/styles/plush-wool-felt"><img src="assets/readme/plush-wool-felt.webp" width="100%" alt="Warm Plush Wool Felt"></a><br>
+      <a href="https://motioncool.dev/en/styles/plush-wool-felt"><img src="assets/readme/loops/plush-wool-felt.webp" width="100%" alt="Warm Plush Wool Felt"></a><br>
       <strong>Warm Plush Wool Felt</strong> <code>Pro</code><br>
       Tell a warm story<br>
       <a href="https://motioncool.dev/en/pro">Get Pro</a>
     </td>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/en/styles/clay-miniature"><img src="assets/readme/clay-miniature.webp" width="100%" alt="Clay Miniature"></a><br>
+      <a href="https://motioncool.dev/en/styles/clay-miniature"><img src="assets/readme/loops/clay-miniature.webp" width="100%" alt="Clay Miniature"></a><br>
       <strong>Clay Miniature</strong> <code>Pro</code><br>
       Show how it works<br>
       <a href="https://motioncool.dev/en/pro">Get Pro</a>
@@ -109,19 +109,19 @@ It works with **Claude Code, Codex, Cursor and Antigravity**. You can start with
   </tr>
   <tr>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/en/styles/little-prince-watercolor"><img src="assets/readme/little-prince-watercolor.webp" width="100%" alt="Little Prince Watercolor"></a><br>
+      <a href="https://motioncool.dev/en/styles/little-prince-watercolor"><img src="assets/readme/loops/little-prince-watercolor.webp" width="100%" alt="Little Prince Watercolor"></a><br>
       <strong>Little Prince Watercolor</strong> <code>Pro</code><br>
       Illustrate a memoir<br>
       <a href="https://motioncool.dev/en/pro">Get Pro</a>
     </td>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/en/styles/surreal-collage"><img src="assets/readme/surreal-collage.webp" width="100%" alt="Gallery Silkscreen Montage"></a><br>
+      <a href="https://motioncool.dev/en/styles/surreal-collage"><img src="assets/readme/loops/surreal-collage.webp" width="100%" alt="Gallery Silkscreen Montage"></a><br>
       <strong>Gallery Silkscreen Montage</strong> <code>Pro</code><br>
       Create a metaphor<br>
       <a href="https://motioncool.dev/en/pro">Get Pro</a>
     </td>
     <td width="33%" align="center" valign="top">
-      <a href="https://motioncool.dev/en/styles/museum-comic-grid"><img src="assets/readme/museum-comic-grid.webp" width="32%" alt="9:16 Museum Comic Grid"></a><br>
+      <a href="https://motioncool.dev/en/styles/museum-comic-grid"><img src="assets/readme/loops/museum-comic-grid.webp" width="32%" alt="9:16 Museum Comic Grid"></a><br>
       <strong>9:16 Museum Comic Grid</strong> <code>Pro</code><br>
       Tour exhibits in 9:16<br>
       <a href="https://motioncool.dev/en/pro">Get Pro</a>
@@ -214,9 +214,10 @@ Both editions include a neutral guide for commercial use (`neutral`) and a graph
   </tbody>
 </table>
 
-<!-- wechat-qr-slot: assets/readme/wechat-qr.png -->
-
-微信 jackywxsz（备注 MotionCool）
+<p align="center">
+  <img src="assets/readme/wechat-qr.png" width="180" alt="Jacky’s WeChat QR code"><br>
+  Scan on WeChat <code>jackywxsz</code> (note <strong>MotionCool</strong> for usage chat or custom IP &amp; art styles)
+</p>
 
 For installation, delivery or usage support, email [support@motioncool.dev](mailto:support@motioncool.dev).
 
