@@ -7,7 +7,7 @@ Turn a voiceover script into a polished animated explainer.<br>
 
 > **中文用户请看这里：[完整中文说明 README.zh-CN.md](README.zh-CN.md)**
 
-<a href="https://motioncool.dev/en"><img src="assets/readme/cover.webp" width="100%" alt="MotionCool · 13 animated style previews"></a>
+<a href="https://motioncool.dev/en"><img src="assets/readme/cover-v212.webp" width="100%" alt="MotionCool · 14 animated style previews"></a>
 
 <p align="center">
   <a href="https://motioncool.dev/en"><strong>MotionCool Official Website</strong></a> ·
@@ -19,12 +19,12 @@ Turn a voiceover script into a polished animated explainer.<br>
 
 
 <p align="center">
-  <a href="https://motioncool.dev/en"><strong>▶ Watch all 13 art styles with sound</strong></a>
+  <a href="https://motioncool.dev/en"><strong>▶ Watch all 14 art styles with sound</strong></a>
 </p>
 
 <p align="center"><code>npx skills add Jackywxsz/motioncool</code></p>
 
-**MotionCool** is an agent skill for animated explainers. Give your agent a voiceover script, pick a style, review key frames, then export a watermark-free MP4 locally. **Start with 6 free open-source styles. Pro adds 7 exclusive styles for a total of 13.**
+**MotionCool** is an agent skill for animated explainers. Give your agent a voiceover script, pick a style, review key frames, then export a watermark-free MP4 locally. **Start with 6 free open-source styles. Pro adds 8 exclusive styles for a total of 14.**
 
 It works with **Claude Code, Codex, Cursor and Antigravity**. You can start with an accessible model like DeepSeek. For best results, try Claude, Gemini or ChatGPT.
 
@@ -75,22 +75,34 @@ It works with **Claude Code, Codex, Cursor and Antigravity**. You can start with
   </tr>
 </table>
 
-## Pro · 7 exclusive styles, 13 in total
+## Pro · 8 exclusives, 14 styles total
 
-**Pro includes all 6 free styles, 7 exclusive styles and future releases at no extra cost.** In Studio Kinetic, the camera follows a blue line from raised lettering to a 3D camera model. Turn a page in Pop-Up Theater and watch arches and a clock tower rise from the paper.
+**Pro includes all 6 free styles, 8 exclusive styles and future releases at no extra cost.** In Studio Kinetic, the camera follows a blue line from raised lettering to a 3D camera model. In Ink-Line Theater, a stack of cardboard bots unfolds into a team working side by side.
 
-<p align="center">
-      <a href="https://motioncool.dev/en/styles/studio-kinetic"><img src="assets/readme/loops/studio-kinetic.webp" width="480" alt="Studio Kinetic 3D"></a><br>
-      <strong>Studio Kinetic 3D</strong> <code>TOP</code><br>
+<table width="100%">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="https://motioncool.dev/en/styles/studio-kinetic"><img src="assets/readme/loops/studio-kinetic.webp" width="100%" alt="Studio Kinetic 3D"></a><br>
+      <strong>Studio Kinetic 3D</strong><br>
+      <code>TOP</code><br>
       Compare data in a 3D magazine spread<br>
       <a href="https://motioncool.dev/en/pro">Get Pro</a>
-</p>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="https://motioncool.dev/en/styles/ink-line-theater"><img src="assets/readme/loops/ink-line-theater.webp" width="100%" alt="Ink-Line Theater"></a><br>
+      <strong>Ink-Line Theater</strong><br>
+      <code>NEW</code><br>
+      Show how a team divides the work<br>
+      <a href="https://motioncool.dev/en/pro">Get Pro</a>
+    </td>
+  </tr>
+</table>
 
 <table width="100%">
   <tr>
     <td width="33%" align="center" valign="top">
       <a href="https://motioncool.dev/en/styles/popup-theater-3d"><img src="assets/readme/loops/popup-theater-3d.webp" width="100%" alt="Pop-Up Theater 3D"></a><br>
-      <strong>Pop-Up Theater 3D</strong> <code>NEW</code><br>
+      <strong>Pop-Up Theater 3D</strong> <code>Pro</code><br>
       Open a new chapter<br>
       <a href="https://motioncool.dev/en/pro">Get Pro</a>
     </td>
@@ -140,10 +152,10 @@ It works with **Claude Code, Codex, Cursor and Antigravity**. You can start with
     </tr>
   </thead>
   <tbody>
-    <tr><td align="left">Styles</td><td align="left">6 open-source styles</td><td align="left">13 styles (6 free + 7 Pro exclusives), plus new releases at no extra cost</td></tr>
-    <tr><td align="left">Formats</td><td align="left">16:9</td><td align="left">9:16 for Museum Comic Grid, native 16:9 for both 3D styles, and 16:9, 4:3 or 3:4 for the rest</td></tr>
+    <tr><td align="left">Styles</td><td align="left">6 open-source styles</td><td align="left">14 styles (6 free + 8 Pro exclusives), plus new releases at no extra cost</td></tr>
+    <tr><td align="left">Formats</td><td align="left">16:9</td><td align="left">9:16 for Museum Comic Grid. Studio Kinetic 3D, Pop-Up Theater 3D and Ink-Line Theater use native 16:9. The other 10 styles support 16:9 / 4:3 / 3:4.</td></tr>
     <tr><td align="left">Characters</td><td align="left">Neutral guide or graphics only</td><td align="left">Both modes, plus a guide to using your own character</td></tr>
-    <tr><td align="left">Review & Rerender</td><td align="left">Sunlit curatorial review board, 480px check & hot rerender</td><td align="left">Per-shot hot rerender across all 13 styles (including 3D) & auto photo cutout</td></tr>
+    <tr><td align="left">Review & Rerender</td><td align="left">Sunlit curatorial review board, 480px check & hot rerender</td><td align="left">Per-shot hot rerender across all 14 styles (including 3D) & auto photo cutout</td></tr>
     <tr><td align="left">Price</td><td align="left">Free under MIT</td><td align="left">¥59 / $9.9 early bird, one-time payment</td></tr>
     <tr><td align="left">Delivery</td><td align="left">Install it yourself</td><td align="left">Automatic online delivery</td></tr>
   </tbody>
@@ -206,7 +218,7 @@ Both editions include a neutral guide for commercial use (`neutral`) and a graph
     </tr>
   </thead>
   <tbody>
-    <tr><td align="left"><a href="https://motioncool.dev">MotionCool</a></td><td align="left">Watch all 13 demos with sound to compare the 6 free styles and 7 Pro exclusives.</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev">MotionCool</a></td><td align="left">Watch all 14 demos with sound to compare the 6 free styles and 8 Pro exclusives.</td></tr>
     <tr><td align="left"><a href="https://motioncool.dev/en/pro">Get Pro</a> · <a href="https://motioncool.dev/zh/pro">Chinese site</a></td><td align="left">Pay once at the early bird price of ¥59 / $9.9.</td></tr>
     <tr><td align="left"><a href="https://www.jackywxsz.club">Jacky’s website</a></td><td align="left">Join Jacky’s AI creator community.</td></tr>
     <tr><td align="left">WeChat: <strong>jackywxsz</strong></td><td align="left">Add the note <strong>MotionCool</strong> for help or custom characters and styles.</td></tr>

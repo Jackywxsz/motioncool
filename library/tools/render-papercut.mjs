@@ -43,6 +43,17 @@ export const SFX_DEFAULT_GAIN_DB = Object.freeze({
   tick: -14,
 });
 
+// 内置 WAV 经默认高低通与淡入后的绝对峰值（秒）。短打击以瞬态起点为准。
+export const SFX_SYNC_OFFSET_SEC = Object.freeze({
+  whoosh: 0.262, swish: 0.137, 'paper-tear': 0.086, brush: 0.156,
+  pop: 0, tick: 0, thud: 0, ding: 0,
+});
+
+export function sfxStartSec({t, kind, syncOffset = SFX_SYNC_OFFSET_SEC[kind] ?? 0}) {
+  if (!Number.isFinite(syncOffset) || syncOffset < 0) throw new Error('SFX syncOffset 必须为非负秒数');
+  return Math.max(0, t - syncOffset);
+}
+
 /** 2-pass 响度标准化目标口径（全画布口播：-14 LUFS，真峰值 <= -2 dBTP）。 */
 export const LOUDNORM_TARGET = Object.freeze({I: -14, TP: -2, LRA: 11});
 
@@ -75,6 +86,7 @@ export const USAGE = `用法：
   --music-gain <dB>             配乐铺底电平微调（dB，默认 0，范围 [-20, 12]）
   --foley <style|off>           按画风染色，事件 x ∈ [0,1] 控制左右声像
   --sfx <sfx.json|auto|none>    卡点音效（默认 auto：读取页面 window.TL.sfx；可传 JSON 文件或 none 关闭）
+                                t（兼容 at）为视觉命中秒数，syncOffset 指定前导秒数，0 恢复按起点插入
   --media <media.json>          外置混合媒体声明 JSON（可选；未传时自动探测页面 window.TL.media 并确定性抽帧缓存）
   --no-loudnorm                 关闭成片 2-pass -14 LUFS / -2 dBTP 响度标准化
   -o, --out <out.mp4>           输出成片路径（默认 <页面目录>/<目录名>.mp4）
@@ -82,6 +94,9 @@ export const USAGE = `用法：
   --skip-richness               成片完成后跳过 richness.mjs 自动丰富度检查
   --strict                      若 richness 检查未达标则返回非 0 退出码
   --fps <n>                     帧率（默认 30；2.0 动画推荐 24）
+  --mb <N>                      每帧快门采样数（默认 1，常用 4 或 8，tmix 上限 1024）
+  --shutter <0..1>              快门占一帧的比例（默认 0.5，即 180°）
+  --workers <N>                 独立 Chrome 实例数（默认 1，最多 4，受 CPU 与帧数限制）
   --crf <n>                     H.264 CRF 质量参数（默认 18）
   --format <png|jpeg>           成片逐帧抓取格式（默认 png；带纸纹颗粒海报可传 jpeg 提速）
   --duration <秒>               手动指定片长（默认依次取 window.DURATION → window.TL.duration → 音频时长）
@@ -117,6 +132,9 @@ export function parseArgs(argv) {
     skipRichness: false,
     strict: false,
     fps: 30,
+    mb: 1,
+    shutter: 0.5,
+    workers: 1,
     crf: 18,
     format: 'png',
     ratio: null,
@@ -211,6 +229,19 @@ export function parseArgs(argv) {
         const v = Number(nextVal());
         if (!(v > 0 && v <= 120)) throw new Error(`--fps 必须在 (0, 120] 之间：${v}`);
         opts.fps = v;
+        break;
+      }
+      case '--mb':
+      case '--workers':
+      case '--shutter': {
+        const raw = nextVal();
+        const v = Number(raw);
+        if (a === '--shutter') {
+          if (!raw.trim() || !(v >= 0 && v <= 1)) throw new Error('--shutter 必须在 [0, 1] 之间');
+        } else if (!Number.isSafeInteger(v) || v < 1 || (a === '--mb' && v > 1024)) {
+          throw new Error(`${a} 必须为正整数${a === '--mb' ? '，最大 1024' : ''}`);
+        }
+        opts[a.slice(2)] = v;
         break;
       }
       case '--crf': {
@@ -461,7 +492,7 @@ export function loadSfxEvents(sfxOpt = 'auto', pageSfx = [], {from = 0, to = Inf
   for (let idx = 0; idx < raw.length; idx++) {
     const ev = raw[idx];
     if (!ev || typeof ev !== 'object') continue;
-    const at = Number(ev.at);
+    const at = Number(ev.t ?? ev.at);
     if (!Number.isFinite(at) || at < from || at >= to) continue;
     const kind = String(ev.kind ?? '').trim();
     if (!kind || !/^[a-z0-9-]+$/i.test(kind)) {
@@ -480,6 +511,7 @@ export function loadSfxEvents(sfxOpt = 'auto', pageSfx = [], {from = 0, to = Inf
       ...(ev.x === undefined ? {} : {x: ev.x}),
       at: round(at, 3),
       offsetSec: round(at - from, 3),
+      ...(ev.syncOffset === undefined ? {} : {syncOffset: ev.syncOffset}),
       kind,
       file,
       defaultGainDb: SFX_DEFAULT_GAIN_DB[kind] ?? -14,
@@ -665,7 +697,11 @@ export function buildAudioMix({
 
   sfxEvents.forEach((ev, i) => {
     ffArgs.push('-i', ev.file);
-    const delayMs = Math.max(0, Math.round(ev.offsetSec * 1000));
+    // 暖色 6.2 kHz 低通会把撕纸声最强脉冲移到第二次撕裂。
+    const warmTear = ev.kind === 'paper-tear' && foley === 'style' && /paper|felt|watercolor/.test(style);
+    const syncOffset = ev.syncOffset === undefined && warmTear ? 0.199 : ev.syncOffset;
+    const delayMs = Math.round(sfxStartSec({t: ev.offsetSec, kind: ev.kind, syncOffset}) * 1000);
+    ev.startSec = delayMs / 1000;
     // 默认 4ms 淡入、8ms 淡出、45Hz–11kHz。显式开启风格后仅改变淡入、高频和声像。
     filterParts.push(
       `[${nextIdx}:a]aresample=48000:resampler=soxr,aformat=sample_rates=48000:channel_layouts=stereo,highpass=f=45,${foleyFilter(style, ev.x, foley)},areverse,afade=t=in:st=0:d=0.008,areverse,volume=${ev.gainDb.toFixed(2)}dB,adelay=${delayMs}|${delayMs}[s${i}]`,
@@ -727,7 +763,7 @@ export function buildAudioMix({
     voiceLUFS,
     music: musicInfo,
     sfxCount: sfxEvents.length,
-    sfx: sfxEvents.map(({at, offsetSec, kind, gainDb}) => ({at, offsetSec, kind, gainDb})),
+    sfx: sfxEvents.map(({at, offsetSec, startSec, kind, gainDb}) => ({at, offsetSec, startSec, kind, gainDb})),
     loudnorm: loudnormInfo,
   };
 }
@@ -761,6 +797,8 @@ class CDPClient {
       ws.onopen = () => resolve();
       ws.onerror = (e) => reject(new Error(`连接 Chrome CDP 失败：${e.message || this.url}`));
       ws.onclose = () => {
+        reject(new Error('Chrome CDP 已关闭'));
+        for (const listener of this.listeners.slice()) listener.fn.onDisconnect?.();
         for (const p of this.pending.values()) p.reject(new Error('Chrome CDP 连接已断开'));
         this.pending.clear();
       };
@@ -782,6 +820,7 @@ class CDPClient {
   }
 
   send(method, params = {}, sessionId, timeoutMs = 60000) {
+    if (this.ws.readyState !== WebSocket.OPEN) return Promise.reject(new Error('Chrome CDP 已断开'));
     const id = ++this.seq;
     const msg = sessionId ? {id, method, params, sessionId} : {id, method, params};
     return new Promise((resolve, reject) => {
@@ -809,11 +848,17 @@ class CDPClient {
 
   once(method, session, timeoutMs = 60000) {
     return new Promise((resolve, reject) => {
-      const off = this.on(method, (p) => {
+      const done = (p) => {
         clearTimeout(timer);
         off();
         resolve(p);
-      }, session);
+      };
+      done.onDisconnect = () => {
+        clearTimeout(timer);
+        off();
+        reject(new Error('Chrome CDP 已断开'));
+      };
+      const off = this.on(method, done, session);
       const timer = setTimeout(() => {
         off();
         reject(new Error(`等待 ${method} 超时（${timeoutMs / 1000}s）`));
@@ -826,7 +871,21 @@ class CDPClient {
   }
 }
 
-async function launchChrome({chrome, gpu = false, width = DEFAULT_W, height = DEFAULT_H} = {}) {
+// 在等待调试端口前接管中断。仅终止本次创建的进程，由各自的 finally 回收目录。
+function stopOnAbort(proc, signal) {
+  if (!signal) return;
+  const stop = () => {
+    proc.kill('SIGTERM');
+    const force = setTimeout(() => proc.kill('SIGKILL'), 1500);
+    force.unref();
+    proc.once('close', () => clearTimeout(force));
+  };
+  signal.addEventListener('abort', stop, {once: true});
+  proc.once('close', () => signal.removeEventListener('abort', stop));
+}
+
+async function launchChrome({chrome, gpu = false, width = DEFAULT_W, height = DEFAULT_H, signal} = {}) {
+  signal?.throwIfAborted();
   const exe = findChrome(chrome);
   if (!exe) {
     throw new Error(chrome ? `--chrome 指定路径不存在：${chrome}` : '找不到本地 Chrome/Chromium，请安装 Google Chrome 或设置 CHROME_PATH / --chrome');
@@ -860,6 +919,9 @@ async function launchChrome({chrome, gpu = false, width = DEFAULT_W, height = DE
     'about:blank',
   ];
   const proc = spawn(exe, args, {stdio: ['ignore', 'ignore', 'pipe']});
+  stopOnAbort(proc, signal);
+  let launchError;
+  proc.once('error', err => { launchError = err; });
   let errText = '';
   proc.stderr.on('data', (d) => { if (errText.length < 20000) errText += d; });
   proc.stderr.on('error', () => {});
@@ -868,6 +930,8 @@ async function launchChrome({chrome, gpu = false, width = DEFAULT_W, height = DE
   const t0 = Date.now();
   try {
     while (true) {
+      signal?.throwIfAborted();
+      if (launchError) throw launchError;
       const m = errText.match(/DevTools listening on (ws:\/\/\S+)/);
       if (m) return {proc, ws: m[1], tmpDir, userDir};
       if (fs.existsSync(portFile)) {
@@ -911,7 +975,7 @@ async function closeChrome({proc, tmpDir, userDir} = {}) {
     proc.unref();
   }
   if (tmpDir) {
-    try { fs.rmSync(tmpDir, {recursive: true, force: true}); } catch { /* ignore */ }
+    fs.rmSync(tmpDir, {recursive: true, force: true, maxRetries: 4});
   }
 }
 
@@ -964,6 +1028,7 @@ async function openPage(cdp, pageUrl, {ratio = null, offline = false} = {}) {
     await S('Runtime.enable');
     await S('Emulation.setDeviceMetricsOverride', {width: curW, height: curH, deviceScaleFactor: 1, mobile: false});
     const loaded = cdp.once('Page.loadEventFired', sessionId, 60000);
+    loaded.catch(() => {}); // 导航也可能因中断先失败
     const nav = await S('Page.navigate', {url: pageUrl});
     if (nav.errorText) throw new Error(`页面打开失败：${nav.errorText}`);
     await loaded;
@@ -1149,7 +1214,7 @@ export function comparePngPixels(bufA, bufB) {
 }
 
 /** 渲染结束后抓取页面暴露的 MotionCool 2.0 运动日志导出钩子并落盘 JSON。 */
-async function exportPageMotionLog(page, outPath) {
+async function readPageMotionLog(page) {
   const data = await evalInSession(page.S, `(async () => {
     if (typeof window.__exportMotionLog === 'function') return await window.__exportMotionLog();
     if (typeof window.exportMotionLog === 'function') return await window.exportMotionLog();
@@ -1164,7 +1229,11 @@ async function exportPageMotionLog(page, outPath) {
     }
     return null;
   })()`, 30000);
-  if (!data || typeof data !== 'object') return null;
+  return data && typeof data === 'object' ? data : null;
+}
+
+function writeMotionLog(data, outPath) {
+  if (!data) return null;
   const abs = path.resolve(outPath);
   fs.mkdirSync(path.dirname(abs), {recursive: true});
   fs.writeFileSync(abs, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
@@ -1289,16 +1358,26 @@ export function captureFrame(page, globalFrame, fps, format = 'png', offset = 0)
   return seekAndCapture(page, offset + globalFrame / fps, {format});
 }
 
-export async function encodeFrames(page, {
-  fps, crf = 18, totalFrames, from = 0, startFrame = 0, frameFormat = 'png',
-  muxAudioPath = null, outPath, logProgress = true, segment = false,
+export function subframeTime(f, s, mb, shutter, fps, from = 0) {
+  return Math.max(0, from + (f + shutter * ((s + 0.5) / mb - 0.5)) / fps);
+}
+
+export function splitFrameRanges(totalFrames, workers, cpus = os.availableParallelism()) {
+  const count = Math.min(workers, totalFrames, 4, Math.max(1, Math.floor(cpus / 2)));
+  return Array.from({length: count}, (_, i) => {
+    const startFrame = Math.floor(i * totalFrames / count);
+    return {startFrame, totalFrames: Math.floor((i + 1) * totalFrames / count) - startFrame};
+  });
+}
+
+function encoderArgs({width, height}, {
+  fps, crf = 18, frameFormat = 'png', muxAudioPath, outPath, segment = false,
+  mb = 1, lossless = false, concat = null,
 }) {
-  const {width, height} = page.viewport;
   const pipeCodec = frameFormat === 'jpeg' ? 'mjpeg' : 'png';
-  const ffArgs = [
-    '-hide_banner', '-loglevel', 'error', '-y',
-    '-f', 'image2pipe', '-vcodec', pipeCodec, '-framerate', String(fps), '-i', '-',
-  ];
+  const ffArgs = ['-hide_banner', '-loglevel', 'error', '-y'];
+  if (concat) ffArgs.push('-f', 'concat', '-i', concat);
+  else ffArgs.push('-f', 'image2pipe', '-vcodec', pipeCodec, '-framerate', String(fps * mb), '-i', '-');
   if (muxAudioPath) {
     ffArgs.push('-i', muxAudioPath);
   }
@@ -1307,7 +1386,12 @@ export async function encodeFrames(page, {
   // - 2 秒 GOP（-g 2*fps）+ High@4.1 + 2 B-frames + VBV 峰值封顶 + 严格 CFR，避免打开卡顿与拖动停顿。
   const gop = Math.max(15, Math.round(fps * 2));
   const keyintMin = Math.max(10, Math.round(fps));
-  const vf = `sidedata=mode=delete:type=ICC_PROFILE,scale=${width}:${height}:flags=lanczos:in_range=full:out_range=limited:out_color_matrix=bt709,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv`;
+  const blur = mb > 1 ? `tmix=frames=${mb},select='eq(mod(n\\,${mb})\\,${mb - 1})',setpts=N/(${fps}*TB),` : '';
+  // FFV1 已无损保存完成色彩转换的编码输入。忽略 MKV 毫秒时间戳的舍入误差。
+  const vf = concat ? `settb=1/(${fps}),setpts=N` : `${blur}sidedata=mode=delete:type=ICC_PROFILE,scale=${width}:${height}:flags=lanczos:in_range=full:out_range=limited:out_color_matrix=bt709,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv`;
+  if (lossless) {
+    return [...ffArgs, '-vf', vf, '-c:v', 'ffv1', '-threads', '2', '-r', String(fps), '-an', outPath];
+  }
   ffArgs.push(
     '-map', '0:v:0',
     ...(muxAudioPath ? ['-map', '1:a:0'] : []),
@@ -1335,23 +1419,38 @@ export async function encodeFrames(page, {
     outPath,
   );
 
+  return ffArgs;
+}
+
+export async function encodeFrames(page, opts) {
+  const {fps, totalFrames, from = 0, startFrame = 0, frameFormat = 'png', logProgress = true,
+    mb = 1, shutter = 0.5, signal, concat} = opts;
+  signal?.throwIfAborted();
+  const ffArgs = encoderArgs(page.viewport, opts);
   const ff = spawn('ffmpeg', ffArgs, {stdio: ['pipe', 'ignore', 'pipe']});
+  stopOnAbort(ff, signal);
   let ffErr = '';
   ff.stderr.on('data', (d) => { ffErr += d; });
   const ffExit = once(ff, 'close');
+  ffExit.catch(() => {}); // spawn 失败可能早于第一张截图
 
   let pipeError;
   ff.stdin.on('error', err => { pipeError = err; });
   try {
     const logStep = Math.max(1, Math.floor(totalFrames / 10));
-    for (let f = 0; f < totalFrames; f++) {
-      const t = from + f / fps;
-      const frameBuf = await captureFrame(page, startFrame + f, fps, frameFormat, from);
-      if (pipeError || ff.stdin.destroyed) throw pipeError || new Error(ffErr);
-      if (!ff.stdin.write(frameBuf)) await once(ff.stdin, 'drain');
+    for (let f = 0; !concat && f < totalFrames; f++) {
+      for (let s = 0; s < mb; s++) {
+        const frameBuf = mb === 1
+          ? await captureFrame(page, startFrame + f, fps, frameFormat, from)
+          : await seekAndCapture(page, subframeTime(startFrame + f, s, mb, shutter, fps, from), {format: frameFormat});
+        if (pipeError || ff.stdin.destroyed) throw pipeError || new Error(ffErr);
+        if (!ff.stdin.write(frameBuf)) await once(ff.stdin, 'drain', {signal});
+      }
       if (logProgress && ((f + 1) % logStep === 0 || f === totalFrames - 1)) {
         const pct = Math.round(((f + 1) / totalFrames) * 100);
-        console.log(`[render-papercut] 帧 ${f + 1}/${totalFrames} (${pct}%) t=${t.toFixed(2)}s`);
+        const t = from + (startFrame + f) / fps;
+        const label = opts.lossless ? `分段起帧 ${startFrame} ` : '';
+        console.log(`[render-papercut] ${label}帧 ${f + 1}/${totalFrames} (${pct}%) t=${t.toFixed(2)}s`);
       }
     }
   } catch (error) {
@@ -1362,6 +1461,71 @@ export async function encodeFrames(page, {
   ff.stdin.end();
   const [code] = await ffExit;
   if (code !== 0) throw new Error(`ffmpeg 编码失败（退出码 ${code}）：${ffErr.trim()}`);
+}
+
+// Promise.all 按输入段排列。场景图用全局 frameIndex 覆盖记录，简单页面则逐次追加 seek。
+export function mergeMotionLogs(parts, mb = 1) {
+  if (parts.every(p => !p.log)) return null;
+  if (parts.some(p => !p.log)) throw new Error('部分分段缺少 motion-log');
+  const ordered = [...parts].sort((a, b) => a.startFrame - b.startFrame);
+  const first = ordered[0].log;
+  const arrayLog = Array.isArray(first);
+  const frames = new Map();
+  for (const {log, startFrame, totalFrames} of ordered) {
+    const rows = arrayLog ? log : log.frames;
+    if (!Array.isArray(rows)) throw new Error('分段 motion-log 需要 frames 数组');
+    // 追加式日志只留本段的采样记录，排除页面加载时的预绘帧。每组取最靠近中心的右侧样本。
+    const stride = rows.length >= totalFrames * mb ? mb : 1;
+    const tail = rows.slice(-totalFrames * stride);
+    for (let i = Math.floor(stride / 2); i < tail.length; i += stride) {
+      const row = tail[i];
+      const index = row.frameIndex ?? row.frame ?? startFrame + Math.floor(i / stride);
+      frames.set(index, row);
+    }
+  }
+  const sorted = [...frames.keys()].sort((a, b) => a - b).map(k => frames.get(k));
+  if (arrayLog) return sorted;
+  const result = {...first, frames: sorted};
+  if ('frameCount' in first) result.frameCount = sorted.length;
+  if ('duration' in first) result.duration = Math.max(...parts.map(p => p.log.duration));
+  return result;
+}
+
+async function renderRanges(page, ranges, options, {opts, pageUrl, preparedMedia, controller}) {
+  const {signal} = options;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rp-segments-'));
+  const files = ranges.map((_, i) => `part-${i}.mkv`);
+  async function capture(workerPage, i) {
+    const range = ranges[i];
+    await encodeFrames(workerPage, {...options, ...range, lossless: true,
+      muxAudioPath: null, outPath: path.join(dir, files[i])});
+    return {...range, log: opts.motionLog ? await readPageMotionLog(workerPage) : null};
+  }
+  const jobs = ranges.map((_, i) => {
+    if (i === 0) return capture(page, i);
+    return withChrome({...opts, signal}, async cdp => {
+      const workerPage = await openPage(cdp, pageUrl, {ratio: opts.ratio});
+      try {
+        await injectMediaManifest(workerPage, preparedMedia);
+        return await capture(workerPage, i);
+      } finally {
+        await workerPage.close();
+      }
+    });
+  });
+  try {
+    const parts = await Promise.all(jobs);
+    const concat = path.join(dir, 'concat.txt');
+    fs.writeFileSync(concat, files.map(file => 'file ' + file).join('\n') + '\n');
+    await encodeFrames(page, {...options, concat});
+    return opts.motionLog ? mergeMotionLogs(parts, options.mb) : null;
+  } catch (error) {
+    controller.abort(error);
+    await Promise.allSettled(jobs);
+    throw error;
+  } finally {
+    fs.rmSync(dir, {recursive: true, force: true, maxRetries: 4});
+  }
 }
 
 /** 模式 3：渲染 30fps h264+aac 成片（支持 h / h43 / v34 / v916），默认结束后自动跑 richness.mjs。 */
@@ -1384,7 +1548,9 @@ export async function renderVideo(htmlPath, opts = {}) {
   fs.mkdirSync(path.dirname(outPath), {recursive: true});
   const pageUrl = buildPageUrl(remote ? htmlPath : absHtml, {nosub: opts.nosub, ratio: ratioOpt, character: opts.character});
 
-  const renderInfo = await withChrome({...opts, width: initPreset.w, height: initPreset.h}, async (cdp) => {
+  const controller = new AbortController();
+  const signal = opts.signal ? AbortSignal.any([opts.signal, controller.signal]) : controller.signal;
+  const renderInfo = await withChrome({...opts, signal, width: initPreset.w, height: initPreset.h}, async (cdp) => {
     const page = await openPage(cdp, pageUrl, {ratio: ratioOpt});
     try {
       const preparedMedia = remote && !opts.media ? null : preparePageMedia(absHtml || path.join(baseDir, 'index.html'), page.info.media, opts);
@@ -1426,13 +1592,23 @@ export async function renderVideo(htmlPath, opts = {}) {
         }
 
         const frameFormat = opts.format === 'jpeg' ? 'jpeg' : 'png';
-        await encodeFrames(page, {
-          fps, crf, totalFrames, from, frameFormat, muxAudioPath, outPath, logProgress: opts.logProgress,
-        });
+        const options = {fps, crf, totalFrames, from, frameFormat, muxAudioPath, outPath,
+          logProgress: opts.logProgress, mb: opts.mb ?? 1, shutter: opts.shutter ?? 0.5, signal};
+        const ranges = opts.workers > 1 ? splitFrameRanges(totalFrames, opts.workers) : [];
+        let log = null;
+        if (ranges.length > 1) {
+          log = await renderRanges(page, ranges, options, {opts, pageUrl, preparedMedia, controller});
+        } else {
+          await encodeFrames(page, options);
+          if (opts.motionLog) {
+            log = await readPageMotionLog(page);
+            if (options.mb > 1) log = mergeMotionLogs([{log, startFrame: 0, totalFrames}], options.mb);
+          }
+        }
 
         let motionLogPath = null;
         if (opts.motionLog) {
-          motionLogPath = await exportPageMotionLog(page, opts.motionLog);
+          motionLogPath = writeMotionLog(log, opts.motionLog);
           if (!motionLogPath && opts.logProgress !== false) {
             console.warn('[render-papercut] WARN 页面未暴露 window.__exportMotionLog / window.exportMotionLog / window.MOTION_SCENE_GRAPH，跳过 motion-log 导出');
           }
@@ -1473,6 +1649,14 @@ if (isMain(import.meta.url)) {
   (async () => {
     try {
       const opts = parseArgs(process.argv.slice(2));
+      const controller = new AbortController();
+      opts.signal = controller.signal;
+      for (const name of ['SIGINT', 'SIGTERM']) {
+        process.on(name, () => {
+          process.exitCode = name === 'SIGINT' ? 130 : 143;
+          controller.abort(new Error(name));
+        });
+      }
       if (opts.help || !opts.html) {
         console.log(USAGE);
         process.exit(opts.help ? 0 : 1);
@@ -1521,7 +1705,7 @@ if (isMain(import.meta.url)) {
       }
     } catch (err) {
       console.error(`[render-papercut] ERROR ${err.message}`);
-      process.exit(1);
+      process.exitCode ||= 1;
     }
   })();
 }

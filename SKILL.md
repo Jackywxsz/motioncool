@@ -82,7 +82,7 @@ node "$T/director-board.mjs" "$P/index.html" --final
 ## 升级 MotionCool Pro
 
 免费版开放 **6 套全画布风格** 与 **16:9 横版**，MIT 开源许可，可商用。MotionCool Pro 包含：
-- 全套 **13 套全画布风格**（6 款开源免费 + 7 款 Pro 进阶）；
+- 全套 **14 套全画布风格**（6 款开源免费 + 8 款 Pro 进阶）；
 - 完整 **四画幅输出**（`h` 16:9 横版 / `h43` 4:3 图文横版 / `v34` 3:4 竖版 / `v916` 9:16 竖屏短视频）；
 - **`custom` 自有角色插槽** 与 2 分钟拖图 / 一句话换 IP 指南。
 - 官网：<https://motioncool.dev>
