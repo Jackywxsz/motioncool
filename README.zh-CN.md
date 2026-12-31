@@ -5,7 +5,7 @@ Turn a voiceover script into a polished animated explainer.
 
 [English](README.md) | **简体中文**
 
-<a href="https://motioncool.dev/zh"><img src="assets/readme/cover.webp" width="100%" alt="MotionCool · 13 套画风动态预览"></a>
+<a href="https://motioncool.dev/zh"><img src="assets/readme/cover-v212.webp" width="100%" alt="MotionCool · 14 套画风动态预览"></a>
 
 <p align="center">
   <a href="https://motioncool.dev/zh"><strong>MotionCool 官网</strong></a> ·
@@ -17,12 +17,12 @@ Turn a voiceover script into a polished animated explainer.
 
 
 <p align="center">
-  <a href="https://motioncool.dev/zh"><strong>▶ 去官网看 13 套画风的完整有声样片</strong></a>
+  <a href="https://motioncool.dev/zh"><strong>▶ 去官网看 14 套画风的完整有声样片</strong></a>
 </p>
 
 <p align="center"><code>npx skills add Jackywxsz/motioncool</code></p>
 
-**MotionCool** 是一款讲解动画 Agent Skill。给它一段口播稿，选好画风，先看关键帧，再在本地导出无水印 MP4。**6 款画风开源免费，Pro 在此基础上增加 7 款，共 13 套。**
+**MotionCool** 是一款讲解动画 Agent Skill。给它一段口播稿，选好画风，先看关键帧，再在本地导出无水印 MP4。**6 款画风开源免费，Pro 另含 8 款专属画风，共 14 套。**
 
 支持 **Claude Code / Codex / Cursor / Antigravity**。兼容 DeepSeek 等低门槛模型，搭配 Claude、Gemini 或 ChatGPT 效果更佳。
 
@@ -73,22 +73,34 @@ Turn a voiceover script into a polished animated explainer.
   </tr>
 </table>
 
-## Pro · 新增 7 款进阶画风，解锁全部 13 套
+## Pro · 8 款专属，共 14 套画风
 
-**含 6 款开源免费画风和 7 款 Pro 进阶画风，后续上新免费同步。** 在瑞士立体杂志里，镜头沿着蓝线从立体字移向相机。翻开纸雕书，拱廊和钟楼从书页上立起来。
+**含 6 款开源免费画风和 8 款 Pro 专属画风，后续上新免费同步。** 在瑞士立体杂志里，镜头沿着蓝线从立体字移向相机。粗线小剧场里，芽仔脚下的纸板一张张拆开，四个 Bot 并排站上同一座台子。
 
-<p align="center">
-      <a href="https://motioncool.dev/zh/styles/studio-kinetic"><img src="assets/readme/loops/studio-kinetic.webp" width="480" alt="瑞士立体杂志 3D"></a><br>
-      <strong>瑞士立体杂志 3D</strong> <code>主推</code><br>
+<table width="100%">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="https://motioncool.dev/zh/styles/studio-kinetic"><img src="assets/readme/loops/studio-kinetic.webp" width="100%" alt="瑞士立体杂志 3D"></a><br>
+      <strong>瑞士立体杂志 3D</strong><br>
+      <code>主推</code><br>
       用立体杂志版式对比数据<br>
       <a href="https://motioncool.dev/zh/pro">获取 Pro</a>
-</p>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="https://motioncool.dev/zh/styles/ink-line-theater"><img src="assets/readme/loops/ink-line-theater.webp" width="100%" alt="粗线小剧场"></a><br>
+      <strong>粗线小剧场</strong><br>
+      <code>NEW</code><br>
+      用纸板装置演示团队如何分工<br>
+      <a href="https://motioncool.dev/zh/pro">获取 Pro</a>
+    </td>
+  </tr>
+</table>
 
 <table width="100%">
   <tr>
     <td width="33%" align="center" valign="top">
       <a href="https://motioncool.dev/zh/styles/popup-theater-3d"><img src="assets/readme/loops/popup-theater-3d.webp" width="100%" alt="立体纸雕弹出书 3D"></a><br>
-      <strong>立体纸雕弹出书 3D</strong> <code>NEW</code><br>
+      <strong>立体纸雕弹出书 3D</strong> <code>Pro</code><br>
       翻开立体书讲解章节和故事<br>
       <a href="https://motioncool.dev/zh/pro">获取 Pro</a>
     </td>
@@ -138,10 +150,10 @@ Turn a voiceover script into a polished animated explainer.
     </tr>
   </thead>
   <tbody>
-    <tr><td align="left">画风</td><td align="left">6 款开源免费</td><td align="left">13 套（6 款开源免费 + 7 款 Pro 进阶），后续上新免费同步</td></tr>
-    <tr><td align="left">画幅</td><td align="left">16:9</td><td align="left">博物馆九宫格漫画为 9:16，两款 3D 画风为原生 16:9，其余支持 16:9 / 4:3 / 3:4</td></tr>
+    <tr><td align="left">画风</td><td align="left">6 款开源免费</td><td align="left">14 套（6 款开源免费 + 8 款 Pro 专属），后续上新免费同步</td></tr>
+    <tr><td align="left">画幅</td><td align="left">16:9</td><td align="left">博物馆九宫格漫画为 9:16。瑞士立体杂志 3D、立体纸雕弹出书 3D、粗线小剧场为原生 16:9。其余 10 套支持 16:9 / 4:3 / 3:4</td></tr>
     <tr><td align="left">角色</td><td align="left">中性导览员或纯图形</td><td align="left">两种模式，另附自有 IP 替换指南</td></tr>
-    <tr><td align="left">审片与重渲</td><td align="left">原创日光策展审片台、480px 字号检查与单段热重渲</td><td align="left">全系（含双 3D）单段热重渲、多画幅策展审片与实景自动抠图</td></tr>
+    <tr><td align="left">审片与重渲</td><td align="left">原创日光策展审片台、480px 字号检查与单段热重渲</td><td align="left">全部 14 套画风（含两款 3D）单段热重渲、多画幅策展审片与实景自动抠图</td></tr>
     <tr><td align="left">价格</td><td align="left">MIT 免费</td><td align="left">早鸟 ¥59 / $9.9，一次买断</td></tr>
     <tr><td align="left">交付</td><td align="left">自行安装</td><td align="left">线上自动交付</td></tr>
   </tbody>
@@ -204,7 +216,7 @@ node "$run" "$page" \
     </tr>
   </thead>
   <tbody>
-    <tr><td align="left"><a href="https://motioncool.dev">MotionCool 官网</a></td><td align="left">观看全部 13 套有声样片，比较 6 款免费画风与 7 款 Pro 进阶画风</td></tr>
+    <tr><td align="left"><a href="https://motioncool.dev">MotionCool 官网</a></td><td align="left">观看全部 14 套有声样片，比较 6 款免费画风与 8 款 Pro 专属画风</td></tr>
     <tr><td align="left"><a href="https://motioncool.dev/zh/pro">解锁 Pro</a> · <a href="https://motioncool.dev/en/pro">英文版</a></td><td align="left">早鸟 ¥59 / $9.9 一次买断</td></tr>
     <tr><td align="left"><a href="https://www.jackywxsz.club">Jacky 官网</a></td><td align="left">加入 AI 无限生长星球</td></tr>
     <tr><td align="left">微信 <strong>jackywxsz</strong></td><td align="left">备注 <strong>MotionCool</strong>，交流使用或咨询品牌专属 IP 与画风定制</td></tr>
